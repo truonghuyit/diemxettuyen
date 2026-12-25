@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<title>Tính điểm trung bình môn học kỳ 1, cả năm theo Thông tư 22 | Điểm Xét Tuyển</title>
+<meta name="description" content="Cách tính điểm trung bình môn học kỳ 1, học kỳ 2 và cả năm theo Thông tư 22: công thức, ví dụ, công cụ tính nhanh điểm cuối kỳ cần đạt và xếp loại Tốt, Khá, Đạt.">
+<link rel="canonical" href="https://diemxettuyen.io.vn/tinh-diem-trung-binh-mon">
+<meta property="og:type" content="article"><meta property="og:url" content="https://diemxettuyen.io.vn/tinh-diem-trung-binh-mon"><meta property="og:title" content="Tính điểm trung bình môn học kỳ 1, cả năm theo Thông tư 22 | Điểm Xét Tuyển"><meta property="og:description" content="Cách tính điểm trung bình môn học kỳ 1, học kỳ 2 và cả năm theo Thông tư 22: công thức, ví dụ, công cụ tính nhanh điểm cuối kỳ cần đạt và xếp loại Tốt, Khá, Đạt."><meta property="og:locale" content="vi_VN">
+<meta name="google-adsense-account" content="ca-pub-7745582669790401">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7745582669790401" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3bb3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbfcff'/%3E%3Cellipse cx='32' cy='33' rx='26' ry='20' fill='none' stroke='%23e0312b' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23e0312b'%3E10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i>10</i>Điểm Xét Tuyển</a>
+<nav class="nav" aria-label="Mục chính"><a href="/#tinh-diem">Tính điểm</a><a href="/truong">Trường</a><a href="/nganh">Ngành</a><a href="/muc-tieu">Điểm cần đạt</a><a href="/so-sanh">So sánh</a><a href="/tinh-diem-tot-nghiep">Điểm tốt nghiệp</a><a href="/tinh-diem-hoc-ba">Điểm học bạ</a><a href="/tinh-diem-trung-binh-mon">Điểm TB môn</a><a href="/huong-dan">Hướng dẫn</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>/</span><span>Tính điểm trung bình môn</span></nav>
+<h1>Tính điểm trung bình môn học kỳ 1, cả năm</h1>
+<p class="lead">Công cụ tính <strong>điểm trung bình môn học kỳ</strong> và <strong>cả năm</strong> theo Thông tư 22/2021/TT-BGDĐT cho học sinh THCS, THPT. Biết ngay cuối kỳ cần bao nhiêu điểm để đạt mục tiêu và xếp loại kết quả học tập.</p>
+
+<section class="tool" aria-label="Tính điểm trung bình môn">
+<div class="tabs" role="tablist" aria-label="Loại tính">
+<button type="button" role="tab" id="tb-hk" aria-selected="true" aria-controls="p-hk">Học kỳ</button>
+<button type="button" role="tab" id="tb-cn" aria-selected="false" aria-controls="p-cn">Cả năm</button>
+<button type="button" role="tab" id="tb-xl" aria-selected="false" aria-controls="p-xl">Xếp loại học tập</button>
+</div>
+<div id="p-hk" role="tabpanel" aria-labelledby="tb-hk">
+<label for="tx">Điểm đánh giá thường xuyên (cách nhau bằng dấu cách)</label>
+<input id="tx" class="wide" inputmode="decimal" value="8 7 9 8" autocomplete="off">
+<p class="hint">Môn dưới 35 tiết/năm có 2 điểm thường xuyên, từ 35 đến 70 tiết có 3 điểm, trên 70 tiết có 4 điểm.</p>
+<div class="f2"><div><label for="gk">Điểm giữa kỳ</label><input id="gk" type="number" min="0" max="10" step="0.1" inputmode="decimal" value="7.5"></div>
+<div><label for="ck">Điểm cuối kỳ (để trống nếu chưa thi)</label><input id="ck" type="number" min="0" max="10" step="0.1" inputmode="decimal" value=""></div></div>
+<div class="res" id="r-hk" aria-live="polite"></div>
+</div>
+<div id="p-cn" role="tabpanel" aria-labelledby="tb-cn" hidden>
+<div class="f2"><div><label for="h1">ĐTB môn học kỳ 1</label><input id="h1" type="number" min="0" max="10" step="0.1" inputmode="decimal" value="7.8"></div>
+<div><label for="h2">ĐTB môn học kỳ 2 (để trống nếu chưa có)</label><input id="h2" type="number" min="0" max="10" step="0.1" inputmode="decimal" value=""></div></div>
+<div class="res" id="r-cn" aria-live="polite"></div>
+</div>
+<div id="p-xl" role="tabpanel" aria-labelledby="tb-xl" hidden>
+<p class="hint">Nhập điểm trung bình (học kỳ hoặc cả năm) của các môn đánh giá bằng điểm số. Bỏ trống môn không học.</p>
+<div class="f4" id="xl"></div>
+<div class="f2"><div><label for="nx">Môn đánh giá bằng nhận xét (Thể dục, Nghệ thuật, Hoạt động trải nghiệm…)</label><select id="nx"><option value="0">Tất cả đạt</option><option value="1">1 môn chưa đạt</option><option value="2">Từ 2 môn chưa đạt</option></select></div>
+<div><label for="rl">Kết quả rèn luyện</label><select id="rl"><option value="3">Tốt</option><option value="2">Khá</option><option value="1">Đạt</option><option value="0">Chưa đạt</option></select></div></div>
+<div class="res" id="r-xl" aria-live="polite"></div>
+</div>
+</section>
+
+<article class="art">
+<h2>Cách tính điểm trung bình môn học kỳ 1</h2>
+<p>Điểm trung bình môn học kỳ (ĐTBmhk) gồm điểm đánh giá thường xuyên (hệ số 1), giữa kỳ (hệ số 2) và cuối kỳ (hệ số 3):</p>
+<p class="formula">ĐTBmhk = (Tổng điểm thường xuyên + 2 × Giữa kỳ + 3 × Cuối kỳ) ÷ (Số điểm thường xuyên + 5)</p>
+<p><b>Ví dụ:</b> điểm thường xuyên 8; 7; 9; 8, giữa kỳ 7,5, cuối kỳ 8. ĐTBmhk = (32 + 15 + 24) ÷ 9 = 7,89, làm tròn 7,9. Cách tính học kỳ 2 giống hệt học kỳ 1.</p>
+<h2>Cách tính điểm trung bình môn cả năm</h2>
+<p class="formula">ĐTBmcn = (ĐTB học kỳ 1 + 2 × ĐTB học kỳ 2) ÷ 3</p>
+<p>Học kỳ 2 có hệ số gấp đôi, nên cố gắng ở học kỳ 2 kéo điểm cả năm lên nhanh hơn. Ví dụ học kỳ 1 được 7,0, học kỳ 2 được 8,5 thì cả năm là (7,0 + 17,0) ÷ 3 = 8,0.</p>
+<p>Điểm trung bình môn học kỳ và cả năm được làm tròn đến một chữ số thập phân.</p>
+<h2>Xếp loại kết quả học tập theo Thông tư 22</h2>
+<p>Thông tư 22 không còn tính điểm trung bình chung các môn. Kết quả học tập học kỳ và cả năm được xếp một trong bốn mức:</p>
+<ul><li><b>Tốt:</b> các môn nhận xét đều Đạt; các môn tính điểm đều từ 6,5 trở lên, trong đó ít nhất 6 môn từ 8,0 trở lên.</li>
+<li><b>Khá:</b> các môn nhận xét đều Đạt; các môn tính điểm đều từ 5,0 trở lên, trong đó ít nhất 6 môn từ 6,5 trở lên.</li>
+<li><b>Đạt:</b> có nhiều nhất 1 môn nhận xét Chưa đạt; ít nhất 6 môn tính điểm từ 5,0 trở lên và không môn nào dưới 3,5.</li>
+<li><b>Chưa đạt:</b> các trường hợp còn lại.</li></ul>
+<p>Nếu chỉ vì 1 môn mà kết quả bị thấp xuống từ 2 mức trở lên, kết quả được điều chỉnh lên mức liền kề. Học sinh có kết quả học tập và rèn luyện cả năm đều mức Tốt được khen danh hiệu Học sinh Giỏi; thêm điều kiện ít nhất 6 môn từ 9,0 trở lên là Học sinh Xuất sắc.</p>
+<h2>Câu hỏi thường gặp</h2><div class="faqs">
+<h3>Thiếu một điểm thường xuyên có tính được điểm trung bình không?</h3><p>Không. Phải đủ số điểm thường xuyên, giữa kỳ và cuối kỳ theo quy định. Thiếu điểm thì học sinh được kiểm tra bù trước khi tổng kết.</p>
+<h3>Điểm trung bình môn có dùng xét tuyển đại học không?</h3><p>Có. Phương thức xét học bạ dùng điểm trung bình cả năm các môn trong tổ hợp. Xem <a href="/tinh-diem-hoc-ba">cách tính điểm học bạ</a>.</p>
+<h3>Học sinh lớp 12 tính điểm tốt nghiệp thế nào?</h3><p>Điểm trung bình cả năm lớp 10, 11, 12 được dùng để tính điểm xét tốt nghiệp. Xem <a href="/tinh-diem-tot-nghiep">công cụ tính điểm tốt nghiệp</a>.</p>
+</div>
+<p class="note">Căn cứ: Điều 9, 10, 15 Quy định đánh giá học sinh THCS, THPT ban hành kèm Thông tư 22/2021/TT-BGDĐT. Kết quả để tham khảo.</p>
+</article>
+</main>
+<footer><div class="wrap">
+<div><b>Điểm Xét Tuyển</b><p>Công cụ tham khảo miễn phí, không thay thế thông báo chính thức của Bộ GD&amp;ĐT và các trường.</p>
+<p class="flinks"><a href="/tinh-diem-tot-nghiep">Tính điểm tốt nghiệp</a><a href="/tinh-diem-hoc-ba">Tính điểm học bạ</a><a href="/tinh-diem-trung-binh-mon">Tính điểm trung bình môn</a><a href="/diem-dau-truong-nao">Bao nhiêu điểm đậu trường nào</a><a href="/to-hop">Khối thi</a><a href="/tinh-thanh">Trường theo tỉnh</a><a href="/nganh">Ngành</a><a href="/diem-chuan-2027">Điểm chuẩn 2027</a></p><p class="flinks"><a href="/gioi-thieu">Giới thiệu</a><a href="/huong-dan">Hướng dẫn</a><a href="/lien-he">Liên hệ</a><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a><a href="/dieu-khoan">Điều khoản</a></p></div>
+<div><p>Điểm chuẩn 2026 theo phương thức điểm thi tốt nghiệp THPT (thang 30, đã gồm điểm ưu tiên), tổng hợp từ huongnghiep.hocmai.vn. Trang ghi nhận lượt truy cập ẩn danh để thống kê.</p></div>
+</div></footer>
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const f2=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const norm=s=>{s=s.replace(/\(.*?\)/g,'').trim().replace(/^(Ngành|Nhóm ngành|Chương trình)\s+/i,'').replace(/^CT\s+\S+\s+/,'');s=s.split(/,? chuyên ngành| - |– /)[0];return s.trim().toLowerCase().replace(/hoá/g,'hóa').replace(/hoà/g,'hòa').replace(/\s+/g,' ')};
+const track=(e,x)=>{try{if(/claude/.test(location.hostname))return;navigator.sendBeacon('/api/track',new Blob([JSON.stringify(Object.assign({e,r:document.referrer||''},x||{}))],{type:'application/json'}))}catch(_){}};
+try{if(!sessionStorage.getItem('dxt-v')){sessionStorage.setItem('dxt-v','1');track('visit')}}catch(e){}
+async function loadData(){const d=await (await fetch('/data.json')).json();
+ const S=d.s.map((s,i)=>({i,code:s[0],name:s[1],city:s[2],slug:s[3],rows:[]}));
+ d.r.forEach(([si,nm,ti,v])=>S[si].rows.push({nm,t:d.t[ti].split(','),v:v/100}));
+ S.forEach(s=>s.rows.sort((a,b)=>b.v-a.v));return S.filter(s=>s.rows.length)}
+function schoolPicker(input,list,S,onPick){
+ list.innerHTML=S.map(s=>`<option value="${s.name.replace(/"/g,'&quot;')}">${s.code} · ${s.city}</option>`).join('');
+ const find=()=>{const v=fold(input.value.trim());if(!v)return null;return S.find(s=>fold(s.name)===v)||S.find(s=>fold(s.code)===v)||null};
+ input.addEventListener('change',()=>{const s=find();if(s)onPick(s)});
+ input.addEventListener('input',()=>{const s=find();if(s)onPick(s)});
+}
+
+const R1=n=>Math.round(n*10+1e-9)/10,f1=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+const val=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)?null:Math.max(0,Math.min(10,v))};
+const MON=['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Vật lý','Hóa học','Sinh học','Địa lý','Tin học','GD KT&PL','Công nghệ','Môn khác'];
+$('xl').innerHTML=MON.map((m,i)=>`<div><label for="m${i}">${m}</label><input id="m${i}" type="number" min="0" max="10" step="0.1" inputmode="decimal" value="${i<8?[8.5,8,8.2,7.8,8.4,8.1,7.5,8.3][i]:''}"></div>`).join('');
+let S={};try{S=JSON.parse(localStorage.getItem('dxt-tbm')||'{}')}catch(e){}
+const IDS=['tx','gk','ck','h1','h2','nx','rl',...MON.map((_,i)=>'m'+i)];IDS.forEach(k=>{if(S[k]!=null)$(k).value=S[k]});
+const need=(t,a,b,c)=>{const x=(t*b-a)/c;return x};
+function hk(){
+ const tx=String($('tx').value).split(/[\s;,]+/).map(s=>parseFloat(s.replace(',','.'))).filter(v=>!isNaN(v)).map(v=>Math.max(0,Math.min(10,v)));
+ const gk=val('gk'),ck=val('ck'),n=tx.length,sx=tx.reduce((a,b)=>a+b,0);
+ if(!n||gk==null){$('r-hk').innerHTML='<p>Nhập điểm thường xuyên và giữa kỳ.</p>';return}
+ let r=`<p>${n} điểm thường xuyên, tổng ${f1(R1(sx))}.</p>`;
+ if(ck!=null){const t=(sx+2*gk+3*ck)/(n+5);r+=`<p class="big">ĐTB môn học kỳ <b>${f1(R1(t))}</b></p><p>(${f1(R1(sx))} + 2 × ${f1(gk)} + 3 × ${f1(ck)}) ÷ ${n+5} = ${t.toLocaleString('vi-VN',{maximumFractionDigits:3})}</p>`}
+ r+='<p><b>Cuối kỳ cần đạt bao nhiêu?</b></p><ul class="needs">'+[5,6.5,8,9].map(T=>{const x=((T-0.05)*(n+5)-sx-2*gk)/3;return `<li>Để ĐTB từ ${f1(T)}: ${x<=0?'đã chắc chắn đạt':x>10?'không thể đạt (cần trên 10)':'cuối kỳ từ <b>'+f1(Math.ceil(x*10-1e-9)/10)+'</b>'}</li>`}).join('')+'</ul>';
+ $('r-hk').innerHTML=r}
+function cn(){
+ const a=val('h1'),b=val('h2');if(a==null){$('r-cn').innerHTML='<p>Nhập điểm trung bình học kỳ 1.</p>';return}
+ let r='';if(b!=null){const t=(a+2*b)/3;r+=`<p class="big">ĐTB môn cả năm <b>${f1(R1(t))}</b></p><p>(${f1(a)} + 2 × ${f1(b)}) ÷ 3 = ${t.toLocaleString('vi-VN',{maximumFractionDigits:3})}</p>`}
+ r+='<p><b>Học kỳ 2 cần đạt bao nhiêu?</b></p><ul class="needs">'+[5,6.5,8,9].map(T=>{const x=((T-0.05)*3-a)/2;return `<li>Để cả năm từ ${f1(T)}: ${x<=0?'đã chắc chắn đạt':x>10?'không thể đạt':'học kỳ 2 từ <b>'+f1(Math.ceil(x*10-1e-9)/10)+'</b>'}</li>`}).join('')+'</ul>';
+ $('r-cn').innerHTML=r}
+const LV=['Chưa đạt','Đạt','Khá','Tốt'];
+function level(sc,nx){const c=t=>sc.filter(v=>v>=t).length;
+ if(nx===0&&sc.every(v=>v>=6.5)&&c(8)>=6)return 3;if(nx===0&&sc.every(v=>v>=5)&&c(6.5)>=6)return 2;if(nx<=1&&c(5)>=6&&sc.every(v=>v>=3.5))return 1;return 0}
+function xl(){
+ const sc=MON.map((_,i)=>val('m'+i)).filter(v=>v!=null),nx=+$('nx').value,rl=+$('rl').value;
+ if(sc.length<6){$('r-xl').innerHTML='<p>Nhập ít nhất 6 môn tính điểm.</p>';return}
+ let L=level(sc,nx),adj=false;
+ for(let i=0;i<sc.length;i++){const t=sc.slice();t[i]=10;if(level(t,nx)-L>=2){adj=true;break}}
+ if(!adj&&nx>0&&level(sc,nx-1)-L>=2)adj=true;
+ if(adj)L=Math.min(3,L+1);
+ const c9=sc.filter(v=>v>=9).length;
+ let r=`<p class="big">Kết quả học tập: <b>${LV[L]}</b></p>`;
+ if(adj)r+='<p>Đã điều chỉnh lên một mức vì chỉ một môn làm kết quả thấp xuống từ hai mức trở lên.</p>';
+ r+=`<p>${sc.filter(v=>v>=8).length} môn từ 8,0 · ${sc.filter(v=>v>=6.5).length} môn từ 6,5 · thấp nhất ${f1(Math.min(...sc))}</p>`;
+ if(L===3&&rl===3)r+=c9>=6?'<p class="ok">Đủ điều kiện danh hiệu Học sinh Xuất sắc (cả năm).</p>':`<p class="ok">Đủ điều kiện danh hiệu Học sinh Giỏi (cả năm). Cần thêm ${6-c9} môn từ 9,0 để đạt Xuất sắc.</p>`;
+ else if(L===3)r+='<p>Kết quả rèn luyện cũng cần mức Tốt để được khen Học sinh Giỏi.</p>';
+ else if(L===2){const lack=sc.filter(v=>v<8).sort((a,b)=>b-a);const k=Math.max(0,6-sc.filter(v=>v>=8).length);r+=`<p>Để lên mức Tốt: mọi môn từ 6,5${k?` và thêm ${k} môn đạt 8,0`:''}.</p>`}
+ $('r-xl').innerHTML=r}
+function all(){try{const s={};IDS.forEach(k=>s[k]=$(k).value);localStorage.setItem('dxt-tbm',JSON.stringify(s))}catch(e){};hk();cn();xl()}
+document.querySelector('.tool').addEventListener('input',all);document.querySelector('.tool').addEventListener('change',all);
+const tabs=[['tb-hk','p-hk'],['tb-cn','p-cn'],['tb-xl','p-xl']];
+tabs.forEach(([b,p])=>$(b).addEventListener('click',()=>{tabs.forEach(([b2,p2])=>{$(b2).setAttribute('aria-selected',b2===b);$(p2).hidden=p2!==p})}));
+const h=location.hash.slice(1);if(h==='ca-nam')$('tb-cn').click();if(h==='xep-loai')$('tb-xl').click();
+all();
+}
+</script><script>try{if(!sessionStorage.getItem('dxt-v')){sessionStorage.setItem('dxt-v','1');navigator.sendBeacon('/api/track',new Blob([JSON.stringify({e:'visit',r:document.referrer||''})],{type:'application/json'}))}}catch(e){}</script>
+</body>
+</html>

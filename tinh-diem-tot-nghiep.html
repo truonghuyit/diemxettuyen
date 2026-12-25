@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<title>Tính điểm xét tốt nghiệp THPT 2027: công thức và công cụ tính nhanh | Điểm Xét Tuyển</title>
+<meta name="description" content="Công cụ tính điểm xét tốt nghiệp THPT 2027: nhập điểm 4 môn thi, điểm trung bình lớp 10, 11, 12, khuyến khích và ưu tiên. Biết ngay đỗ hay chưa và cần bao nhiêu điểm thi.">
+<link rel="canonical" href="https://diemxettuyen.io.vn/tinh-diem-tot-nghiep">
+<meta property="og:type" content="article"><meta property="og:url" content="https://diemxettuyen.io.vn/tinh-diem-tot-nghiep"><meta property="og:title" content="Tính điểm xét tốt nghiệp THPT 2027: công thức và công cụ tính nhanh | Điểm Xét Tuyển"><meta property="og:description" content="Công cụ tính điểm xét tốt nghiệp THPT 2027: nhập điểm 4 môn thi, điểm trung bình lớp 10, 11, 12, khuyến khích và ưu tiên. Biết ngay đỗ hay chưa và cần bao nhiêu điểm thi."><meta property="og:locale" content="vi_VN">
+<meta name="google-adsense-account" content="ca-pub-7745582669790401">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7745582669790401" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3bb3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbfcff'/%3E%3Cellipse cx='32' cy='33' rx='26' ry='20' fill='none' stroke='%23e0312b' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23e0312b'%3E10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i>10</i>Điểm Xét Tuyển</a>
+<nav class="nav" aria-label="Mục chính"><a href="/#tinh-diem">Tính điểm</a><a href="/truong">Trường</a><a href="/nganh">Ngành</a><a href="/muc-tieu">Điểm cần đạt</a><a href="/so-sanh">So sánh</a><a href="/tinh-diem-tot-nghiep">Điểm tốt nghiệp</a><a href="/tinh-diem-hoc-ba">Điểm học bạ</a><a href="/tinh-diem-trung-binh-mon">Điểm TB môn</a><a href="/huong-dan">Hướng dẫn</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>/</span><span>Tính điểm tốt nghiệp</span></nav>
+<h1>Tính điểm xét tốt nghiệp THPT 2027</h1>
+<p class="lead">Điểm xét tốt nghiệp = trung bình cộng của <strong>điểm thi</strong> (4 môn, cộng điểm khuyến khích) và <strong>điểm trung bình 3 năm học</strong> (lớp 10 hệ số 1, lớp 11 hệ số 2, lớp 12 hệ số 3), rồi cộng điểm ưu tiên. Đạt từ 5,0 và không môn thi nào từ 1,0 trở xuống là đỗ tốt nghiệp.</p>
+
+<section class="tool" aria-label="Tính điểm tốt nghiệp">
+<p class="sub">Điểm thi tốt nghiệp (thang 10)</p>
+<div class="f4" id="ex">
+<div><label for="e0">Toán</label><input id="e0" type="number" min="0" max="10" step="0.05" inputmode="decimal" value="7"></div>
+<div><label for="e1">Ngữ văn</label><input id="e1" type="number" min="0" max="10" step="0.05" inputmode="decimal" value="7"></div>
+<div><label for="e2">Môn tự chọn 1</label><input id="e2" type="number" min="0" max="10" step="0.05" inputmode="decimal" value="7"></div>
+<div><label for="e3">Môn tự chọn 2</label><input id="e3" type="number" min="0" max="10" step="0.05" inputmode="decimal" value="7"></div>
+</div>
+<p class="sub">Điểm trung bình cả năm (học bạ)</p>
+<div class="f3" id="tn-h">
+<div><label for="h0">Lớp 10</label><input id="h0" type="number" min="0" max="10" step="0.01" inputmode="decimal" value="7.5"></div>
+<div><label for="h1">Lớp 11</label><input id="h1" type="number" min="0" max="10" step="0.01" inputmode="decimal" value="7.5"></div>
+<div><label for="h2">Lớp 12</label><input id="h2" type="number" min="0" max="10" step="0.01" inputmode="decimal" value="7.5"></div>
+</div>
+<div class="f2">
+<div><label for="kk">Điểm khuyến khích (giải thưởng)</label><select id="kk"><option value="0">Không có</option><option value="1">+1 (giải ba cấp tỉnh)</option><option value="1.5">+1,5 (giải nhì tỉnh, khuyến khích quốc gia)</option><option value="2">+2 (giải nhất tỉnh, giải quốc gia)</option></select></div>
+<div><label for="ut">Điểm ưu tiên xét tốt nghiệp</label><select id="ut"><option value="0">Không có</option><option value="0.25">+0,25 (diện 2)</option><option value="0.5">+0,5 (diện 3)</option></select></div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+</section>
+
+<article class="art">
+<h2>Công thức tính điểm xét tốt nghiệp</h2>
+<p class="formula">ĐXTN = [(Tổng điểm 4 bài thi + Tổng điểm khuyến khích) ÷ 4 + ĐTB các năm học] ÷ 2 + Điểm ưu tiên</p>
+<p class="formula">ĐTB các năm học = (ĐTB lớp 10 × 1 + ĐTB lớp 11 × 2 + ĐTB lớp 12 × 3) ÷ 6</p>
+<p>Các điểm trung bình và điểm xét tốt nghiệp được làm tròn đến hai chữ số thập phân. Công thức này áp dụng từ năm 2025 theo Thông tư 24/2024/TT-BGDĐT; dự thảo quy chế thi năm 2027 Bộ GD&amp;ĐT đưa ra lấy ý kiến cuối tháng 11/2026 giữ cách tính này.</p>
+<h2>Ví dụ</h2>
+<p>Bạn A thi được Toán 8, Văn 7, Anh 7,5, Lý 8,5 (tổng 31), có giải nhất học sinh giỏi cấp tỉnh (+2), điểm trung bình lớp 10, 11, 12 lần lượt 7,5; 8,0; 8,4, không có ưu tiên.</p>
+<ul>
+<li>ĐTB các năm học = (7,5 + 8,0 × 2 + 8,4 × 3) ÷ 6 = 8,12</li>
+<li>Phần điểm thi = (31 + 2) ÷ 4 = 8,25</li>
+<li>ĐXTN = (8,25 + 8,12) ÷ 2 = 8,19, đỗ tốt nghiệp</li>
+</ul>
+<h2>Điều kiện đỗ tốt nghiệp</h2>
+<ul>
+<li>Điểm xét tốt nghiệp từ 5,0 trở lên.</li>
+<li>Tất cả các bài thi đều trên 1,0 điểm (thang 10). Có môn từ 1,0 trở xuống là bị điểm liệt, trượt dù tổng cao.</li>
+<li>Đủ điều kiện dự thi và không bị kỷ luật hủy kết quả thi.</li>
+</ul>
+<h2>Điểm ưu tiên và khuyến khích</h2>
+<p>Điểm ưu tiên xét tốt nghiệp khác với điểm ưu tiên khu vực khi xét tuyển đại học: diện 2 được cộng 0,25, diện 3 được cộng 0,5; có nhiều diện thì chỉ lấy mức cao nhất. Điểm khuyến khích từ giải học sinh giỏi, khoa học kỹ thuật, văn nghệ, thể thao… tối đa 2 điểm và chỉ tính giải cao nhất.</p>
+<h2>Câu hỏi thường gặp</h2><div class="faqs">
+<h3>Điểm tốt nghiệp có dùng để xét tuyển đại học không?</h3><p>Thường không. Phần lớn trường xét bằng tổng điểm 3 môn của tổ hợp, xem <a href="/cach-tinh-diem-xet-tuyen-2027">cách tính điểm xét tuyển</a>.</p>
+<h3>Học bạ cao thì thi được bao nhiêu là đỗ?</h3><p>Ô kết quả phía trên cho biết điểm thi trung bình tối thiểu cần đạt để đủ 5,0 với học bạ của bạn.</p>
+</div>
+<p class="note">Kết quả để tham khảo. Quy chế thi năm 2027 chính thức sẽ do Bộ GD&amp;ĐT ban hành.</p>
+</article>
+</main>
+<footer><div class="wrap">
+<div><b>Điểm Xét Tuyển</b><p>Công cụ tham khảo miễn phí, không thay thế thông báo chính thức của Bộ GD&amp;ĐT và các trường.</p>
+<p class="flinks"><a href="/tinh-diem-tot-nghiep">Tính điểm tốt nghiệp</a><a href="/tinh-diem-hoc-ba">Tính điểm học bạ</a><a href="/tinh-diem-trung-binh-mon">Tính điểm trung bình môn</a><a href="/diem-dau-truong-nao">Bao nhiêu điểm đậu trường nào</a><a href="/to-hop">Khối thi</a><a href="/tinh-thanh">Trường theo tỉnh</a><a href="/nganh">Ngành</a><a href="/diem-chuan-2027">Điểm chuẩn 2027</a></p><p class="flinks"><a href="/gioi-thieu">Giới thiệu</a><a href="/huong-dan">Hướng dẫn</a><a href="/lien-he">Liên hệ</a><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a><a href="/dieu-khoan">Điều khoản</a></p></div>
+<div><p>Điểm chuẩn 2026 theo phương thức điểm thi tốt nghiệp THPT (thang 30, đã gồm điểm ưu tiên), tổng hợp từ huongnghiep.hocmai.vn. Trang ghi nhận lượt truy cập ẩn danh để thống kê.</p></div>
+</div></footer>
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const f2=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const norm=s=>{s=s.replace(/\(.*?\)/g,'').trim().replace(/^(Ngành|Nhóm ngành|Chương trình)\s+/i,'').replace(/^CT\s+\S+\s+/,'');s=s.split(/,? chuyên ngành| - |– /)[0];return s.trim().toLowerCase().replace(/hoá/g,'hóa').replace(/hoà/g,'hòa').replace(/\s+/g,' ')};
+const track=(e,x)=>{try{if(/claude/.test(location.hostname))return;navigator.sendBeacon('/api/track',new Blob([JSON.stringify(Object.assign({e,r:document.referrer||''},x||{}))],{type:'application/json'}))}catch(_){}};
+try{if(!sessionStorage.getItem('dxt-v')){sessionStorage.setItem('dxt-v','1');track('visit')}}catch(e){}
+async function loadData(){const d=await (await fetch('/data.json')).json();
+ const S=d.s.map((s,i)=>({i,code:s[0],name:s[1],city:s[2],slug:s[3],rows:[]}));
+ d.r.forEach(([si,nm,ti,v])=>S[si].rows.push({nm,t:d.t[ti].split(','),v:v/100}));
+ S.forEach(s=>s.rows.sort((a,b)=>b.v-a.v));return S.filter(s=>s.rows.length)}
+function schoolPicker(input,list,S,onPick){
+ list.innerHTML=S.map(s=>`<option value="${s.name.replace(/"/g,'&quot;')}">${s.code} · ${s.city}</option>`).join('');
+ const find=()=>{const v=fold(input.value.trim());if(!v)return null;return S.find(s=>fold(s.name)===v)||S.find(s=>fold(s.code)===v)||null};
+ input.addEventListener('change',()=>{const s=find();if(s)onPick(s)});
+ input.addEventListener('input',()=>{const s=find();if(s)onPick(s)});
+}
+
+const R2=n=>Math.round(n*100+1e-9)/100;
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)?null:Math.max(0,Math.min(10,v))};
+const KEYS=['e0','e1','e2','e3','h0','h1','h2','kk','ut'];
+try{const s=JSON.parse(localStorage.getItem('dxt-tn')||'{}');KEYS.forEach(k=>{if(s[k]!=null&&s[k]!=='')$(k).value=s[k]})}catch(e){}
+function calc(){
+ const ex=[0,1,2,3].map(i=>num('e'+i)),hb=[0,1,2].map(i=>num('h'+i)),kk=+$('kk').value,ut=+$('ut').value;
+ try{const s={};KEYS.forEach(k=>s[k]=$(k).value);localStorage.setItem('dxt-tn',JSON.stringify(s))}catch(e){}
+ if(hb.some(v=>v==null)){$('res').innerHTML='<p>Nhập đủ điểm trung bình lớp 10, 11, 12.</p>';return}
+ const tb=R2((hb[0]+hb[1]*2+hb[2]*3)/6);
+ // điểm thi trung bình tối thiểu để đạt 5,0: (T+kk)/4 >= 2*(5-ut) - tb
+ const needAvg=Math.max(0,((2*(5-ut)-tb)*4-kk)/4);
+ let h=`<p>Điểm trung bình các năm học: <b>${f2(tb)}</b></p>`;
+ if(ex.some(v=>v==null)){h+=`<p class="big">Cần điểm thi trung bình từ <b>${f2(Math.max(needAvg,1.05))}</b></p><p>Mỗi môn thi trung bình bấy nhiêu (và không môn nào từ 1,0 trở xuống) là đủ 5,0 điểm xét tốt nghiệp. Nhập đủ 4 môn để xem điểm chính xác.</p>`;$('res').innerHTML=h;return}
+ const tot=ex.reduce((a,b)=>a+b,0),part=R2((tot+kk)/4),dx=R2((part+tb)/2+ut),liet=ex.some(v=>v<=1);
+ h+=`<p>Phần điểm thi: (${f2(tot)}${kk?' + '+f2(kk):''}) ÷ 4 = <b>${f2(part)}</b></p>`;
+ h+=`<p class="big">Điểm xét tốt nghiệp <b>${f2(dx)}</b></p>`;
+ h+=liet?`<p class="no">Có môn thi từ 1,0 điểm trở xuống (điểm liệt), nên chưa đỗ tốt nghiệp dù tổng điểm thế nào.</p>`:dx>=5?`<p class="ok">Đỗ tốt nghiệp. Bạn cao hơn mức 5,0 là ${f2(dx-5)} điểm.</p>`:`<p class="no">Chưa đỗ: còn thiếu ${f2(5-dx)} điểm. Với học bạ này, điểm thi trung bình cần từ ${f2(needAvg)} mỗi môn.</p>`;
+ h+=`<p class="note">Muốn biết điểm thi này vào được đại học nào? <a href="/#tinh-diem">Tính điểm xét tuyển</a>.</p>`;
+ $('res').innerHTML=h}
+KEYS.forEach(k=>$(k).addEventListener('input',calc));calc();
+}
+</script><script>try{if(!sessionStorage.getItem('dxt-v')){sessionStorage.setItem('dxt-v','1');navigator.sendBeacon('/api/track',new Blob([JSON.stringify({e:'visit',r:document.referrer||''})],{type:'application/json'}))}}catch(e){}</script>
+</body>
+</html>

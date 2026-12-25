@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<title>Cần bao nhiêu điểm để đậu? Tính ngược điểm trường mơ ước 2027 | Điểm Xét Tuyển</title>
+<meta name="description" content="Chọn trường, ngành mơ ước và nhập điểm thi thử: biết ngay các môn còn lại cần bao nhiêu điểm theo quy chế 2027. Tạo ảnh manifest 2027 để đăng story.">
+<link rel="canonical" href="https://diemxettuyen.io.vn/muc-tieu">
+<meta property="og:type" content="article"><meta property="og:url" content="https://diemxettuyen.io.vn/muc-tieu"><meta property="og:title" content="Cần bao nhiêu điểm để đậu? Tính ngược điểm trường mơ ước 2027 | Điểm Xét Tuyển"><meta property="og:description" content="Chọn trường, ngành mơ ước và nhập điểm thi thử: biết ngay các môn còn lại cần bao nhiêu điểm theo quy chế 2027. Tạo ảnh manifest 2027 để đăng story."><meta property="og:locale" content="vi_VN">
+<meta name="google-adsense-account" content="ca-pub-7745582669790401">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7745582669790401" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3bb3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbfcff'/%3E%3Cellipse cx='32' cy='33' rx='26' ry='20' fill='none' stroke='%23e0312b' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23e0312b'%3E10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i>10</i>Điểm Xét Tuyển</a>
+<nav class="nav" aria-label="Mục chính"><a href="/#tinh-diem">Tính điểm</a><a href="/truong">Trường</a><a href="/nganh">Ngành</a><a href="/muc-tieu">Điểm cần đạt</a><a href="/so-sanh">So sánh</a><a href="/tinh-diem-tot-nghiep">Điểm tốt nghiệp</a><a href="/tinh-diem-hoc-ba">Điểm học bạ</a><a href="/tinh-diem-trung-binh-mon">Điểm TB môn</a><a href="/huong-dan">Hướng dẫn</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>/</span><span>Điểm cần đạt</span></nav>
+<h1>Bạn cần bao nhiêu điểm để đậu?</h1>
+<p class="lead">Chọn trường và ngành mơ ước, nhập điểm thi thử của các môn bạn đã biết. Trang tính các môn còn lại cần đạt bao nhiêu, theo quy chế 2027 và điểm chuẩn năm 2026.</p>
+
+<section class="tool" aria-label="Tính điểm cần đạt">
+<div class="f2">
+<div><label for="sch">Trường mơ ước</label><input id="sch" list="schl" placeholder="Gõ tên hoặc mã trường" autocomplete="off"><datalist id="schl"></datalist></div>
+<div><label for="maj">Ngành</label><select id="maj" disabled><option>Chọn trường trước</option></select></div>
+</div>
+<div class="f3">
+<div><label for="th">Tổ hợp</label><select id="th" disabled></select></div>
+<div><label for="kv">Khu vực</label><select id="kv"><option value="0">KV3</option><option value="0.25">KV2</option><option value="0.5">KV2-NT</option><option value="0.75">KV1</option></select></div>
+<div><label for="dt">Đối tượng ưu tiên</label><select id="dt"><option value="0">Không có</option><option value="1">UT2</option><option value="2">UT1</option></select></div>
+</div>
+<div class="f2">
+<div><label for="goal">Điểm mục tiêu (đã gồm ưu tiên)</label><input id="goal" type="number" step="0.05" min="10" max="30" inputmode="decimal"></div>
+<div><span class="lbl">Cộng thêm cho chắc</span><div class="chips" id="pad"><button type="button" data-p="0" aria-pressed="true">Bằng điểm chuẩn</button><button type="button" data-p="0.5" aria-pressed="false">+0,5</button><button type="button" data-p="1" aria-pressed="false">+1</button></div></div>
+</div>
+<p class="sub">Điểm thi thử của bạn, để trống môn chưa biết</p>
+<div class="f3" id="subs"></div>
+<div class="res" id="res" aria-live="polite"><p>Chọn trường và ngành để bắt đầu.</p></div>
+</section>
+
+<section class="tool mani" aria-label="Tạo ảnh manifest">
+<h2>Tạo ảnh manifest 2027</h2>
+<p class="note">Viết mục tiêu ra, đăng lên story để tự nhắc mình mỗi ngày.</p>
+<div class="f2">
+<div><label for="mname">Tên trường trên ảnh</label><input id="mname" maxlength="40" placeholder="Ví dụ: NEU, Bách khoa, UEH"></div>
+<div><label for="mmaj">Ngành</label><input id="mmaj" maxlength="48"></div>
+</div>
+<div class="f2">
+<div><label for="mgoal">Điểm mục tiêu</label><input id="mgoal" maxlength="8" placeholder="27+"></div>
+<div><span class="lbl">Mẫu ảnh</span><div class="chips" id="tpl"><button type="button" data-t="0" aria-pressed="true">Trang vở</button><button type="button" data-t="1" aria-pressed="false">Dear future me</button></div></div>
+</div>
+<button type="button" class="go" id="mk">Tạo ảnh manifest</button>
+</section>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="mbox">
+<h3 id="mt">Ảnh manifest của bạn</h3>
+<img id="shot" alt="Ảnh manifest mục tiêu đại học">
+<p class="hint" id="shint"></p>
+<div class="acts"><button type="button" class="btn" id="mclose">Đóng</button><button type="button" class="btn main" id="msave">Lưu ảnh</button></div>
+</div>
+</div>
+<p class="more">Chưa rõ cách tính ưu tiên? Đọc <a href="/diem-uu-tien-khu-vuc-2027">điểm ưu tiên khu vực 2027</a>. Muốn xem các trường khác? <a href="/so-sanh">So sánh trường</a>.</p>
+</main>
+<footer><div class="wrap">
+<div><b>Điểm Xét Tuyển</b><p>Công cụ tham khảo miễn phí, không thay thế thông báo chính thức của Bộ GD&amp;ĐT và các trường.</p>
+<p class="flinks"><a href="/tinh-diem-tot-nghiep">Tính điểm tốt nghiệp</a><a href="/tinh-diem-hoc-ba">Tính điểm học bạ</a><a href="/tinh-diem-trung-binh-mon">Tính điểm trung bình môn</a><a href="/diem-dau-truong-nao">Bao nhiêu điểm đậu trường nào</a><a href="/to-hop">Khối thi</a><a href="/tinh-thanh">Trường theo tỉnh</a><a href="/nganh">Ngành</a><a href="/diem-chuan-2027">Điểm chuẩn 2027</a></p><p class="flinks"><a href="/gioi-thieu">Giới thiệu</a><a href="/huong-dan">Hướng dẫn</a><a href="/lien-he">Liên hệ</a><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a><a href="/dieu-khoan">Điều khoản</a></p></div>
+<div><p>Điểm chuẩn 2026 theo phương thức điểm thi tốt nghiệp THPT (thang 30, đã gồm điểm ưu tiên), tổng hợp từ huongnghiep.hocmai.vn. Trang ghi nhận lượt truy cập ẩn danh để thống kê.</p></div>
+</div></footer>
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const f2=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const norm=s=>{s=s.replace(/\(.*?\)/g,'').trim().replace(/^(Ngành|Nhóm ngành|Chương trình)\s+/i,'').replace(/^CT\s+\S+\s+/,'');s=s.split(/,? chuyên ngành| - |– /)[0];return s.trim().toLowerCase().replace(/hoá/g,'hóa').replace(/hoà/g,'hòa').replace(/\s+/g,' ')};
+const track=(e,x)=>{try{if(/claude/.test(location.hostname))return;navigator.sendBeacon('/api/track',new Blob([JSON.stringify(Object.assign({e,r:document.referrer||''},x||{}))],{type:'application/json'}))}catch(_){}};
+try{if(!sessionStorage.getItem('dxt-v')){sessionStorage.setItem('dxt-v','1');track('visit')}}catch(e){}
+async function loadData(){const d=await (await fetch('/data.json')).json();
+ const S=d.s.map((s,i)=>({i,code:s[0],name:s[1],city:s[2],slug:s[3],rows:[]}));
+ d.r.forEach(([si,nm,ti,v])=>S[si].rows.push({nm,t:d.t[ti].split(','),v:v/100}));
+ S.forEach(s=>s.rows.sort((a,b)=>b.v-a.v));return S.filter(s=>s.rows.length)}
+function schoolPicker(input,list,S,onPick){
+ list.innerHTML=S.map(s=>`<option value="${s.name.replace(/"/g,'&quot;')}">${s.code} · ${s.city}</option>`).join('');
+ const find=()=>{const v=fold(input.value.trim());if(!v)return null;return S.find(s=>fold(s.name)===v)||S.find(s=>fold(s.code)===v)||null};
+ input.addEventListener('change',()=>{const s=find();if(s)onPick(s)});
+ input.addEventListener('input',()=>{const s=find();if(s)onPick(s)});
+}
+
+const SUBJ={"A00": "Toán,Vật lý,Hóa học", "A01": "Toán,Vật lý,Tiếng Anh", "A02": "Toán,Vật lý,Sinh học", "B00": "Toán,Hóa học,Sinh học", "B03": "Toán,Sinh học,Ngữ văn", "B08": "Toán,Sinh học,Tiếng Anh", "C00": "Ngữ văn,Lịch sử,Địa lý", "C01": "Ngữ văn,Toán,Vật lý", "C02": "Ngữ văn,Toán,Hóa học", "C03": "Ngữ văn,Toán,Lịch sử", "C04": "Ngữ văn,Toán,Địa lý", "D01": "Ngữ văn,Toán,Tiếng Anh", "D02": "Ngữ văn,Toán,Tiếng Nga", "D03": "Ngữ văn,Toán,Tiếng Pháp", "D04": "Ngữ văn,Toán,Tiếng Trung", "D06": "Ngữ văn,Toán,Tiếng Nhật", "D07": "Toán,Hóa học,Tiếng Anh", "D09": "Toán,Lịch sử,Tiếng Anh", "D10": "Toán,Địa lý,Tiếng Anh", "D14": "Ngữ văn,Lịch sử,Tiếng Anh", "D15": "Ngữ văn,Địa lý,Tiếng Anh"};
+let S=[],cur=null,pad=0,tpl=0;
+const st=(()=>{try{return JSON.parse(localStorage.getItem('dxt-goal')||'{}')}catch(e){return {}}})();
+const save=()=>{try{localStorage.setItem('dxt-goal',JSON.stringify(st))}catch(e){}};
+function setChips(id,attr,val){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))))}
+function pickSchool(s,keep){cur=s;$('sch').value=s.name;st.s=s.slug;
+ const m=$('maj');m.disabled=false;m.innerHTML=s.rows.map((r,i)=>`<option value="${i}">${r.nm} · ${f2(r.v)}</option>`).join('');
+ if(keep&&st.r!=null&&st.r<s.rows.length)m.value=st.r;else st.r=0;
+ if(!$('mname').dataset.edited)$('mname').value=s.name;
+ pickMajor(keep)}
+function pickMajor(keep){const r=cur.rows[+$('maj').value];st.r=+$('maj').value;
+ const th=$('th');th.disabled=false;th.innerHTML=r.t.map(t=>`<option>${t}</option>`).join('');
+ if(keep&&st.t&&r.t.includes(st.t))th.value=st.t;
+ if(!keep||!st.g){$('goal').value=r.v.toFixed(2)}
+ if(!$('mmaj').dataset.edited)$('mmaj').value=r.nm.replace(/\s*\(.*?\)\s*/g,' ').trim();
+ drawSubs(keep)}
+function drawSubs(keep){const t=$('th').value;st.t=t;const names=(SUBJ[t]||'Môn 1,Môn 2,Môn 3').split(',');
+ const old=keep&&st.m?st.m:[];$('subs').innerHTML=names.map((n,i)=>`<div><label for="s${i}">${n}</label><input id="s${i}" type="number" min="0" max="10" step="0.25" inputmode="decimal" placeholder="?" value="${old[i]??''}"></div>`).join('');
+ names.forEach((_,i)=>$('s'+i).addEventListener('input',calc));calc()}
+function need(c,M){ // tổng 3 môn s nhỏ nhất để s + ưu tiên(s) >= c
+ if(c-M<22.5)return Math.max(0,c-M);return (c-4*M)/(1-M/7.5)}
+function calc(){if(!cur)return;const r=cur.rows[st.r];
+ const M=(+$('kv').value)+(+$('dt').value);let g=parseFloat(String($('goal').value).replace(',','.'));
+ if(isNaN(g))g=r.v;const target=Math.min(30,g+pad);st.g=$('goal').value!==r.v.toFixed(2)?$('goal').value:'';
+ const sc=[0,1,2].map(i=>{const v=parseFloat(String($('s'+i)?.value??'').replace(',','.'));return isNaN(v)?null:Math.max(0,Math.min(10,v))});
+ st.m=sc.map(v=>v??'');save();
+ const tot=need(target,M),known=sc.filter(v=>v!=null),sum=known.reduce((a,b)=>a+b,0),left=3-known.length;
+ const names=(SUBJ[$('th').value]||'Môn 1,Môn 2,Môn 3').split(',');
+ let h=`<p class="big">Cần tổng 3 môn <b>${f2(tot)}</b></p><p>Để đạt ${f2(target)} điểm xét tuyển${M?` (đã tính ưu tiên ${f2(target-tot)} điểm)`:''}. Điểm chuẩn 2026 của ngành này: ${f2(r.v)}.</p>`;
+ if(tot>30){h=`<p class="big">Mục tiêu vượt 30 điểm</p><p>Hãy giảm phần cộng thêm hoặc điểm mục tiêu.</p>`}
+ else if(left===0){const d=sum-tot;h+=d>=0?`<p class="ok">Với điểm hiện tại (${f2(sum)}), bạn đã vượt mục tiêu ${f2(d)} điểm.</p>`:`<p class="no">Với điểm hiện tại (${f2(sum)}), bạn còn thiếu ${f2(-d)} điểm. Trung bình mỗi môn cần thêm ${f2(-d/3)}.</p>`}
+ else if(left<3){const each=(tot-sum)/left,miss=names.filter((_,i)=>sc[i]==null).join(' và ');
+  h+=each>10?`<p class="no">${miss} cần trên 10 điểm, chưa thể đạt. Hãy nâng các môn còn lại hoặc chọn ngành khác.</p>`:each<=0?`<p class="ok">Các môn đã nhập đủ đạt mục tiêu.</p>`:`<p class="${each>9?'no':'ok'}">${miss} cần trung bình <b>${f2(each)}</b> điểm${left>1?' mỗi môn':''}.</p>`}
+ else h+=`<p>Trung bình mỗi môn cần ${f2(tot/3)} điểm. Nhập điểm thi thử để xem các môn còn lại cần bao nhiêu.</p>`;
+ h+=`<p class="note">Chưa tính môn nhân hệ số và điểm cộng. Điểm chuẩn 2027 có thể khác 2026.</p>`;
+ $('res').innerHTML=h;if(!$('mgoal').dataset.edited)$('mgoal').value=(Math.ceil(target*4)/4).toLocaleString('vi-VN')+'+'}
+['mname','mmaj','mgoal'].forEach(id=>$(id).addEventListener('input',()=>{$(id).dataset.edited=1}));
+$('maj').addEventListener('change',()=>{st.g='';pickMajor(false)});$('th').addEventListener('change',()=>drawSubs(false));
+['kv','dt','goal'].forEach(id=>$(id).addEventListener('input',()=>{st[id]=$(id).value;calc()}));
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pad=+b.dataset.p;st.p=pad;setChips('pad','p',b.dataset.p);calc()});
+$('tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tpl=+b.dataset.t;setChips('tpl','t',b.dataset.t)});
+
+// ---- ảnh manifest ----
+function wrap(x,t,maxW){const w=t.split(' '),L=[];let l='';for(const s of w){const n=l?l+' '+s:s;if(x.measureText(n).width>maxW&&l){L.push(l);l=s}else l=n}if(l)L.push(l);return L}
+async function makeImage(){try{await Promise.all(['800 80px Lexend','400 40px Lexend','120px "Patrick Hand"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+ const name=$('mname').value.trim()||'Trường mơ ước',maj=$('mmaj').value.trim(),goal=$('mgoal').value.trim()||'27+';
+ const L=(w,s)=>`${w} ${s}px Lexend, system-ui, sans-serif`,H=s=>`${s}px "Patrick Hand", "Comic Sans MS", cursive`;
+ if(tpl===0){x.fillStyle='#fbfcff';x.fillRect(0,0,1080,1920);
+  x.strokeStyle='rgba(122,108,214,.22)';x.lineWidth=2;for(let i=0;i<=1080;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,1920);x.stroke()}for(let j=0;j<=1920;j+=60){x.beginPath();x.moveTo(0,j);x.lineTo(1080,j);x.stroke()}
+  x.strokeStyle='#e0312b';x.lineWidth=4;x.beginPath();x.moveTo(120,0);x.lineTo(120,1920);x.stroke();
+  x.fillStyle='#e0312b';x.font=L(700,40);x.fillText('MANIFEST 2027',180,220);
+  x.fillStyle='#1b2140';x.font=L(400,44);x.fillText('Mình sẽ đỗ',180,360);
+  x.font=L(800,name.length>16?84:112);let y=490;for(const l of wrap(x,name,820).slice(0,3)){x.fillText(l,180,y);y+=name.length>16?100:126}
+  if(maj){x.fillStyle='#1f3bb3';x.font=L(600,48);for(const l of wrap(x,maj,820).slice(0,2)){x.fillText(l,180,y+20);y+=64}}
+  y=Math.max(y+120,1000);x.fillStyle='#1b2140';x.font=L(400,40);x.fillText('Mục tiêu',180,y);
+  x.fillStyle='#e0312b';x.font=H(220);const gw=x.measureText(goal).width;x.fillText(goal,190,y+210);
+  x.strokeStyle='#e0312b';x.lineWidth=7;x.beginPath();x.ellipse(190+gw/2,y+135,gw/2+70,125,-0.06,0,Math.PI*2);x.stroke();
+  x.fillStyle='#1b2140';x.font=H(64);x.fillText('Hẹn gặp mình ở giảng đường!',180,y+420);
+  x.fillStyle='rgba(255,228,92,.85)';x.fillRect(170,1740,760,90);x.fillStyle='#1b2140';x.font=L(700,46);x.fillText('diemxettuyen.io.vn',190,1800)}
+ else{const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#11163a');g.addColorStop(1,'#26307a');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<70;i++){const a=(i*7919)%1080,b=(i*104729)%1500;x.globalAlpha=.25+((i*37)%60)/100;x.fillRect(a,b,3,3)}x.globalAlpha=1;
+  x.fillStyle='#ffe45c';x.font=H(76);x.fillText('Dear future me,',110,300);
+  x.fillStyle='#e7eaff';x.font=L(400,44);x.fillText('Tháng 8 năm 2027, mình đã đỗ',110,440);
+  x.fillStyle='#ffffff';x.font=L(800,name.length>16?84:110);let y=580;for(const l of wrap(x,name,860).slice(0,3)){x.fillText(l,110,y);y+=name.length>16?100:124}
+  if(maj){x.fillStyle='#93a8ff';x.font=L(600,48);for(const l of wrap(x,maj,860).slice(0,2)){x.fillText(l,110,y+20);y+=64}}
+  y=Math.max(y+140,1080);x.fillStyle='#e7eaff';x.font=L(400,40);x.fillText('với',110,y);x.fillStyle='#ffe45c';x.font=H(220);x.fillText(goal+' điểm',110,y+200);
+  x.fillStyle='#e7eaff';x.font=L(400,42);x.fillText('Mọi cố gắng hôm nay đều có ý nghĩa.',110,y+330);
+  x.fillStyle='#ffe45c';x.font=L(700,46);x.fillText('2K9  ·  diemxettuyen.io.vn',110,1800)}
+ return c}
+let SHOT=null,SHOTBLOB=null;
+const INAPP=/FBAN|FBAV|FB_IAB|Instagram|Zalo|musical_ly|TikTok|Line\//i.test(navigator.userAgent),MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('mk').addEventListener('click',async()=>{$('modal').hidden=false;$('shot').removeAttribute('src');$('shint').textContent='Đang tạo ảnh…';
+ SHOT=await makeImage();SHOTBLOB=null;SHOT.toBlob(b=>{SHOTBLOB=b},'image/png');$('shot').src=SHOT.toDataURL('image/png');track('image');
+ $('shint').textContent=INAPP?'Nhấn giữ ảnh rồi chọn Lưu ảnh. Nếu không được, mở trang bằng Chrome hoặc Safari.':'Bấm Lưu ảnh, hoặc nhấn giữ ảnh để lưu rồi đăng lên story.';$('mclose').focus()});
+$('msave').addEventListener('click',async()=>{if(!SHOT)return;const hint=t=>{$('shint').textContent=t};
+ const blob=SHOTBLOB||await new Promise(r=>SHOT.toBlob(r,'image/png'));const NAME='manifest-2027.png';
+ if(MOBILE&&!INAPP){try{const f=new File([blob],NAME,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});hint('Chọn "Lưu hình ảnh" (iPhone) hoặc "Lưu vào thiết bị" để cất ảnh vào máy.');return}}catch(e){if(e&&e.name==='AbortError')return}}
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=NAME;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}catch(e){}
+ hint(INAPP||MOBILE?'Nếu ảnh chưa vào máy, hãy nhấn giữ ảnh rồi chọn Lưu ảnh.':'Đã tải ảnh về thư mục Tải xuống.')});
+const close=()=>{$('modal').hidden=true;$('mk').focus()};$('mclose').addEventListener('click',close);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)close()});
+
+loadData().then(d=>{S=d;schoolPicker($('sch'),$('schl'),S,s=>pickSchool(s,false));
+ if(st.kv)$('kv').value=st.kv;if(st.dt)$('dt').value=st.dt;if(st.p){pad=+st.p;setChips('pad','p',st.p)}
+ const q=new URLSearchParams(location.search).get('s');const pre=S.find(s=>s.slug===(q||st.s));
+ if(pre){pickSchool(pre,!q||q===st.s);if(st.g&&(!q||q===st.s)){$('goal').value=st.g;calc()}}});
+}
+</script><script>try{if(!sessionStorage.getItem('dxt-v')){sessionStorage.setItem('dxt-v','1');navigator.sendBeacon('/api/track',new Blob([JSON.stringify({e:'visit',r:document.referrer||''})],{type:'application/json'}))}}catch(e){}</script>
+</body>
+</html>
