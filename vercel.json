@@ -4,22 +4,32 @@
   "redirects": [
     {
       "source": "/lop",
-      "destination": "https://tools.diemxettuyen.io.vn/",
+      "destination": "https://class.diemxettuyen.io.vn/",
       "permanent": true
     },
     {
       "source": "/lop/:path*",
-      "destination": "https://tools.diemxettuyen.io.vn/:path*",
+      "destination": "https://class.diemxettuyen.io.vn/:path*",
       "permanent": true
     },
     {
       "source": "/tools",
-      "destination": "https://tools.diemxettuyen.io.vn/",
+      "destination": "https://class.diemxettuyen.io.vn/",
       "permanent": true
     },
     {
       "source": "/tools/:path*",
-      "destination": "https://tools.diemxettuyen.io.vn/:path*",
+      "destination": "https://class.diemxettuyen.io.vn/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/class",
+      "destination": "https://class.diemxettuyen.io.vn/",
+      "permanent": true
+    },
+    {
+      "source": "/chem",
+      "destination": "https://chem.diemxettuyen.io.vn/",
       "permanent": true
     }
   ]
