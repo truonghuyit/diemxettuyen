@@ -63,9 +63,9 @@ const PK = (() => {
   function fit() {
     const v = document.querySelector('.viewer'), p = document.querySelector('.pages'); if (!v || !p) return;
     const first = p.querySelector('.sheet'); if (!first) return;
-    p.style.transform = ''; p.style.width = ''; p.style.height = '';
+    p.style.zoom = '';
     const avail = v.clientWidth - 32, w = first.offsetWidth, k = Math.min(1, avail / w);
-    p.style.transform = `scale(${k})`; p.style.width = (100 / k) + '%'; p.style.marginBottom = (-(1 - k) * p.scrollHeight) + 'px';
+    p.style.zoom = k; // zoom thu nhỏ cả khung chiếm chỗ, không để lại khoảng trống
   }
   function init(render) {
     restore();
@@ -82,6 +82,7 @@ const PK = (() => {
     document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => { run(); setTimeout(() => window.print(), 60); }));
     document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => { if (!confirm('Xóa các thông tin đã nhập và trở về mẫu mặc định?')) return; try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }));
     addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(document.querySelector('.viewer'));
     document.fonts && document.fonts.ready.then(fit);
     run();
     return run;

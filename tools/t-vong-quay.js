@@ -2,7 +2,7 @@
   const cv = document.getElementById('wh'), x = cv.getContext('2d'), S = cv.width, R = S / 2 - 8;
   const res = document.getElementById('res'), btn = document.getElementById('spin'), rm = document.getElementById('rm'), snd = document.getElementById('snd');
   const calledEl = document.getElementById('called'), cnt = document.getElementById('cnt');
-  const COLORS = ['#1f3bb3', '#e0312b', '#127a4a', '#b25e00', '#6a3fc1', '#0b7a8a', '#c2185b', '#3d5a80'];
+  const COLORS = ['#f2c94c', '#9fd6c7', '#f3a9a3', '#a9c4ee', '#efe9da', '#cdb9e8', '#f6c08f', '#b9dc8f'];
   let rot = 0, spinning = false, called = [];
 
   const pool = () => { const st = LOP.cur().students; return rm.checked ? st.filter(n => !called.includes(n)) : st.slice(); };
@@ -13,8 +13,8 @@
     x.clearRect(0, 0, S, S);
     x.save(); x.translate(S / 2, S / 2);
     if (!k) {
-      x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.fillStyle = '#dfe2f0'; x.fill();
-      x.fillStyle = '#5b6386'; x.font = '600 40px Lexend, sans-serif'; x.textAlign = 'center';
+      x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.strokeStyle = 'rgba(238,243,238,.5)'; x.lineWidth = 4; x.setLineDash([14, 12]); x.stroke(); x.setLineDash([]);
+      x.fillStyle = '#eef3ee'; x.font = "40px 'Patrick Hand', cursive"; x.textAlign = 'center';
       x.fillText(LOP.cur().students.length ? 'Đã gọi hết cả lớp' : 'Chưa có danh sách lớp', 0, 12);
       x.restore(); return;
     }
@@ -23,13 +23,13 @@
       const a = rot + i * seg;
       x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, a, a + seg); x.closePath();
       x.fillStyle = COLORS[i % COLORS.length]; if (k % COLORS.length === 1 && i === k - 1) x.fillStyle = COLORS[3];
-      x.fill(); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 2; x.stroke();
-      x.save(); x.rotate(a + seg / 2); x.fillStyle = '#fff'; x.font = `600 ${fs}px Lexend, sans-serif`; x.textAlign = 'right'; x.textBaseline = 'middle';
+      x.fill(); x.strokeStyle = '#1e3b33'; x.lineWidth = 3; x.stroke();
+      x.save(); x.rotate(a + seg / 2); x.fillStyle = '#17231f'; x.font = `600 ${fs}px 'Be Vietnam Pro', sans-serif`; x.textAlign = 'right'; x.textBaseline = 'middle';
       let t = short(names[i], k); while (x.measureText(t).width > R - 110 && t.length > 3) t = t.slice(0, -2) + '…';
       x.fillText(t, R - 24, 0); x.restore();
     }
-    x.beginPath(); x.arc(0, 0, 64, 0, Math.PI * 2); x.fillStyle = '#fbfcff'; x.fill(); x.lineWidth = 6; x.strokeStyle = '#1b2140'; x.stroke();
-    x.fillStyle = '#e0312b'; x.font = '700 30px Lexend, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(k, 0, 2);
+    x.beginPath(); x.arc(0, 0, 64, 0, Math.PI * 2); x.fillStyle = '#1e3b33'; x.fill(); x.lineWidth = 6; x.strokeStyle = '#eef3ee'; x.stroke();
+    x.fillStyle = '#f2c94c'; x.font = "700 30px 'Be Vietnam Pro', sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(k, 0, 2);
     x.restore();
   }
   function renderCalled() {
