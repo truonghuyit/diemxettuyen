@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://print.diemxettuyen.io.vn/sitemap.xml

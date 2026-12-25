@@ -31,6 +31,11 @@
       "source": "/chem",
       "destination": "https://chem.diemxettuyen.io.vn/",
       "permanent": true
+    },
+    {
+      "source": "/print",
+      "destination": "https://print.diemxettuyen.io.vn/",
+      "permanent": true
     }
   ]
 }
