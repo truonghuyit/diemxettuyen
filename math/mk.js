@@ -1,28 +1,32 @@
 // MathKit: phân số chính xác, đọc số liệu, căn thức, thống kê theo SGK, hiển thị công thức.
 const MK = (() => {
+  const EN = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+  const LOC = EN ? 'en-US' : 'vi-VN';
+  const M = EN ? { den0: 'The denominator cannot be 0.', enter: 'Enter a number.', notnum: x => `“${x}” is not a number or fraction. Write fractions as a/b, for example 3/4.`, div0: 'Cannot divide by 0.', bad: t => `“${t}” is not a number.` }
+             : { den0: 'Mẫu số phải khác 0.', enter: 'Hãy nhập số.', notnum: x => `“${x}” không phải số hoặc phân số. Viết phân số dạng a/b, ví dụ 3/4.`, div0: 'Không chia được cho 0.', bad: t => `“${t}” không phải số.` };
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
   const lcm = (a, b) => a && b ? Math.abs(a / gcd(a, b) * b) : 0;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fmt = (x, d = 4) => { if (!isFinite(x)) return '—'; const r = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(r, -0) ? 0 : r).toLocaleString('vi-VN', { maximumFractionDigits: d }); };
+  const fmt = (x, d = 4) => { if (!isFinite(x)) return '—'; const r = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(r, -0) ? 0 : r).toLocaleString(LOC, { maximumFractionDigits: d }); };
 
   // ---- phân số ----
   class Fr {
-    constructor(n, d = 1) { if (!d) throw new Error('Mẫu số phải khác 0.'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; this.n = n / g; this.d = d / g; }
+    constructor(n, d = 1) { if (!d) throw new Error(M.den0); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; this.n = n / g; this.d = d / g; }
     static of(x) {
       if (x instanceof Fr) return x;
       const s = String(x).trim().replace(/\s+/g, '').replace(/−/g, '-');
-      if (!s) throw new Error('Hãy nhập số.');
+      if (!s) throw new Error(M.enter);
       let m;
       if ((m = s.match(/^(-?)(\d+)\s*[_ ]?(\d+)\/(\d+)$/)) && s.includes('_')) { const v = +m[2] * +m[4] + +m[3]; return new Fr((m[1] ? -1 : 1) * v, +m[4]); }
-      if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) throw new Error('Mẫu số phải khác 0.'); return new Fr(+m[1], +m[2]); }
+      if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { if (+m[2] === 0) throw new Error(M.den0); return new Fr(+m[1], +m[2]); }
       if ((m = s.match(/^(-?)(\d*)[.,](\d+)$/))) { const den = 10 ** m[3].length; return new Fr((m[1] ? -1 : 1) * ((+m[2] || 0) * den + +m[3]), den); }
       if (/^-?\d+$/.test(s)) return new Fr(+s, 1);
-      throw new Error(`“${x}” không phải số hoặc phân số. Viết phân số dạng a/b, ví dụ 3/4.`);
+      throw new Error(M.notnum(x));
     }
     add(o) { o = Fr.of(o); return new Fr(this.n * o.d + o.n * this.d, this.d * o.d); }
     sub(o) { o = Fr.of(o); return new Fr(this.n * o.d - o.n * this.d, this.d * o.d); }
     mul(o) { o = Fr.of(o); return new Fr(this.n * o.n, this.d * o.d); }
-    div(o) { o = Fr.of(o); if (!o.n) throw new Error('Không chia được cho 0.'); return new Fr(this.n * o.d, this.d * o.n); }
+    div(o) { o = Fr.of(o); if (!o.n) throw new Error(M.div0); return new Fr(this.n * o.d, this.d * o.n); }
     neg() { return new Fr(-this.n, this.d); }
     val() { return this.n / this.d; }
     isInt() { return this.d === 1; }
@@ -32,7 +36,7 @@ const MK = (() => {
 
   // ---- hiển thị công thức ----
   const sign = n => n < 0 ? '−' : '';
-  const num = n => sign(n) + Math.abs(n).toLocaleString('vi-VN').replace(/\./g, '\u202f');
+  const num = n => sign(n) + (EN ? Math.abs(n).toLocaleString('en-US') : Math.abs(n).toLocaleString('vi-VN').replace(/\./g, '\u202f'));
   const frac = (n, d, cls = '') => `<span class="fr ${cls}"><span>${n}</span><span>${d}</span></span>`;
   // phân số dạng đẹp (dấu trừ đặt trước)
   const F = (x, opt = {}) => { const f = Fr.of(x); if (f.d === 1 && !opt.keep) return `<span class="mn">${num(f.n)}</span>`; return (f.n < 0 ? '<span class="mo">−</span>' : '') + frac(num(Math.abs(f.n)), num(f.d), opt.cls); };
@@ -59,11 +63,11 @@ const MK = (() => {
   // ---- đọc số liệu ----
   function numbers(text) {
     let s = String(text || '').trim(); if (!s) return [];
-    const commaSep = /,\s/.test(s) || (!/[\s;]/.test(s) && (s.match(/,/g) || []).length > 1);
+    const commaSep = EN || /,\s/.test(s) || (!/[\s;]/.test(s) && (s.match(/,/g) || []).length > 1);
     s = commaSep ? s.replace(/,/g, ' ') : s.replace(/(\d),(\d)/g, '$1.$2');
     const out = [];
     for (const t of s.split(/[\s;]+/).filter(Boolean)) {
-      const x = +t.replace(/−/g, '-'); if (!isFinite(x)) throw new Error(`“${t}” không phải số.`); out.push(x);
+      const x = +t.replace(/−/g, '-'); if (!isFinite(x)) throw new Error(M.bad(t)); out.push(x);
     }
     return out;
   }
@@ -105,5 +109,5 @@ const MK = (() => {
     el.innerHTML = list.map((x, i) => `<button type="button" data-i="${i}">${esc(x[0])}</button>`).join('');
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) apply(list[+b.dataset.i][1]); });
   }
-  return { gcd, lcm, Fr, F, raw, frac, v, sq, sub, num, fmt, esc, surd, simpSqrt, numbers, sample, sum, mean, median, quartiles, variance, modes, $, live, modes_ui, chips };
+  return { EN, gcd, lcm, Fr, F, raw, frac, v, sq, sub, num, fmt, esc, surd, simpSqrt, numbers, sample, sum, mean, median, quartiles, variance, modes, $, live, modes_ui, chips };
 })();
