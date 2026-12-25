@@ -1,4 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/lop",
+      "destination": "https://lop.diemxettuyen.io.vn/",
+      "permanent": true
+    },
+    {
+      "source": "/lop/:path*",
+      "destination": "https://lop.diemxettuyen.io.vn/:path*",
+      "permanent": true
+    }
+  ]
 }
