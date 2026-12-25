@@ -1,0 +1,105 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 5: Trạm đo nhiệt độ, độ ẩm với ESP32 – ESP32 có sơ đồ nối dây, code mẫu và mô phỏng | STEM Lab Việt Nam</title><meta name="description" content="Dùng ESP32 đọc cảm biến DHT22, in nhiệt độ và độ ẩm mỗi 2 giây và bật đèn cảnh báo khi phòng quá nóng. Phần mở rộng hiển thị số liệu qua Wi-Fi trên điện thoại. Hướng dẫn tiếng Việt: sơ đồ nối dây từng bước, code mẫu có chú thích, mô phỏng chạy ngay trên trình duyệt và câu hỏi kiểm tra."><link rel="canonical" href="https://stem.diemxettuyen.io.vn/bai-hoc/tram-nhiet-do-esp32">
+<meta property="og:type" content="website"><meta property="og:title" content="Bài 5: Trạm đo nhiệt độ, độ ẩm với ESP32 – ESP32 có sơ đồ nối dây, code mẫu và mô phỏng | STEM Lab Việt Nam"><meta property="og:description" content="Dùng ESP32 đọc cảm biến DHT22, in nhiệt độ và độ ẩm mỗi 2 giây và bật đèn cảnh báo khi phòng quá nóng. Phần mở rộng hiển thị số liệu qua Wi-Fi trên điện thoại. Hướng dẫn tiếng Việt: sơ đồ nối dây từng bước, code mẫu có chú thích, mô phỏng chạy ngay trên trình duyệt và câu hỏi kiểm tra."><meta property="og:url" content="https://stem.diemxettuyen.io.vn/bai-hoc/tram-nhiet-do-esp32"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="STEM Lab Việt Nam">
+<meta name="theme-color" content="#181c1a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181c1a'/%3E%3Cpath d='M24 14h16M27 14v16L16 50h32L37 30V14' fill='none' stroke='%23ff5a1f' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='42' r='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/stem.css?v=deba4cd4">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7745582669790401" crossorigin="anonymous"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LearningResource", "name": "Trạm đo nhiệt độ, độ ẩm với ESP32", "description": "Dùng ESP32 đọc cảm biến DHT22, in nhiệt độ và độ ẩm mỗi 2 giây và bật đèn cảnh báo khi phòng quá nóng. Phần mở rộng hiển thị số liệu qua Wi-Fi trên điện thoại.", "url": "https://stem.diemxettuyen.io.vn/bai-hoc/tram-nhiet-do-esp32", "inLanguage": "vi", "learningResourceType": "Bài thực hành", "educationalLevel": "Trung cấp", "timeRequired": "90 phút", "teaches": ["Làm quen bo ESP32: chân GPIO, mức điện áp 3,3 V, nạp code bằng Arduino IDE.", "Dùng thư viện DHT để đọc cảm biến số một dây.", "Xử lý lỗi đọc cảm biến bằng isnan.", "Dùng biểu thức điều kiện ? : để bật tắt đèn cảnh báo theo ngưỡng."], "isAccessibleForFree": true}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "STEM Lab Việt Nam", "item": "https://stem.diemxettuyen.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Bài học Arduino", "item": "https://stem.diemxettuyen.io.vn/bai-hoc"}, {"@type": "ListItem", "position": 3, "name": "Trạm đo nhiệt độ, độ ẩm với ESP32", "item": "https://stem.diemxettuyen.io.vn/bai-hoc/tram-nhiet-do-esp32"}]}]</script>
+</head><body data-page="lesson"><header class="top"><div class="wrap"><a class="logo" href="/"><span class="bolt" aria-hidden="true">+</span><span>STEM Lab</span><small>thực hành STEM tiếng Việt</small></a><nav class="nav" aria-label="Chuyên mục"><a href="/bai-hoc" aria-current="true">Bài học Arduino</a><a href="/du-an">Kho dự án</a><a href="/tien-do">Tiến độ của tôi</a></nav></div></header><main class="wrap"><p class="crumb"><a href="/">STEM Lab Việt Nam</a> › <a href="/bai-hoc">Bài học Arduino</a> › Bài 5</p>
+<div class="lhead"><div><div class="meta"><span class="pill lv">Bài 5</span><span class="pill">ESP32</span><span class="pill">Trung cấp</span><span class="pill">90 phút</span></div><h1>Trạm đo nhiệt độ, độ ẩm với ESP32</h1><p class="lead">Dùng ESP32 đọc cảm biến DHT22, in nhiệt độ và độ ẩm mỗi 2 giây và bật đèn cảnh báo khi phòng quá nóng. Phần mở rộng hiển thị số liệu qua Wi-Fi trên điện thoại.</p>
+<p style="margin:16px 0 4px;font-weight:700">Bạn sẽ học được</p><ul style="margin:0"><li>Làm quen bo ESP32: chân GPIO, mức điện áp 3,3 V, nạp code bằng Arduino IDE.</li><li>Dùng thư viện DHT để đọc cảm biến số một dây.</li><li>Xử lý lỗi đọc cảm biến bằng isnan.</li><li>Dùng biểu thức điều kiện ? : để bật tắt đèn cảnh báo theo ngưỡng.</li></ul></div>
+<aside class="facts"><dl><dt>Bo mạch</dt><dd>ESP32</dd><dt>Mức độ</dt><dd>Trung cấp</dd><dt>Thời gian</dt><dd>90 phút</dd><dt>Linh kiện</dt><dd>6 loại</dd><dt>Ngôn ngữ</dt><dd>Arduino C/C++</dd></dl>
+<a class="btn pri" href="#mo-phong">Chạy thử mô phỏng ngay</a></aside></div>
+<ol class="stages" aria-label="Các chặng của bài học"><li data-stage="wire"><a href="#noi-day"><i><span>1</span></i>Nối dây</a></li><li data-stage="code"><a href="#lap-trinh"><i><span>2</span></i>Lập trình</a></li><li data-stage="sim"><a href="#mo-phong"><i><span>3</span></i>Mô phỏng</a></li><li data-stage="real"><a href="#lap-that"><i><span>4</span></i>Lắp thật, kiểm thử</a></li><li data-stage="quiz"><a href="#kiem-tra"><i><span>5</span></i>Kiểm tra</a></li></ol>
+<section class="sec"><h2>Chuẩn bị linh kiện</h2><ul class="parts"><li>Bo ESP32 DevKit (38 hoặc 30 chân) kèm cáp USB: <b>1</b></li><li>Cảm biến DHT22 (AM2302), loại có mạch đế: <b>1</b></li><li>Đèn LED đỏ: <b>1</b></li><li>Điện trở 220 Ω: <b>1</b></li><li>Breadboard: <b>1</b></li><li>Dây cắm đực – đực: <b>6</b></li></ul><p class="note" style="margin-top:10px">Chưa có linh kiện? Vẫn học được: làm chặng nối dây, lập trình và mô phỏng ngay trên trình duyệt, lắp mạch thật sau.</p></section>
+<section class="sec chap" id="noi-day"><h2><span class="n">1</span>Nối dây</h2><div id="wiring"></div><div class="wnav"><span class="wn" id="wstep-n"></span><div class="wt" id="wstep-text"></div><button class="btn" id="wprev" type="button">Bước trước</button><button class="btn pri" id="wnext" type="button">Bước tiếp</button></div></section>
+<section class="sec chap" id="lap-trinh"><h2><span class="n">2</span>Lập trình</h2><pre class="code" id="code" data-hl>// Bài 5: Trạm đo nhiệt độ, độ ẩm với ESP32 và DHT22
+#include &lt;DHT.h&gt;
+
+#define DHTPIN 4          // chân DATA của DHT22 nối GPIO 4
+#define DHTTYPE DHT22
+#define LED_CANH_BAO 2    // đèn cảnh báo nối GPIO 2
+
+DHT dht(DHTPIN, DHTTYPE);
+float nguongNong = 32.0;  // nhiệt độ bắt đầu cảnh báo (độ C)
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_CANH_BAO, OUTPUT);
+  dht.begin();
+  Serial.println(&quot;Tram quan trac khoi dong&quot;);
+}
+
+void loop() {
+  float nhietDo = dht.readTemperature();
+  float doAm = dht.readHumidity();
+
+  if (isnan(nhietDo) || isnan(doAm)) {
+    Serial.println(&quot;Loi doc cam bien!&quot;);
+    delay(2000);
+    return;
+  }
+
+  Serial.print(&quot;Nhiet do: &quot;);
+  Serial.print(nhietDo, 1);
+  Serial.print(&quot; C  |  Do am: &quot;);
+  Serial.print(doAm, 0);
+  Serial.println(&quot; %&quot;);
+
+  digitalWrite(LED_CANH_BAO, nhietDo &gt; nguongNong ? HIGH : LOW);
+  delay(2000);   // DHT22 chỉ nên đọc 2 giây một lần
+}</pre>
+<div class="row" style="margin-top:10px"><button class="btn" type="button" data-copy="#code" data-stage="code">Sao chép code</button><button class="btn pri" type="button" data-mark="code">Tôi đã đọc hiểu code</button></div>
+<h3 style="margin:20px 0 4px;font-size:19px">Giải thích từng dòng quan trọng</h3><div class="explain"><div><code>#include &lt;DHT.h&gt;</code><span>Dùng thư viện “DHT sensor library” của Adafruit. Cài trong Arduino IDE: Sketch → Include Library → Manage Libraries, tìm “DHT sensor library”.</span></div><div><code>DHT dht(DHTPIN, DHTTYPE);</code><span>Tạo đối tượng cảm biến tên dht, gắn ở GPIO 4, loại DHT22.</span></div><div><code>isnan(nhietDo)</code><span>Khi đọc lỗi (dây lỏng, sai chân), thư viện trả về NaN (không phải số). Kiểm tra để không in số sai.</span></div><div><code>nhietDo &gt; nguongNong ? HIGH : LOW</code><span>Biểu thức điều kiện: nếu nóng hơn ngưỡng thì HIGH (bật đèn), ngược lại LOW.</span></div></div>
+<h3 style="margin:20px 0 4px;font-size:19px">Thử thách sửa code</h3><ul class="tasks"><li>Thêm ngưỡng độ ẩm: bật đèn khi độ ẩm trên 85%.</li><li>Tính và in “chỉ số nóng” (heat index) bằng dht.computeHeatIndex.</li><li>Nạp phần mở rộng Wi-Fi và mở trang số liệu trên điện thoại cùng mạng.</li></ul></section>
+<section class="sec chap" id="mo-phong"><h2><span class="n">3</span>Mô phỏng</h2><p class="note" style="margin:-4px 0 14px">Sửa code bên trái rồi bấm Chạy. Bảng mạch ảo bên phải phản ứng theo chương trình; kéo thanh trượt hoặc bấm nút để thay đổi tín hiệu cảm biến. Code bạn sửa được lưu lại trên trình duyệt.</p><div class="sim" id="sim"><div><div class="simbar"><button class="btn run" type="button">▶ Chạy</button><button class="btn stop" type="button">■ Dừng</button>
+<select class="speed" aria-label="Tốc độ mô phỏng"><option value="1">Tốc độ 1×</option><option value="2">2×</option><option value="5">5×</option></select><span class="simstatus">Bấm Chạy để bắt đầu</span><span class="simclock">0,0 s</span></div>
+<div class="edwrap"><div class="gutter" aria-hidden="true"></div><textarea class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Trình soạn code Arduino"></textarea></div>
+<div class="row" style="margin-top:10px"><button class="btn rst" type="button">Khôi phục code mẫu</button><button class="btn wokwi" type="button">Mở trên Wokwi</button></div>
+<p class="wnote" hidden>Code đã được sao chép. Trên Wokwi, dán code vào khung bên trái và thêm linh kiện, nối dây như sơ đồ để chạy mô phỏng đầy đủ.</p></div><div><div class="simboard"></div><div class="simin"></div>
+<div class="serhead"><span>Serial Monitor</span><span><label style="font-weight:600;margin-right:10px"><input type="checkbox" class="snd"> Âm thanh</label><button type="button" class="clr">Xóa</button></span></div><pre class="serial" aria-live="polite"></pre></div></div></section>
+<section class="sec chap" id="lap-that"><h2><span class="n">4</span>Lắp mạch thật và kiểm thử</h2>
+<h3 style="font-size:18px;margin:0 0 6px">Nạp chương trình</h3><ol><li>Cài Arduino IDE 2. Vào File → Preferences, thêm đường dẫn gói bo ESP32 của Espressif vào ô Additional boards manager URLs, rồi cài “esp32 by Espressif Systems” trong Boards Manager.</li><li>Cài thư viện cần dùng trong Library Manager (bài này: “DHT sensor library” và “Adafruit Unified Sensor”).</li><li>Chọn Tools → Board → ESP32 Dev Module và đúng cổng COM.</li><li>Bấm Upload. Nếu thấy “Connecting…” kéo dài, giữ nút BOOT trên bo đến khi bắt đầu nạp.</li><li>Mở Serial Monitor ở tốc độ 115200.</li></ol>
+<h3 style="font-size:18px;margin:16px 0 6px">Danh sách kiểm thử <span class="note" id="test-n"></span></h3><ul class="tests" id="tests"><li><label><input type="checkbox"> Chọn bo “ESP32 Dev Module” và đúng cổng COM, nạp code thành công (một số bo cần giữ nút BOOT khi nạp).</label></li><li><label><input type="checkbox"> Serial Monitor ở tốc độ 115200 in nhiệt độ, độ ẩm mỗi 2 giây.</label></li><li><label><input type="checkbox"> Cầm nhẹ cảm biến bằng tay: nhiệt độ tăng dần.</label></li><li><label><input type="checkbox"> Hà hơi vào cảm biến: độ ẩm tăng.</label></li><li><label><input type="checkbox"> Đặt ngưỡng tạm thấp hơn nhiệt độ phòng: đèn cảnh báo bật.</label></li></ul>
+<h3 style="font-size:18px;margin:16px 0 6px">Lỗi thường gặp</h3><table class="faults"><tbody><tr><th>In “Loi doc cam bien!”</th><td>Kiểm tra chân DATA nối GPIO 4, cảm biến rời cần điện trở kéo lên 10 kΩ, và đã chọn đúng DHT22 (không phải DHT11).</td></tr><tr><th>Không nạp được code</th><td>Giữ nút BOOT trên ESP32 khi thấy dòng “Connecting...”; dùng cáp USB có dây dữ liệu, không phải cáp chỉ sạc.</td></tr><tr><th>Serial Monitor hiện ký tự lạ</th><td>Chọn tốc độ 115200 baud cho khớp Serial.begin(115200).</td></tr><tr><th>Báo lỗi không tìm thấy DHT.h</th><td>Cài thư viện “DHT sensor library” và “Adafruit Unified Sensor” trong Library Manager.</td></tr></tbody></table></section>
+<section class="sec chap" id="kiem-tra"><h2><span class="n">5</span>Kiểm tra hiểu bài</h2><form id="quiz"><div class="qa" id="qa0"><p>Câu 1. Chân GPIO của ESP32 làm việc ở mức điện áp</p><label><input type="radio" name="q0" value="0"> 1,5 V</label><label><input type="radio" name="q0" value="1"> 3,3 V</label><label><input type="radio" name="q0" value="2"> 5 V</label><label><input type="radio" name="q0" value="3"> 12 V</label><p class="qf" id="qf0" hidden></p></div><div class="qa" id="qa1"><p>Câu 2. Vì sao chương trình chờ 2 giây giữa hai lần đọc DHT22?</p><label><input type="radio" name="q1" value="0"> Để tiết kiệm pin</label><label><input type="radio" name="q1" value="1"> Vì DHT22 cần khoảng 2 giây mỗi lần đo</label><label><input type="radio" name="q1" value="2"> Để Serial kịp in</label><label><input type="radio" name="q1" value="3"> Không có lý do</label><p class="qf" id="qf1" hidden></p></div><div class="qa" id="qa2"><p>Câu 3. isnan(nhietDo) trả về đúng khi</p><label><input type="radio" name="q2" value="0"> nhiệt độ âm</label><label><input type="radio" name="q2" value="1"> nhiệt độ bằng 0</label><label><input type="radio" name="q2" value="2"> đọc cảm biến bị lỗi</label><label><input type="radio" name="q2" value="3"> nhiệt độ quá cao</label><p class="qf" id="qf2" hidden></p></div><div class="qa" id="qa3"><p>Câu 4. Ưu điểm lớn nhất của ESP32 so với Arduino Uno trong bài này là</p><label><input type="radio" name="q3" value="0"> Có Wi-Fi và Bluetooth tích hợp</label><label><input type="radio" name="q3" value="1"> Dùng điện 5 V</label><label><input type="radio" name="q3" value="2"> Có nhiều đèn LED hơn</label><label><input type="radio" name="q3" value="3"> Không cần lập trình</label><p class="qf" id="qf3" hidden></p></div><div class="row"><button class="btn pri" type="submit">Nộp bài</button><span id="qscore"></span></div></form></section>
+<section class="sec"><h2>Mở rộng: xem số liệu qua Wi-Fi</h2><p>Đoạn code dưới đây chạy trên ESP32 thật (không chạy trong mô phỏng): ESP32 tạo một trang web nhỏ, điện thoại cùng mạng Wi-Fi mở địa chỉ IP in trên Serial Monitor để xem nhiệt độ, độ ẩm, trang tự cập nhật mỗi 5 giây.</p>
+<pre class="code" id="wifi" data-hl>// Mở rộng: xem số liệu trên điện thoại qua Wi-Fi (chạy trên ESP32 thật)
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;DHT.h&gt;
+
+const char* ssid = &quot;TEN_WIFI&quot;;       // sửa thành tên Wi-Fi
+const char* password = &quot;MAT_KHAU&quot;;   // sửa thành mật khẩu Wi-Fi
+DHT dht(4, DHT22);
+WebServer server(80);
+
+void trangChu() {
+  float t = dht.readTemperature(), h = dht.readHumidity();
+  String html = &quot;&lt;meta name=&#x27;viewport&#x27; content=&#x27;width=device-width&#x27;&gt;&quot;;
+  html += &quot;&lt;meta http-equiv=&#x27;refresh&#x27; content=&#x27;5&#x27;&gt;&quot;;
+  html += &quot;&lt;h2&gt;Tram quan trac lop hoc&lt;/h2&gt;&quot;;
+  html += &quot;&lt;p&gt;Nhiet do: &quot; + String(t, 1) + &quot; &amp;deg;C&lt;/p&gt;&quot;;
+  html += &quot;&lt;p&gt;Do am: &quot; + String(h, 0) + &quot; %&lt;/p&gt;&quot;;
+  server.send(200, &quot;text/html&quot;, html);
+}
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print(&quot;.&quot;); }
+  Serial.println();
+  Serial.print(&quot;Mo trinh duyet tai: http://&quot;);
+  Serial.println(WiFi.localIP());
+  server.on(&quot;/&quot;, trangChu);
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+}</pre><div class="row" style="margin-top:10px"><button class="btn" type="button" data-copy="#wifi">Sao chép code Wi-Fi</button></div></section><section class="sec"><h2>Mở rộng dự án</h2><ul><li>Ghi số liệu lên Google Sheets mỗi 10 phút.</li><li>Thêm màn hình OLED 0,96 inch hiển thị tại chỗ.</li></ul></section>
+<div class="row" style="justify-content:space-between;margin:20px 0"><a class="btn" href="/tien-do">Xem tiến độ của tôi</a><a class="btn pri" href="/du-an">Khám phá kho dự án</a></div></main><footer class="foot"><div class="wrap"><div class="row"><a href="/">STEM Lab Việt Nam</a><a href="https://math.diemxettuyen.io.vn/">MathKit – toán có lời giải</a><a href="https://chem.diemxettuyen.io.vn/">ChemKit – công cụ hóa học</a><a href="https://class.diemxettuyen.io.vn/">ClassKit – công cụ lớp học</a><a href="https://print.diemxettuyen.io.vn/">PrintKit – tạo mẫu in</a><a href="https://diemxettuyen.io.vn/">Tính điểm xét tuyển</a><a href="https://diemxettuyen.io.vn/lien-he">Liên hệ</a><a href="https://diemxettuyen.io.vn/chinh-sach-bao-mat">Chính sách bảo mật</a></div>
+<p>Mô phỏng trên trình duyệt hỗ trợ các lệnh Arduino dùng trong bài học; mạch thật có thể khác do linh kiện và nguồn điện. Luôn rút cáp USB trước khi nối dây. Tiến độ học được lưu trên trình duyệt của bạn.</p></div></footer>
+<script>window.LESSON={"slug": "tram-nhiet-do-esp32", "name": "Trạm đo nhiệt độ, độ ẩm với ESP32", "board": "esp32", "code": "// Bài 5: Trạm đo nhiệt độ, độ ẩm với ESP32 và DHT22\n#include <DHT.h>\n\n#define DHTPIN 4          // chân DATA của DHT22 nối GPIO 4\n#define DHTTYPE DHT22\n#define LED_CANH_BAO 2    // đèn cảnh báo nối GPIO 2\n\nDHT dht(DHTPIN, DHTTYPE);\nfloat nguongNong = 32.0;  // nhiệt độ bắt đầu cảnh báo (độ C)\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_CANH_BAO, OUTPUT);\n  dht.begin();\n  Serial.println(\"Tram quan trac khoi dong\");\n}\n\nvoid loop() {\n  float nhietDo = dht.readTemperature();\n  float doAm = dht.readHumidity();\n\n  if (isnan(nhietDo) || isnan(doAm)) {\n    Serial.println(\"Loi doc cam bien!\");\n    delay(2000);\n    return;\n  }\n\n  Serial.print(\"Nhiet do: \");\n  Serial.print(nhietDo, 1);\n  Serial.print(\" C  |  Do am: \");\n  Serial.print(doAm, 0);\n  Serial.println(\" %\");\n\n  digitalWrite(LED_CANH_BAO, nhietDo > nguongNong ? HIGH : LOW);\n  delay(2000);   // DHT22 chỉ nên đọc 2 giây một lần\n}", "wiring": {"board": "esp32", "comps": [{"id": "dht", "type": "dht22", "x": 340, "y": 100, "label": "DHT22"}, {"id": "r1", "type": "res", "x": 300, "y": 300, "label": "220 Ω"}, {"id": "led1", "type": "led", "x": 430, "y": 300, "color": "red", "label": "Cảnh báo"}], "wires": [{"id": "v33", "from": "board.3V3", "to": "dht.VCC", "color": "#d93636", "mx": 300}, {"id": "dat", "from": "board.G4", "to": "dht.DATA", "color": "#f2b705", "mx": 286}, {"id": "gnd", "from": "dht.GND", "to": "board.GND", "color": "#222", "mx": 272}, {"id": "w1", "from": "board.G2", "to": "r1.1", "color": "#2b6cd9", "mx": 258}, {"id": "w2", "from": "r1.2", "to": "led1.A", "color": "#2b6cd9"}, {"id": "w3", "from": "led1.K", "to": "board.GND", "color": "#222", "mx": 540}]}, "wsteps": [["Rút cáp USB. Lưu ý ESP32 dùng mức logic 3,3 V; không nối 5 V vào chân GPIO.", []], ["DHT22 (loại có mạch đế 3 chân): chân + (VCC) nối 3V3 của ESP32.", ["v33", "dht"]], ["Chân OUT (DATA) nối GPIO 4. Nếu dùng cảm biến rời 4 chân, cần thêm điện trở 10 kΩ nối DATA lên 3V3.", ["dat"]], ["Chân − nối GND.", ["gnd"]], ["Đèn cảnh báo: GPIO 2 → điện trở 220 Ω → chân dài LED; chân ngắn LED về GND.", ["w1", "r1", "w2", "led1", "w3"]]], "sim": {"outputs": [{"comp": "led1", "pin": 2}], "inputs": [{"type": "temp", "label": "Nhiệt độ phòng", "min": 15, "max": 45, "val": 29, "unit": "°C", "step": 0.1}, {"type": "hum", "label": "Độ ẩm", "min": 20, "max": 100, "val": 75, "unit": "%", "step": 1}]}, "quiz": [{"a": 1, "why": "ESP32 dùng logic 3,3 V; đưa 5 V vào chân GPIO có thể làm hỏng chip."}, {"a": 1, "why": "DHT22 có chu kỳ lấy mẫu khoảng 2 giây; đọc nhanh hơn sẽ nhận lại giá trị cũ hoặc lỗi."}, {"a": 2, "why": "Thư viện trả về NaN (Not a Number) khi không đọc được dữ liệu từ cảm biến."}, {"a": 0, "why": "ESP32 tích hợp Wi-Fi, nên có thể gửi số liệu lên điện thoại hoặc Internet mà không cần thêm module."}]};</script><script src="/sim.js?v=deba4cd4"></script><script src="/lab.js?v=deba4cd4"></script></body></html>

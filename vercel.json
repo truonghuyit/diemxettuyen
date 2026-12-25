@@ -41,6 +41,11 @@
       "source": "/math",
       "destination": "https://math.diemxettuyen.io.vn/",
       "permanent": true
+    },
+    {
+      "source": "/stem",
+      "destination": "https://stem.diemxettuyen.io.vn/",
+      "permanent": true
     }
   ]
 }

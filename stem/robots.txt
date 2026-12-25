@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /tien-do
+Sitemap: https://stem.diemxettuyen.io.vn/sitemap.xml
