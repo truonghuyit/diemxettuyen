@@ -141,3 +141,10 @@ th:first-child,td:first-child{text-align:center;color:var(--mute);width:3.5em}
   th,td{padding:6px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){#needle{transition:none}}
+
+/* trang học theo SGK */
+.book{margin:18px 0 0;font-weight:600;color:var(--needle);font-size:15px}
+.text ul{padding-left:20px}.text li{margin:6px 0}
+.wex{border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:6px;padding:12px 16px;margin:14px 0;background:var(--paper)}
+.wex .q{margin:0 0 8px}.wex .sol{border-top:1px dashed var(--line);padding-top:8px}.wex .sol p{margin:6px 0}
+.note{font-size:14px;color:var(--mute)}
