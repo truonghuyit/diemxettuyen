@@ -4,12 +4,22 @@
   "redirects": [
     {
       "source": "/lop",
-      "destination": "https://lop.diemxettuyen.io.vn/",
+      "destination": "https://tools.diemxettuyen.io.vn/",
       "permanent": true
     },
     {
       "source": "/lop/:path*",
-      "destination": "https://lop.diemxettuyen.io.vn/:path*",
+      "destination": "https://tools.diemxettuyen.io.vn/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "https://tools.diemxettuyen.io.vn/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/:path*",
+      "destination": "https://tools.diemxettuyen.io.vn/:path*",
       "permanent": true
     }
   ]
