@@ -7,7 +7,7 @@ const MK = (() => {
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
   const lcm = (a, b) => a && b ? Math.abs(a / gcd(a, b) * b) : 0;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fmt = (x, d = 4) => { if (!isFinite(x)) return '—'; const r = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(r, -0) ? 0 : r).toLocaleString(LOC, { maximumFractionDigits: d }); };
+  const fmt = (x, d = 4) => { if (!isFinite(x)) return '—'; const r = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(r, -0) ? 0 : r).toLocaleString(LOC, { maximumFractionDigits: d }).replace(/^-/, '−'); };
 
   // ---- phân số ----
   class Fr {

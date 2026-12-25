@@ -131,3 +131,12 @@ tr.hl td{background:var(--hl)}
 @media (max-width:900px){.calc,.hero,.two-col{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ex{columns:1}}
 @media (max-width:760px){.logo>small{display:none}.nav a{font-size:13px;padding:6px 7px}}
 @media print{.top,.panel,.foot,.text,.crumb,.lead,h1,.noprint,.tools,.sec-h{display:none!important}body{background:#fff}.calc{display:block}.work{border:0;background:none;padding:0}.ex li{font-size:17px}}
+
+.xy4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:17px var(--math);margin-bottom:6px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+td.hlc{background:var(--hl);font-weight:600}
+.longnum{word-break:break-all;font-size:15px}
+.stats b{overflow-wrap:anywhere}
+.sec-h small a{color:var(--violet)}
+.work .big .sq .rad{margin-top:.28em}
+.chart.wide{max-width:640px}

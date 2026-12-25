@@ -355,5 +355,383 @@ ${plot([], P.map(p => [p[0].val(), p[1].val(), p[2]]), [P.map(p => [p[0].val(), 
     live(['#f'], run);
   };
 
+  // ===================== ĐỢT 2 =====================
+  const OPV = { '+': '+', '-': '−', '×': '×', ':': ':' };
+  const tid = f => f.n < 0 ? `(${F(f)})` : F(f);
+  const mixedV = f => {
+    if (f.d === 1 || Math.abs(f.n) < f.d) return F(f);
+    const a = Math.abs(f.n), w = Math.floor(a / f.d), r = a % f.d;
+    return (f.n < 0 ? '<span class="mo">−</span>' : '') + `<span class="mn">${num(w)}</span>` + frac(num(r), num(f.d));
+  };
+  const mixedLine = f => (f.d === 1 || Math.abs(f.n) < f.d) ? '' : `Đổi ra hỗn số: ${num(Math.abs(f.n))} : ${num(f.d)} = ${num(Math.floor(Math.abs(f.n) / f.d))} dư ${num(Math.abs(f.n) % f.d)}, nên ${F(f)} = <b>${mixedV(f)}</b>.`;
+  // một phép tính hai phân số, trả về chuỗi trình bày và kết quả
+  function binWork(a, b, op) {
+    if (op === '+' || op === '-') {
+      const r = op === '+' ? a.add(b) : a.sub(b);
+      if (a.d === b.d) return { r, w: `${frac(`${num(a.n)} ${OPV[op]} ${b.n < 0 ? `(${num(b.n)})` : num(b.n)}`, a.d)} = ${F(r)}` };
+      const L = lcm(a.d, b.d), an = a.n * (L / a.d), bn = b.n * (L / b.d);
+      return { r, w: `${frac(num(an), L)} ${OPV[op]} ${frac(num(bn), L)} = ${frac(num(op === '+' ? an + bn : an - bn), L)}${new Fr(op === '+' ? an + bn : an - bn, L).d !== L || Math.abs(op === '+' ? an + bn : an - bn) !== Math.abs(r.n) ? ` = ${F(r)}` : ''}` , note: `mẫu chung ${L}` };
+    }
+    if (op === '×') { const r = a.mul(b); return { r, w: `${frac(`${num(a.n)} · ${b.n < 0 ? `(${num(b.n)})` : num(b.n)}`, `${num(a.d)} · ${num(b.d)}`)} = ${F(r)}` }; }
+    if (!b.n) throw new Error('Không chia được cho 0.');
+    const rec = new Fr(b.d, b.n), r = a.div(b);
+    return { r, w: `${tid(a)} · ${tid(rec)} = ${F(r)}`, note: `nhân với phân số đảo ngược ${F(rec)}` };
+  }
+  // biểu thức phân số: + − × : và ngoặc
+  function parseFracExpr(src) {
+    const s = String(src).replace(/−/g, '-').replace(/÷/g, ':').replace(/[*·xX]/g, '×');
+    const re = /\s*(\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[+\-×:()])/y; const tk = []; let m; re.lastIndex = 0;
+    while (re.lastIndex < s.length) { if (/^\s*$/.test(s.slice(re.lastIndex))) break; m = re.exec(s); if (!m) throw new Error(`Không hiểu ký tự “${s.slice(re.lastIndex).trim()[0]}”. Dùng + − × : và ngoặc, phân số viết a/b.`); tk.push(m[1].replace(/\s/g, '')); }
+    let i = 0; const peek = () => tk[i], eat = t => { if (tk[i] !== t) throw new Error(t === ')' ? 'Thiếu dấu đóng ngoặc.' : 'Biểu thức chưa đúng.'); i++; };
+    function expr() { let a = term(); while (peek() === '+' || peek() === '-') { const op = tk[i++]; a = { t: 'op', op, a, b: term() }; } return a; }
+    function term() { let a = fac(); while (peek() === '×' || peek() === ':') { const op = tk[i++]; a = { t: 'op', op, a, b: fac() }; } return a; }
+    function fac() {
+      const t = peek(); if (t == null) throw new Error('Biểu thức còn thiếu số ở cuối.');
+      if (t === '-') { i++; return { t: 'neg', a: fac() }; }
+      if (t === '(') { i++; const e = expr(); eat(')'); e.par = true; return e; }
+      if (/^\d/.test(t)) { i++; const mm = t.match(/^(\d+)\/(\d+)$/); if (mm) { if (+mm[2] === 0) throw new Error('Mẫu số phải khác 0.'); return { t: 'num', v: new Fr(+mm[1], +mm[2]), h: raw(+mm[1], +mm[2]) }; } const f = Fr.of(t); return { t: 'num', v: f, h: `<span class="mn">${esc(t)}</span>` }; }
+      throw new Error('Biểu thức chưa đúng gần “' + t + '”.');
+    }
+    if (!tk.length) throw new Error('Hãy nhập biểu thức, ví dụ 1/2 + 3/4 × 2/5.');
+    const e = expr(); if (i < tk.length) throw new Error(tk[i] === ')' ? 'Thừa dấu đóng ngoặc.' : 'Biểu thức chưa đúng.'); return e;
+  }
+  const rend = n => { const h = n.t === 'num' ? n.h : n.t === 'neg' ? `−${rend(n.a)}` : `${rend(n.a)} <span class="mo">${OPV[n.op]}</span> ${rend(n.b)}`; return n.par ? `(${h})` : h; };
+  function evalSteps(n, st) {
+    if (n.t === 'num') return n.v;
+    if (n.t === 'neg') return evalSteps(n.a, st).neg();
+    const a = evalSteps(n.a, st), b = evalSteps(n.b, st), { r, w, note } = binWork(a, b, n.op);
+    st.push(`${tid(a)} ${OPV[n.op]} ${tid(b)}${note ? ` <span class="note">(${note})</span>` : ''} = ${w}`); return r;
+  }
+  T['tinh-phan-so'] = () => {
+    const run = () => { try {
+      const e = parseFracExpr($('#f').value), st = [], r = evalSteps(e, st);
+      show(`<div class="big">${rend(e)} = ${F(r)}</div><ol class="steps"><li>Thứ tự thực hiện: trong ngoặc trước, rồi nhân chia, rồi cộng trừ, từ trái sang phải.</li>${st.map(x => `<li>${x}</li>`).join('')}${mixedLine(r) ? `<li>${mixedLine(r)}</li>` : ''}<li>Giá trị thập phân: ${fmt(r.val(), 6)}.</li></ol>`);
+    } catch (e) { err(e.message); } };
+    MK.chips('#ex', [['2/3 + 5/6', '2/3 + 5/6'], ['7/8 − 1/6', '7/8 - 1/6'], ['3/4 × 8/9', '3/4 × 8/9'], ['5/6 : 10/9', '5/6 : 10/9'], ['1/2 + 3/4 × 2/5', '1/2 + 3/4 × 2/5'], ['(1/3 − 1/4) : 5/12', '(1/3 - 1/4) : 5/12']], x => { $('#f').value = x; run(); });
+    live(['#f'], run);
+  };
+
+  T['so-sanh-phan-so'] = () => {
+    const run = () => { try {
+      const items = ($('#f').value.match(/-?\d+\s*\/\s*-?\d+|-?\d+(?:[.,]\d+)?/g) || []).map(t => t.replace(/\s/g, ''));
+      if (items.length < 2) return show('<p class="note">Nhập ít nhất hai phân số, ví dụ 3/4; 5/7.</p>');
+      const fs = items.map(t => Fr.of(t)), M = fs.map(f => f.d).reduce(lcm), nn = fs.map(f => f.n * (M / f.d));
+      const idx = fs.map((_, i) => i).sort((x, y) => nn[x] - nn[y]);
+      const chain = idx.map((k, j) => (j ? `<span class="mo">${nn[idx[j - 1]] === nn[k] ? '=' : '&lt;'}</span>` : '') + raw(...(items[k].includes('/') ? items[k].split('/').map(Number) : [fs[k].n, fs[k].d]))).join(' ');
+      let cross = '';
+      if (fs.length === 2) { const [a, b] = fs, L = a.n * b.d, R = b.n * a.d; cross = `<li>Cách khác (nhân chéo, mẫu dương): ${num(a.n)} · ${num(b.d)} = ${num(L)} và ${num(b.n)} · ${num(a.d)} = ${num(R)}; vì ${num(L)} ${L < R ? '&lt;' : L > R ? '&gt;' : '='} ${num(R)} nên ${F(a)} ${L < R ? '&lt;' : L > R ? '&gt;' : '='} ${F(b)}.</li>`; }
+      show(`<div class="big">${chain}</div><ol class="steps"><li>Rút gọn và đưa về mẫu dương: ${fs.map(f => F(f)).join('; ')}.</li>
+<li>Quy đồng với mẫu chung ${M}: ${fs.map((f, i) => `${F(f)} = ${frac(num(nn[i]), M)}`).join('; ')}.</li>
+<li>Cùng mẫu dương thì phân số nào có tử lớn hơn thì lớn hơn. Xếp các tử ${idx.map(k => num(nn[k])).join(' ≤ ')}, ta được thứ tự tăng dần ở trên.</li>${cross}</ol>`);
+    } catch (e) { err(e.message); } };
+    MK.chips('#ex', [['3/4 và 5/7', '3/4; 5/7'], ['2/3; 3/5; 5/8', '2/3; 3/5; 5/8'], ['−3/4; −5/6', '-3/4; -5/6'], ['7/12; 5/8; 2/3; 3/4', '7/12; 5/8; 2/3; 3/4']], x => { $('#f').value = x; run(); });
+    live(['#f'], run);
+  };
+
+  T['doi-so-thap-phan-sang-phan-so'] = () => {
+    const run = () => { try {
+      const s = $('#d').value.trim().replace(/−/g, '-').replace(/\s/g, '').replace(',', '.');
+      const m = s.match(/^(-)?(\d*)(?:\.(\d*?))?(?:\((\d+)\))?$/);
+      if (!s || !m || (!m[2] && !m[3] && !m[4])) throw new Error('Nhập số thập phân như 0,375 hoặc số thập phân vô hạn tuần hoàn như 0,(3), 1,2(36).');
+      const neg = m[1] ? -1 : 1, ip = m[2] || '0', a = m[3] || '', rep = m[4] || '', st = []; let r;
+      const shown = esc(s.replace('.', ','));
+      if (!rep) {
+        const den = 10 ** a.length, top = +(ip + a); r = new Fr(neg * top, den);
+        st.push(a.length ? `Có ${a.length} chữ số sau dấu phẩy nên viết thành phân số có mẫu 10${a.length > 1 ? `<sup>${a.length}</sup>` : ''} = ${num(den)}: ${frac(num(neg * top), num(den))}.` : 'Đây là số nguyên.');
+        const g = gcd(top, den); st.push(g > 1 ? `Rút gọn cho ƯCLN(${num(top)}, ${num(den)}) = ${num(g)}: ${F(r)}.` : 'Phân số đã tối giản.');
+      } else {
+        const k = a.length, ml = rep.length, big = BigInt(ip + a + rep), small = BigInt(ip + a);
+        const top = Number(big - small), den = 10 ** k * (10 ** ml - 1); r = new Fr(neg * top, den);
+        st.push(`Đặt ${v('x')} = ${ip},${a}(${rep}). Chu kỳ “${rep}” có ${ml} chữ số${k ? `, trước chu kỳ có ${k} chữ số` : ''}.`);
+        st.push(`Nhân với 10<sup>${k + ml}</sup> và 10<sup>${k}</sup> để phần tuần hoàn thẳng hàng: ${num(10 ** (k + ml))}${v('x')} = ${ip}${a}${rep},(${rep}) và ${num(10 ** k)}${v('x')} = ${ip}${a},(${rep}).`);
+        st.push(`Trừ vế theo vế: ${num(den)}${v('x')} = ${num(Number(big))} − ${num(Number(small))} = ${num(top)}, suy ra ${v('x')} = ${frac(num(top), num(den))}${gcd(top, den) > 1 ? ` = ${F(new Fr(top, den))}` : ''}.`);
+        if (neg < 0) st.push(`Thêm dấu trừ: ${F(r)}.`);
+      }
+      show(`<div class="big">${shown} = ${F(r)}${mixedLine(r) ? ` = ${mixedV(r)}` : ''}</div><ol class="steps">${st.map(x => `<li>${x}</li>`).join('')}${mixedLine(r) ? `<li>${mixedLine(r)}</li>` : ''}<li>Dạng phần trăm: ${fmt(r.val() * 100, 6)}%.</li></ol>`);
+    } catch (e) { err(e.message); } };
+    MK.chips('#ex', [['0,375', '0,375'], ['2,45', '2,45'], ['0,(3)', '0,(3)'], ['0,1(6)', '0,1(6)'], ['1,(27)', '1,(27)'], ['−0,0125', '-0,0125']], x => { $('#d').value = x; run(); });
+    live(['#d'], run);
+  };
+
+  function parseMixedV(raw0) {
+    const s = String(raw0).trim().replace(/−/g, '-');
+    if (!s) throw new Error('Nhập hỗn số dạng 2 1/3, phân số 7/3 hoặc số nguyên.');
+    const m = s.match(/^(-)?\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (m) { if (+m[4] === 0) throw new Error('Mẫu số phải khác 0.'); return { fr: new Fr((m[1] ? -1 : 1) * (+m[2] * +m[4] + +m[3]), +m[4]), mx: { neg: !!m[1], w: +m[2], n: +m[3], d: +m[4] } }; }
+    return { fr: Fr.of(s.replace(/\s+/g, '')), mx: null };
+  }
+  const mxIn = p => p.mx ? (p.mx.neg ? '<span class="mo">−</span>' : '') + `<span class="mn">${p.mx.w}</span>` + frac(p.mx.n, p.mx.d) : F(p.fr);
+  T['tinh-hon-so'] = () => {
+    const run = () => { try {
+      const A = parseMixedV($('#a').value), B = parseMixedV($('#b').value), op = $('#op').value;
+      const conv = [A, B].filter(p => p.mx).map(p => `${mxIn(p)} = ${frac(`${p.mx.w} · ${p.mx.d} + ${p.mx.n}`, p.mx.d)} = ${F(p.fr)}`);
+      const { r, w, note } = binWork(A.fr, B.fr, op);
+      show(`<div class="big">${mxIn(A)} <span class="mo">${OPV[op]}</span> ${mxIn(B)} = ${mixedV(r)}</div><ol class="steps">${conv.length ? `<li>Đổi hỗn số ra phân số (phần nguyên nhân mẫu cộng tử, giữ nguyên mẫu): ${conv.join('; ')}.</li>` : ''}
+<li>Thực hiện phép tính${note ? ` (${note})` : ''}: ${tid(A.fr)} ${OPV[op]} ${tid(B.fr)} = ${w}.</li>${mixedLine(r) ? `<li>${mixedLine(r)}</li>` : ''}<li>Giá trị thập phân: ${fmt(r.val(), 6)}.</li></ol>`);
+    } catch (e) { err(e.message); } };
+    MK.chips('#ex', [['2 1/3 + 1 3/4', ['2 1/3', '+', '1 3/4']], ['5 1/2 − 2 2/3', ['5 1/2', '-', '2 2/3']], ['1 1/2 × 2 2/5', ['1 1/2', '×', '2 2/5']], ['3 3/4 : 1 1/4', ['3 3/4', ':', '1 1/4']]], ([a, o, b]) => { $('#a').value = a; $('#op').value = o; $('#b').value = b; run(); });
+    live(['#a', '#b', '#op'], run);
+  };
+
+  // ---- thống kê bổ sung ----
+  T['tinh-trung-binh-cong'] = () => {
+    const mode = MK.modes_ui(() => run());
+    MK.chips('#ex', [['Điểm 10 bạn', '7 8 6 9 10 5 8 7 9 6'], ['Chiều cao (cm)', '152 160 148 155 163 158 150 171 157'], ['Số thập phân', '2,5 3,1 2,8 3,4 2,9 3,0']], x => { document.querySelector('.mode button[data-mode=list]').click(); $('#xs').value = x; run(); });
+    function run() { try {
+      const md = mode();
+      if (md === 'w') {
+        const xs = MK.numbers($('#wx').value), ws = MK.numbers($('#ww').value);
+        if (!xs.length) return show('<p class="note">Nhập các điểm và hệ số tương ứng.</p>');
+        if (xs.length !== ws.length) throw new Error(`Có ${xs.length} điểm nhưng ${ws.length} hệ số: hai dòng phải dài bằng nhau.`);
+        const W = MK.sum(ws); if (!(W > 0)) throw new Error('Tổng hệ số phải lớn hơn 0.');
+        const S = MK.sum(xs.map((x, i) => x * ws[i]));
+        return show(`<div class="big">x̄ = ${fmt(S / W, 2)}</div><ol class="steps"><li>Nhân mỗi điểm với hệ số rồi cộng lại: ${xs.map((x, i) => `${fmt(x)} · ${fmt(ws[i])}`).join(' + ')} = ${fmt(S)}.</li><li>Tổng các hệ số: ${ws.map(w => fmt(w)).join(' + ')} = ${fmt(W)}.</li><li>Trung bình có trọng số: x̄ = ${frac(fmt(S), fmt(W))} = <b>${fmt(S / W, 4)}</b> ≈ ${fmt(S / W, 1)} (làm tròn một chữ số thập phân).</li></ol>`);
+      }
+      const a = md === 'tbl' ? MK.sample($('#vs').value, $('#fs').value) : MK.sample($('#xs').value);
+      if (!a.length) return show('<p class="note">Nhập mẫu số liệu.</p>');
+      const n = a.length, S = MK.sum(a), m = S / n;
+      let tb = '';
+      if (md === 'tbl') { const xs = MK.numbers($('#vs').value), fs = MK.numbers($('#fs').value); tb = `<li>Với bảng tần số: x̄ = ${frac('n<sub>1</sub>x<sub>1</sub> + … + n<sub>k</sub>x<sub>k</sub>', 'n')} = ${frac(xs.map((x, i) => `${fmt(fs[i])} · ${fmt(x)}`).join(' + '), n)}.</li>`; }
+      show(`<div class="big">x̄ = ${fmt(m)}</div><ol class="steps"><li>Số số liệu: n = ${n}; tổng các số liệu: ${n <= 25 ? a.map(x => fmt(x)).join(' + ') + ' = ' : ''}${fmt(S)}.</li>${tb}<li>Số trung bình cộng: x̄ = ${frac(fmt(S), n)} = <b>${fmt(m)}</b>.</li><li>So sánh: trung vị M<sub>e</sub> = ${fmt(MK.median(a.slice().sort((x, y) => x - y)))}. Nếu hai số chênh nhiều, mẫu có thể có giá trị bất thường.</li></ol>`);
+    } catch (e) { err(e.message); } }
+    live(['#xs', '#vs', '#fs', '#wx', '#ww'], run);
+  };
+
+  T['tim-mot'] = () => {
+    const get = sampleUI(() => run());
+    function run() { try {
+      const a = get(); if (!a.length) return show('<p class="note">Nhập mẫu số liệu.</p>');
+      const md = MK.modes(a), rows = [...md.all].sort((x, y) => x[0] - y[0]);
+      show(`<div class="big">${md.count === 1 ? 'Không có mốt' : `M<sub>o</sub> = ${md.values.sort((x, y) => x - y).map(x => fmt(x)).join('; ')}`}</div>
+<div class="tbl"><table><thead><tr><th>Giá trị</th>${rows.map(r => `<td${r[1] === md.count && md.count > 1 ? ' class="hlc"' : ''}>${fmt(r[0])}</td>`).join('')}</tr></thead><tbody><tr><th>Tần số</th>${rows.map(r => `<td${r[1] === md.count && md.count > 1 ? ' class="hlc"' : ''}>${r[1]}</td>`).join('')}</tr></tbody></table></div>
+<ol class="steps"><li>Đếm số lần xuất hiện của mỗi giá trị (bảng tần số ở trên).</li><li>${md.count === 1 ? 'Mỗi giá trị chỉ xuất hiện một lần nên mẫu không có mốt.' : `Tần số lớn nhất là ${md.count}, ứng với ${md.values.length > 1 ? 'các giá trị' : 'giá trị'} <b>${md.values.map(x => fmt(x)).join('; ')}</b>${md.values.length > 1 ? `. Mẫu có ${md.values.length} mốt.` : '.'}`}</li></ol>`);
+    } catch (e) { err(e.message); } }
+  };
+
+  T['khoang-tu-phan-vi'] = () => {
+    const get = sampleUI(() => run());
+    function run() { try {
+      const a = get(); if (!a.length) return show('<p class="note">Nhập mẫu số liệu.</p>'); need(a, 3);
+      const q = MK.quartiles(a), o = outliers(q);
+      show(`<div class="big">Δ<sub>Q</sub> = ${fmt(o.dq)}</div><ol class="steps">${quartileSteps(q)}<li>Khoảng tứ phân vị: Δ<sub>Q</sub> = Q<sub>3</sub> − Q<sub>1</sub> = ${fmt(q.Q3)} − ${fmt(q.Q1)} = <b>${fmt(o.dq)}</b>. Khoảng này chứa khoảng 50% số liệu ở giữa mẫu.</li>
+<li>Giá trị ngoại lệ: nhỏ hơn Q<sub>1</sub> − 1,5Δ<sub>Q</sub> = ${fmt(o.lo)} hoặc lớn hơn Q<sub>3</sub> + 1,5Δ<sub>Q</sub> = ${fmt(o.hi)}: ${o.o.length ? `<b>${list(o.o)}</b>` : 'không có'}.</li></ol>`);
+    } catch (e) { err(e.message); } }
+  };
+
+  T['ve-bieu-do-histogram'] = () => {
+    const mode = MK.modes_ui(() => run());
+    const nice = x => { const p = 10 ** Math.floor(Math.log10(x)), m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+    function run() { try {
+      let groups, note = '';
+      if (mode() === 'raw') {
+        const a = MK.numbers($('#xs').value); if (a.length < 2) return show('<p class="note">Nhập ít nhất 2 số liệu.</p>');
+        const mn = Math.min(...a), mx = Math.max(...a); let k = parseInt($('#k').value, 10);
+        if (!(k > 0)) { k = Math.ceil(1 + Math.log2(a.length)); note = `Số nhóm tự chọn theo quy tắc Sturges: k ≈ 1 + log<sub>2</sub>(${a.length}) → ${k}. `; }
+        let h = +$('#h').value.replace(',', '.'); if (!(h > 0)) h = nice((mx - mn || 1) / k);
+        let a0 = $('#a0').value.trim() ? +$('#a0').value.replace(',', '.') : Math.floor(mn / h) * h;
+        if (a0 > mn) throw new Error('Đầu mút đầu tiên phải nhỏ hơn hoặc bằng số liệu nhỏ nhất.');
+        let cnt = Math.max(1, Math.ceil((mx - a0) / h + 1e-9)); if (a0 + cnt * h <= mx) cnt++;
+        if (cnt > 60) throw new Error('Quá nhiều nhóm; hãy tăng độ dài nhóm.');
+        groups = Array.from({ length: cnt }, (_, i) => [a0 + i * h, a0 + (i + 1) * h, 0]);
+        a.forEach(x => { const i = Math.min(cnt - 1, Math.floor((x - a0) / h + 1e-9)); groups[i][2]++; });
+        note += `Độ dài nhóm h = ${fmt(h)}, bắt đầu từ ${fmt(a0)}.`;
+      } else {
+        const a0 = +$('#g0').value.replace(',', '.'), h = +$('#gh').value.replace(',', '.'), fs = MK.numbers($('#gf').value);
+        if (!isFinite(a0) || !(h > 0) || !fs.length) throw new Error('Nhập đầu mút đầu tiên, độ dài nhóm và các tần số.');
+        groups = fs.map((f, i) => [a0 + i * h, a0 + (i + 1) * h, f]);
+      }
+      const n = MK.sum(groups.map(g => g[2])), maxF = Math.max(...groups.map(g => g[2]), 1), poly = $('#poly').checked;
+      const W = 640, H = 340, L = 46, B = 40, Tp = 16, R = 16, cw = (W - L - R) / groups.length, Y = f => H - B - f / maxF * (H - B - Tp - 10);
+      const step = Math.max(1, Math.ceil(maxF / 6)); let g = '';
+      for (let t = 0; t <= maxF; t += step) g += `<line x1="${L}" y1="${Y(t)}" x2="${W - R}" y2="${Y(t)}" class="gl"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end" class="tk">${t}</text>`;
+      groups.forEach(([l, r, f], i) => { const x = L + i * cw; g += `<rect x="${x}" y="${Y(f)}" width="${cw}" height="${H - B - Y(f)}" class="bx0"/>${f ? `<text x="${x + cw / 2}" y="${Y(f) - 5}" text-anchor="middle" class="tk">${f}</text>` : ''}<text x="${x}" y="${H - B + 16}" text-anchor="middle" class="tk">${fmt(l, 3)}</text>`; });
+      g += `<text x="${L + groups.length * cw}" y="${H - B + 16}" text-anchor="middle" class="tk">${fmt(groups[groups.length - 1][1], 3)}</text><line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" class="ax"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${H - B}" class="ax"/>`;
+      if (poly) { const pts = [[L - cw / 2, 0], ...groups.map((gg, i) => [L + i * cw + cw / 2, gg[2]]), [L + groups.length * cw + cw / 2, 0]].map(([x, f]) => `${Math.max(L, Math.min(W - R, x))},${Y(f)}`).join(' '); g += `<polyline points="${pts}" fill="none" class="ln"/>`; }
+      show(`<figure class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ tần số dạng cột (histogram)">${g}</svg></figure>
+<div class="tbl"><table><thead><tr><th>Nhóm</th><th>Tần số</th><th>Tần số tương đối</th></tr></thead><tbody>${groups.map(([l, r, f]) => `<tr><td>[${fmt(l)}; ${fmt(r)})</td><td>${f}</td><td>${fmt(f / n * 100, 1)}%</td></tr>`).join('')}<tr><th>Tổng</th><th>${n}</th><th>100%</th></tr></tbody></table></div><p class="note">${note} Các cột vẽ liền nhau vì các nhóm liền nhau. Bấm chuột phải vào biểu đồ để lưu ảnh.</p>`);
+    } catch (e) { err(e.message); } }
+    MK.chips('#ex', [['Điểm thi 30 bạn', '5,5 6 7,5 8 6,5 7 9 4,5 6 7 8,5 7,5 6 5 7 8 9,5 6,5 7 7,5 8 6 5,5 7 8 6,5 7 9 8 7'], ['Cân nặng (kg)', '45 52 48 50 55 47 53 49 51 58 46 54 50 52 49 56 48 51']], x => { document.querySelector('.mode button[data-mode=raw]').click(); $('#xs').value = x; run(); });
+    live(['#xs', '#k', '#h', '#a0', '#g0', '#gh', '#gf', '#poly'], run);
+  };
+
+  // ---- đại số ----
+  // đồ thị hàm số: biên dịch biểu thức an toàn
+  function compileFx(src) {
+    const s = String(src).toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/×|·/g, '*').replace(/÷|:/g, '/').replace(/,/g, '.').replace(/√/g, 'sqrt');
+    if (!s) throw new Error('Nhập biểu thức của hàm số.');
+    const re = /(\d+\.?\d*|\.\d+)|(sqrt|sin|cos|tan|cot|abs|ln|log|exp|pi|e|x)|([+\-*/^()])/y; const tk = [];
+    re.lastIndex = 0; while (re.lastIndex < s.length) { const m = re.exec(s); if (!m) throw new Error(`Không hiểu “${s.slice(re.lastIndex, re.lastIndex + 6)}”. Dùng x, số, + − * / ^, ngoặc và sqrt, sin, cos, tan, abs, ln, log, exp.`); tk.push(m[1] ? { t: 'n', v: +m[1] } : m[2] ? (['pi', 'e', 'x'].includes(m[2]) ? { t: m[2] === 'x' ? 'x' : 'n', v: m[2] === 'pi' ? Math.PI : Math.E } : { t: 'f', v: m[2] }) : { t: m[3] }); }
+    // nhân ngầm: 2x, 3(x+1), (x+1)(x-1), x sin(x)
+    const t2 = []; tk.forEach((t, i) => { const p = t2[t2.length - 1]; if (p && (p.t === 'n' || p.t === 'x' || p.t === ')') && (t.t === 'n' || t.t === 'x' || t.t === 'f' || t.t === '(')) t2.push({ t: '*' }); t2.push(t); });
+    let i = 0; const pk = () => t2[i] && t2[i].t;
+    const F1 = { sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), abs: Math.abs, ln: Math.log, log: Math.log10, exp: Math.exp };
+    function E() { let a = Tm(); while (pk() === '+' || pk() === '-') { const o = t2[i++].t, b = Tm(), aa = a; a = o === '+' ? x => aa(x) + b(x) : x => aa(x) - b(x); } return a; }
+    function Tm() { let a = U(); while (pk() === '*' || pk() === '/') { const o = t2[i++].t, b = U(), aa = a; a = o === '*' ? x => aa(x) * b(x) : x => aa(x) / b(x); } return a; }
+    function U() { if (pk() === '-') { i++; const a = U(); return x => -a(x); } if (pk() === '+') { i++; return U(); } return P(); }
+    function P() { const b = A(); if (pk() === '^') { i++; const e = U(); return x => { const bb = b(x), ee = e(x); if (bb < 0 && !Number.isInteger(ee)) { const r = 1 / ee; if (Number.isInteger(r) && r % 2) return -Math.pow(-bb, ee); } return Math.pow(bb, ee); }; } return b; }
+    function A() {
+      const t = t2[i]; if (!t) throw new Error('Biểu thức còn thiếu ở cuối.');
+      if (t.t === 'n') { i++; const c = t.v; return () => c; }
+      if (t.t === 'x') { i++; return x => x; }
+      if (t.t === '(') { i++; const e = E(); if (pk() !== ')') throw new Error('Thiếu dấu đóng ngoặc.'); i++; return e; }
+      if (t.t === 'f') { i++; const fn = F1[t.v]; let arg; if (pk() === '(') { i++; arg = E(); if (pk() !== ')') throw new Error('Thiếu dấu đóng ngoặc.'); i++; } else arg = P(); return x => fn(arg(x)); }
+      throw new Error('Biểu thức chưa đúng.');
+    }
+    const f = E(); if (i < t2.length) throw new Error('Biểu thức chưa đúng.'); return f;
+  }
+  const COLORS = ['#5b2fc9', '#d93636', '#1d7a4f'];
+  const pretty = src => esc(src).replace(/\^\(([^()]+)\)/g, '<sup>$1</sup>').replace(/\^(-?[\d.,]+|x)/g, '<sup>$1</sup>').replace(/\*/g, '·').replace(/-/g, '−').replace(/sqrt/g, '√').replace(/(^|[^a-z])x(?![a-z])/g, '$1<i class="mv">x</i>');
+  function fplot(fns, x0, x1, y0, y1, marks = []) {
+    const W = 640, H = 420, X = x => (x - x0) / (x1 - x0) * W, Y = y => H - (y - y0) / (y1 - y0) * H;
+    const tick = r => { const raw0 = r / 10, p = 10 ** Math.floor(Math.log10(raw0)), m = raw0 / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; };
+    const sx = tick(x1 - x0), sy = tick(y1 - y0); let g = '';
+    for (let t = Math.ceil(x0 / sx) * sx; t <= x1; t += sx) g += `<line x1="${X(t)}" y1="0" x2="${X(t)}" y2="${H}" class="gl"/>${Math.abs(t) > 1e-9 && y0 <= 0 && y1 >= 0 ? `<text x="${X(t)}" y="${Math.min(H - 4, Y(0) + 14)}" text-anchor="middle" class="tk">${fmt(t, 3)}</text>` : ''}`;
+    for (let t = Math.ceil(y0 / sy) * sy; t <= y1; t += sy) g += `<line x1="0" y1="${Y(t)}" x2="${W}" y2="${Y(t)}" class="gl"/>${Math.abs(t) > 1e-9 && x0 <= 0 && x1 >= 0 ? `<text x="${Math.max(4, X(0) - 5)}" y="${Y(t) + 4}" text-anchor="end" class="tk">${fmt(t, 3)}</text>` : ''}`;
+    if (y0 <= 0 && y1 >= 0) g += `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" class="ax"/>`;
+    if (x0 <= 0 && x1 >= 0) g += `<line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" class="ax"/><text x="${X(0) + 4}" y="${Math.min(H - 4, Math.max(12, Y(0) + 14))}" class="tk">O</text>`;
+    fns.forEach((f, k) => {
+      let d = '', prev = null; const N = 800, span = y1 - y0;
+      for (let j = 0; j <= N; j++) { const x = x0 + (x1 - x0) * j / N; let y; try { y = f(x); } catch { y = NaN; }
+        if (!isFinite(y) || (prev != null && Math.abs(y - prev) > span * 1.5)) { prev = isFinite(y) ? y : null; if (isFinite(y)) d += `M${X(x).toFixed(1)},${Y(Math.max(y0 - span, Math.min(y1 + span, y))).toFixed(1)}`; continue; }
+        const yc = Math.max(y0 - span, Math.min(y1 + span, y)); d += (prev == null ? 'M' : 'L') + `${X(x).toFixed(1)},${Y(yc).toFixed(1)}`; prev = y; }
+      g += `<path d="${d}" fill="none" stroke="${COLORS[k]}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    });
+    marks.forEach(([x, y, lab]) => { if (x >= x0 && x <= x1 && y >= y0 && y <= y1) g += `<circle cx="${X(x)}" cy="${Y(y)}" r="4" class="pt"/>${lab ? `<text x="${X(x) + 6}" y="${Y(y) - 6}" class="pl">${esc(lab)}</text>` : ''}`; });
+    return `<figure class="chart plane wide"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Đồ thị hàm số"><defs><clipPath id="cf"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#cf)">${g}</g></svg></figure>`;
+  }
+  function rootsOf(f, x0, x1) {
+    const r = [], N = 2000; let px = x0, py = f(x0);
+    for (let j = 1; j <= N; j++) { const x = x0 + (x1 - x0) * j / N, y = f(x);
+      if (isFinite(py) && Math.abs(py) < 1e-12) { if (!r.length || Math.abs(r[r.length - 1] - px) > 1e-6) r.push(px); }
+      else if (isFinite(py) && isFinite(y) && py * y < 0 && Math.abs(y - py) < 1e6) { let a = px, b = x, fa = py; for (let k = 0; k < 60; k++) { const mm = (a + b) / 2, fm = f(mm); if (fa * fm <= 0) b = mm; else { a = mm; fa = fm; } } const z = (a + b) / 2; if (Math.abs(f(z)) < 1e-6) r.push(z); }
+      px = x; py = y; }
+    return r.slice(0, 12);
+  }
+
+  T['ve-do-thi-ham-so'] = () => {
+    const run = () => { try {
+      const srcs = ['#f1', '#f2', '#f3'].map(id => $(id).value.trim()), fns = [], names = [];
+      srcs.forEach((s, k) => { if (s) { fns.push(compileFx(s)); names.push([k, s]); } });
+      if (!fns.length) return show('<p class="note">Nhập ít nhất một hàm số, ví dụ x^2 - 2x - 3.</p>');
+      let x0 = +$('#x0').value.replace(',', '.'), x1 = +$('#x1').value.replace(',', '.'); if (!(x1 > x0)) { x0 = -10; x1 = 10; }
+      let y0 = $('#y0').value.trim() ? +$('#y0').value.replace(',', '.') : NaN, y1 = $('#y1').value.trim() ? +$('#y1').value.replace(',', '.') : NaN;
+      if (!(y1 > y0)) { const ys = []; fns.forEach(f => { for (let j = 0; j <= 200; j++) { const y = f(x0 + (x1 - x0) * j / 200); if (isFinite(y)) ys.push(y); } }); ys.sort((a, b) => a - b);
+        const lo = ys[Math.floor(ys.length * 0.05)] ?? -5, hi = ys[Math.ceil(ys.length * 0.95) - 1] ?? 5; const pad = (hi - lo) * 0.15 || 2; y0 = Math.min(lo - pad, -1); y1 = Math.max(hi + pad, 1); }
+      const f = fns[0], roots = rootsOf(f, x0, x1), y00 = f(0);
+      const marks = roots.map(r => [r, 0, '']); if (isFinite(y00)) marks.push([0, y00, '']);
+      const xs = Array.from({ length: 9 }, (_, j) => x0 + (x1 - x0) * j / 8);
+      show(`<div class="legend">${names.map(([k, s], j) => `<span><i style="background:${COLORS[j]}"></i>${v('y')}<sub>${j + 1}</sub> = ${pretty(s)}</span>`).join('')}</div>${fplot(fns, x0, x1, y0, y1, marks)}
+<ol class="steps"><li>Giao điểm của đồ thị ${v('y')} = ${pretty(names[0][1])} với trục Ox (trong khoảng đang vẽ): ${roots.length ? roots.map(r => `${v('x')} ≈ ${fmt(r)}`).join('; ') : 'không có'}.</li>
+<li>Giao điểm với trục Oy: ${isFinite(y00) ? `(0; ${fmt(y00)})` : 'không có (hàm số không xác định tại x = 0)'}.</li></ol>
+<div class="tbl"><table><thead><tr><th>${v('x')}</th>${xs.map(x => `<td>${fmt(x, 2)}</td>`).join('')}</tr></thead><tbody>${fns.map((g, j) => `<tr><th>${v('y')}<sub>${j + 1}</sub></th>${xs.map(x => { const y = g(x); return `<td>${isFinite(y) ? fmt(y, 3) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`);
+    } catch (e) { err(e.message); } };
+    MK.chips('#ex', [['x² − 2x − 3', 'x^2 - 2x - 3'], ['x³ − 3x', 'x^3 - 3x'], ['(2x+1)/(x−1)', '(2x+1)/(x-1)'], ['sin x', 'sin(x)'], ['√x', 'sqrt(x)'], ['x⁴ − 2x²', 'x^4 - 2x^2']], x => { $('#f1').value = x; run(); });
+    live(['#f1', '#f2', '#f3', '#x0', '#x1', '#y0', '#y1'], run);
+  };
+
+  // số nguyên hóa hệ số
+  const toInts = fs => { const L = fs.reduce((m, f) => lcm(m, f.d), 1); return fs.map(f => f.n * (L / f.d)); };
+  function quadRoots(a, b, D) { // a, b nguyên, D = Δ nguyên ≥ 0
+    const { k, m } = simpSqrt(D), den = 2 * a;
+    if (m === 1) return { rational: true, r: [new Fr(-b - k, den), new Fr(-b + k, den)] };
+    let p = -b, q = k, d = den; const g = gcd(gcd(p, q), d) || 1; p /= g; q /= g; d /= g; if (d < 0) { p = -p; d = -d; }
+    const sur = `${q === 1 ? '' : num(q)}${sq(m)}`, top = p ? `${num(p)} ± ${sur}` : `± ${sur}`;
+    return { rational: false, html: d === 1 ? top : frac(top, num(d)), approx: [(-b - Math.sqrt(D)) / den, (-b + Math.sqrt(D)) / den].sort((x, y) => x - y) };
+  }
+  T['giai-phuong-trinh-bac-hai'] = () => {
+    const run = () => { try {
+      const A = fin('#qa'), B = fin('#qb'), C = fin('#qc');
+      const [a, b, c] = toInts([A, B, C]);
+      const fx = x => A.val() * x * x + B.val() * x + C.val();
+      const poly = (aa, bb, cc) => { let s = ''; [[aa, 'x<sup>2</sup>'], [bb, 'x'], [cc, '']].forEach(([k, t]) => { if (!k) return; const ab = Math.abs(k), body = t ? (ab === 1 ? '' : num(ab)) + t.replace('x', v('x')) : num(ab); s += s ? ` ${k < 0 ? '−' : '+'} ${body}` : (k < 0 ? '−' : '') + body; }); return (s || '0') + ' = 0'; };
+      if (!a) { // bậc nhất
+        if (!b) return show(`<div class="big">${c ? 'Vô nghiệm' : 'Vô số nghiệm'}</div><ol class="steps"><li>Với a = 0 và b = 0, phương trình thành ${num(c)} = 0, ${c ? 'luôn sai nên vô nghiệm' : 'luôn đúng với mọi x'}.</li></ol>`);
+        const r = new Fr(-c, b); return show(`<div class="big">${v('x')} = ${F(r)}</div><ol class="steps"><li>a = 0 nên đây là phương trình bậc nhất ${poly(0, b, c)}.</li><li>${v('x')} = ${frac(`−(${num(c)})`, num(b))} = <b>${F(r)}</b>.</li></ol>`);
+      }
+      const D = b * b - 4 * a * c, scaled = (a !== A.n || b !== B.n || c !== C.n || A.d !== 1 || B.d !== 1 || C.d !== 1);
+      const lines = [];
+      if (scaled) lines.push(`Nhân hai vế với mẫu chung để có hệ số nguyên: ${poly(a, b, c)}.`);
+      lines.push(`Hệ số: a = ${num(a)}, b = ${num(b)}, c = ${num(c)}.`);
+      lines.push(`Biệt thức: Δ = b<sup>2</sup> − 4ac = ${b < 0 ? `(${num(b)})` : num(b)}<sup>2</sup> − 4 · ${num(a)} · ${c < 0 ? `(${num(c)})` : num(c)} = <b>${num(D)}</b>.`);
+      if (b % 2 === 0) { const bp = b / 2, Dp = bp * bp - a * c; lines.push(`Vì b chẵn, có thể dùng Δ′ = b′<sup>2</sup> − ac với b′ = ${num(bp)}: Δ′ = ${num(Dp)}.`); }
+      let head, roots = [];
+      if (D < 0) {
+        const { k, m } = simpSqrt(-D); head = 'Vô nghiệm thực';
+        lines.push(`Δ &lt; 0 nên phương trình <b>vô nghiệm</b> (trên tập số thực).`);
+        lines.push(`Trên tập số phức (Toán 12): ${v('x')} = ${frac(`${num(-b)} ± ${k === 1 ? '' : num(k)}${m === 1 ? '' : sq(m)}${v('i')}`, num(2 * a))}.`);
+      } else if (D === 0) {
+        const r = new Fr(-b, 2 * a); roots = [r.val()]; head = `${v('x')}<sub>1</sub> = ${v('x')}<sub>2</sub> = ${F(r)}`;
+        lines.push(`Δ = 0 nên phương trình có nghiệm kép: ${v('x')}<sub>1</sub> = ${v('x')}<sub>2</sub> = ${frac('−b', '2a')} = ${frac(num(-b), num(2 * a))} = <b>${F(r)}</b>.`);
+      } else {
+        const q = quadRoots(a, b, D);
+        lines.push(`Δ &gt; 0 nên phương trình có hai nghiệm phân biệt: ${v('x')}<sub>1,2</sub> = ${frac(`−b ± ${sq('Δ')}`, '2a')} = ${frac(`${num(-b)} ± ${sq(num(D))}`, num(2 * a))}.`);
+        if (q.rational) { const [r1, r2] = q.r.sort((x, y) => x.cmp(y)); roots = [r1.val(), r2.val()]; head = `${v('x')}<sub>1</sub> = ${F(r1)}<span class="sep">;</span> ${v('x')}<sub>2</sub> = ${F(r2)}`; lines.push(`${sq(num(D))} = ${num(Math.sqrt(D))}, nên <b>${v('x')}<sub>1</sub> = ${F(r1)}</b>, <b>${v('x')}<sub>2</sub> = ${F(r2)}</b>.`); lines.push(`Phân tích thành nhân tử: ${num(a) === '1' ? '' : num(a)}(${v('x')} ${r1.n <= 0 ? '+' : '−'} ${F(r1.n < 0 ? r1.neg() : r1)})(${v('x')} ${r2.n <= 0 ? '+' : '−'} ${F(r2.n < 0 ? r2.neg() : r2)}) = 0.`); }
+        else { roots = q.approx; head = `${v('x')} = ${q.html}`; lines.push(`Rút gọn căn: ${v('x')}<sub>1,2</sub> = <b>${q.html}</b>, tức ${v('x')}<sub>1</sub> ≈ ${fmt(q.approx[0])}, ${v('x')}<sub>2</sub> ≈ ${fmt(q.approx[1])}.`); }
+      }
+      if (D >= 0) lines.push(`Kiểm tra bằng định lí Vi-ét: ${v('x')}<sub>1</sub> + ${v('x')}<sub>2</sub> = ${frac('−b', 'a')} = ${F(new Fr(-b, a))}; ${v('x')}<sub>1</sub>${v('x')}<sub>2</sub> = ${frac('c', 'a')} = ${F(new Fr(c, a))}.`);
+      const vx = new Fr(-b, 2 * a), vy = new Fr(-D, 4 * a);
+      lines.push(`Đỉnh parabol ${v('y')} = a${v('x')}<sup>2</sup> + b${v('x')} + c: I(${F(vx)}; ${F(vy)}), bề lõm hướng ${a > 0 ? 'lên' : 'xuống'}.`);
+      const span = Math.max(4, ...roots.map(r => Math.abs(r - vx.val()) * 1.6)), x0 = vx.val() - span, x1 = vx.val() + span;
+      const ys = [fx(x0), fx(x1), vy.val(), 0]; let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * 0.12 || 2; y0 -= pad; y1 += pad;
+      show(`<div class="big">${head}</div><ol class="steps">${lines.map(x => `<li>${x}</li>`).join('')}</ol>${fplot([fx], x0, x1, y0, y1, [...roots.map(r => [r, 0, '']), [vx.val(), vy.val(), 'I']])}`);
+    } catch (e) { err(e.message); } };
+    MK.chips('#ex', [['x² − 5x + 6 = 0', ['1', '-5', '6']], ['2x² + 3x − 2 = 0', ['2', '3', '-2']], ['x² − 2x − 1 = 0', ['1', '-2', '-1']], ['x² − 4x + 4 = 0', ['1', '-4', '4']], ['x² + x + 1 = 0', ['1', '1', '1']]], ([a, b, c]) => { $('#qa').value = a; $('#qb').value = b; $('#qc').value = c; run(); });
+    live(['#qa', '#qb', '#qc'], run);
+  };
+
+  const det2 = (a, b, c, d) => a.mul(d).sub(b.mul(c));
+  const det3 = m => m[0][0].mul(det2(m[1][1], m[1][2], m[2][1], m[2][2])).sub(m[0][1].mul(det2(m[1][0], m[1][2], m[2][0], m[2][2]))).add(m[0][2].mul(det2(m[1][0], m[1][1], m[2][0], m[2][1])));
+  function rank(M) { const A = M.map(r => r.slice()); let rk = 0; const cols = A[0].length;
+    for (let c = 0; c < cols && rk < A.length; c++) { const p = A.findIndex((r, i) => i >= rk && r[c].n !== 0); if (p < 0) continue; [A[rk], A[p]] = [A[p], A[rk]];
+      for (let i = 0; i < A.length; i++) if (i !== rk && A[i][c].n) { const f = A[i][c].div(A[rk][c]); A[i] = A[i].map((x, j) => x.sub(f.mul(A[rk][j]))); } rk++; } return rk; }
+  T['giai-he-phuong-trinh'] = () => {
+    const mode = MK.modes_ui(() => run());
+    function run() { try {
+      const V = ['x', 'y', 'z'];
+      if (mode() === '2') {
+        const g = id => fin('#' + id), [a1, b1, c1, a2, b2, c2] = ['p11', 'p12', 'p13', 'p21', 'p22', 'p23'].map(g);
+        const D = det2(a1, b1, a2, b2), Dx = det2(c1, b1, c2, b2), Dy = det2(a1, c1, a2, c2);
+        const eqh = (a, b, c) => { const [A, B, C] = toInts([a, b, c]); return `${lin([[A, 'x'], [B, 'y']])} = ${num(C)}`; };
+        const steps = [`D = a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub> = ${tid(a1)} · ${tid(b2)} − ${tid(a2)} · ${tid(b1)} = <b>${F(D)}</b>.`,
+          `D<sub>x</sub> = ${tid(c1)} · ${tid(b2)} − ${tid(c2)} · ${tid(b1)} = ${F(Dx)}; &ensp; D<sub>y</sub> = ${tid(a1)} · ${tid(c2)} − ${tid(a2)} · ${tid(c1)} = ${F(Dy)}.`];
+        let head, pts = [];
+        if (D.n) { const x = Dx.div(D), y = Dy.div(D); head = `(${v('x')}; ${v('y')}) = (${F(x)}; ${F(y)})`; steps.push(`D ≠ 0 nên hệ có nghiệm duy nhất: ${v('x')} = ${frac('D<sub>x</sub>', 'D')} = <b>${F(x)}</b>, ${v('y')} = ${frac('D<sub>y</sub>', 'D')} = <b>${F(y)}</b>.`); pts = [[x.val(), y.val(), '']]; }
+        else if (!Dx.n && !Dy.n) { head = 'Vô số nghiệm'; steps.push('D = D<sub>x</sub> = D<sub>y</sub> = 0: hai phương trình tương đương (hai đường thẳng trùng nhau), hệ có <b>vô số nghiệm</b>.'); }
+        else { head = 'Vô nghiệm'; steps.push('D = 0 nhưng D<sub>x</sub> hoặc D<sub>y</sub> khác 0: hai đường thẳng song song, hệ <b>vô nghiệm</b>.'); }
+        const ln = [[a1, b1, c1], [a2, b2, c2]].filter(([a, b]) => a.n || b.n).map(([a, b, c]) => [a.val(), b.val(), -c.val()]);
+        return show(`<div class="big">${head}</div><div class="two-col"><ol class="steps"><li>Hệ: <span class="sys"><span>${eqh(a1, b1, c1)}</span><span>${eqh(a2, b2, c2)}</span></span></li><li>Giải bằng định thức (quy tắc Cramer).</li>${steps.map(s => `<li>${s}</li>`).join('')}</ol>${plot(ln, pts)}</div>`);
+      }
+      const M = [1, 2, 3].map(i => [1, 2, 3, 4].map(j => fin(`#q${i}${j}`))), A = M.map(r => r.slice(0, 3)), bcol = M.map(r => r[3]);
+      const D = det3(A), Ds = [0, 1, 2].map(c => det3(A.map((r, i) => r.map((x, j) => j === c ? bcol[i] : x))));
+      const eqs = M.map(r => { const ints = toInts(r); return `${lin([[ints[0], 'x'], [ints[1], 'y'], [ints[2], 'z']])} = ${num(ints[3])}`; });
+      const steps = [`Định thức của hệ: D = ${F(D)}.`, `D<sub>x</sub> = ${F(Ds[0])}, D<sub>y</sub> = ${F(Ds[1])}, D<sub>z</sub> = ${F(Ds[2])} (thay cột hệ số của ẩn tương ứng bằng cột vế phải).`];
+      let head;
+      if (D.n) { const sol = Ds.map(d => d.div(D)); head = `(${V.map(v).join('; ')}) = (${sol.map(s => F(s)).join('; ')})`; steps.push(`D ≠ 0 nên hệ có nghiệm duy nhất: ${sol.map((s, i) => `${v(V[i])} = ${frac(`D<sub>${V[i]}</sub>`, 'D')} = <b>${F(s)}</b>`).join(', ')}.`);
+        steps.push(`Thử lại phương trình đầu: ${M[0].slice(0, 3).map((c, i) => `${tid(c)} · ${tid(sol[i])}`).join(' + ')} = ${F(M[0][0].mul(sol[0]).add(M[0][1].mul(sol[1])).add(M[0][2].mul(sol[2])))} ✓.`); }
+      else { const r1 = rank(A), r2 = rank(M); head = r1 === r2 ? 'Vô số nghiệm' : 'Vô nghiệm'; steps.push(`D = 0. Khử Gauss cho thấy hạng ma trận hệ số là ${r1}, hạng ma trận mở rộng là ${r2}: hệ ${r1 === r2 ? 'có <b>vô số nghiệm</b>' : '<b>vô nghiệm</b>'}.`); }
+      show(`<div class="big">${head}</div><ol class="steps"><li>Hệ: <span class="sys">${eqs.map(e => `<span>${e}</span>`).join('')}</span></li>${steps.map(s => `<li>${s}</li>`).join('')}</ol>`);
+    } catch (e) { err(e.message); } }
+    live([...document.querySelectorAll('.calc input')], run);
+  };
+
+  T['to-hop-chinh-hop'] = () => {
+    const fact = n => { let r = 1n; for (let i = 2n; i <= BigInt(n); i++) r *= i; return r; };
+    const big = b => { const s = b.toString(); const g = s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'); return s.length > 60 ? `<span class="longnum">${g}</span> <span class="note">(${s.length} chữ số)</span>` : g; };
+    const prod = (from, cnt) => cnt <= 8 ? Array.from({ length: cnt }, (_, i) => from - i).join(' · ') : `${from} · ${from - 1} · … · ${from - cnt + 1}`;
+    const run = () => { try {
+      const n = +$('#n').value, k = +$('#k').value;
+      if (!Number.isInteger(n) || !Number.isInteger(k) || n < 0 || k < 0) throw new Error('n và k là số tự nhiên.');
+      if (n > 1000 || k > 1000) throw new Error('Giới hạn n, k ≤ 1000.');
+      const P = fact(n), okk = k <= n, A = okk ? fact(n) / fact(n - k) : 0n, C = okk ? A / fact(k) : 0n, AL = BigInt(n) ** BigInt(k), CL = n > 0 ? fact(n + k - 1) / (fact(k) * fact(n - 1)) : (k === 0 ? 1n : 0n);
+      show(`<div class="stats"><div><small>Hoán vị P<sub>${n}</sub> = ${n}!</small><b>${big(P)}</b></div><div><small>Chỉnh hợp A<sub>${n}</sub><sup>${k}</sup></small><b>${okk ? big(A) : '—'}</b></div><div><small>Tổ hợp C<sub>${n}</sub><sup>${k}</sup></small><b>${okk ? big(C) : '—'}</b></div></div>
+<ol class="steps"><li>Hoán vị (sắp xếp cả ${n} phần tử): P<sub>${n}</sub> = ${n}! = ${n <= 1 ? '1' : prod(n, n)} = <b>${big(P)}</b>.</li>
+${okk ? `<li>Chỉnh hợp chập ${k} của ${n} (chọn ${k} phần tử <b>có thứ tự</b>): A<sub>${n}</sub><sup>${k}</sup> = ${frac(`${n}!`, `(${n} − ${k})!`)} = ${k ? prod(n, k) : '1'} = <b>${big(A)}</b>.</li>
+<li>Tổ hợp chập ${k} của ${n} (chọn ${k} phần tử <b>không kể thứ tự</b>): C<sub>${n}</sub><sup>${k}</sup> = ${frac(`${n}!`, `${k}! · (${n} − ${k})!`)} = ${frac(`A<sub>${n}</sub><sup>${k}</sup>`, `${k}!`)} = <b>${big(C)}</b>.</li><li>Tính chất: C<sub>${n}</sub><sup>${k}</sup> = C<sub>${n}</sub><sup>${n - k}</sup>.</li>` : `<li>k &gt; n nên không có chỉnh hợp và tổ hợp chập ${k} của ${n} (bằng 0).</li>`}
+<li>Chỉnh hợp lặp (mỗi vị trí chọn lại được): ${n}<sup>${k}</sup> = ${big(AL)}. Tổ hợp lặp: C<sub>${n + k - 1}</sub><sup>${k}</sup> = ${big(CL)}.</li></ol>`);
+    } catch (e) { err(e.message); } };
+    MK.chips('#ex', [['n = 5, k = 3', [5, 3]], ['n = 10, k = 4', [10, 4]], ['n = 45, k = 6 (xổ số)', [45, 6]], ['n = 52, k = 5', [52, 5]]], ([a, b]) => { $('#n').value = a; $('#k').value = b; run(); });
+    live(['#n', '#k'], run);
+  };
+
   (T[tool] || (() => {}))();
 })();
