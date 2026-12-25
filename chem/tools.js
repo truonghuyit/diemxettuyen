@@ -375,6 +375,28 @@ ${parts[0] === 'k' && c !== 'H' ? `<p class="note">Chất không tan: khi trộn
     });
   };
 
+function measured(ids, render) {
+    const inputs = ids.map(id => $('#'+id));
+    live(inputs, () => {
+      const raw = inputs.map(el => el.value.trim().replace(',', '.'));
+      if (raw.some(s => !/^\d+(\.\d+)?$/.test(s) || +s > 1e9 || (+s && +s < 1e-6)))
+        return err('Nhập số không âm, tối đa 1 tỉ. Số dương nhỏ nhất là 0,000001.');
+      render(...raw.map(Number));
+    });
+  }
+  const display = n => Number(n.toPrecision(7)).toString().replace('.', ',').replace('-', '−');
+  T['pha-loang-dung-dich'] = () => measured(['initial','target','volume'], (a,b,v) => {
+    if (!a || !b || !v || b > a) return err('Các giá trị phải dương và nồng độ đích không vượt nồng độ gốc.');
+    show('<h2>V₁ ≈ '+display(b*v/a)+' mL</h2><p>V₁ = C₂ × V₂ / C₁ = '+display(b)+' × '+display(v)+' / '+display(a)+
+      '</p><p>Hệ số pha loãng ≈ '+display(a/b)+'</p><p>Số mol bảo toàn ≈ '+display(b*v/1000)+' mol.</p>');
+  });
+  T['tinh-hieu-suat-phan-ung'] = () => measured(['theory','actual'], (a,b) => {
+    if (!a) return err('Khối lượng lý thuyết phải lớn hơn 0.');
+    show('<h2>H ≈ '+display(100*b/a)+'%</h2><p>H = '+display(b)+' / '+display(a)+' × 100%</p>'+
+      (b > a ? '<p class="err">Vượt 100%. Kiểm tra tạp chất, độ ẩm và đơn vị trước khi kết luận.</p>'
+             : '<p>Chênh lệch so với lý thuyết ≈ '+display(a-b)+' g.</p>'));
+  });
+
   (T[tool] || (() => {}))();
   // điền sẵn từ địa chỉ #Fe
   if (location.hash && $('#el')) { $('#el').value = decodeURIComponent(location.hash.slice(1)); $('#el').dispatchEvent(new Event('input')); }

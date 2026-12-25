@@ -171,3 +171,10 @@ th{background:var(--blue2)}
 @media (max-width:760px){.wheelbox,.scan{grid-template-columns:1fr}.logo small{display:none}.top .wrap{gap:10px}.nav a{font-size:13px;padding:6px 7px}}
 @media print{.stage{color:#000!important;background:#fff!important;border:1px solid #999!important;box-shadow:none!important}.stage::after{display:none}.stage *{color:#000!important}.top,.classbar,.opts,.foot,.text,.crumb,.lead,.noprint,.tabs,ins{display:none!important}body{background:#fff;color:#000}.stage,.card,.group,.tbl{border-color:#999;background:#fff!important}h1{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.stage .group{color:var(--ink);overflow-wrap:anywhere}
+.stage .groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+@media print{
+  body:is([data-tool="phan-cong-nhom"],[data-tool="xoay-tram"]) #out~*{display:none}
+  .stage .group{break-inside:avoid}
+}

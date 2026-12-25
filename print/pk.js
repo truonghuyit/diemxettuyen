@@ -74,12 +74,13 @@ const PK = (() => {
       let html = ''; try { html = render(v, { logo }); } catch (e) { html = `<p class="err">${esc(e.message)}</p>`; console.error(e); }
       const p = document.querySelector('.pages'); p.innerHTML = html;
       const n = p.querySelectorAll('.sheet').length, c = document.getElementById('count'); if (c) c.textContent = n + ' trang';
+      document.querySelectorAll('[data-print]').forEach(btn => btn.disabled = !n);
       requestAnimationFrame(fit);
     };
     let t; panel().addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 120); });
     panel().addEventListener('change', run);
     bindLogo(run);
-    document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => { run(); setTimeout(() => window.print(), 60); }));
+    document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => { run(); if (!b.disabled) setTimeout(() => window.print(), 60); }));
     document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => { if (!confirm('Xóa các thông tin đã nhập và trở về mẫu mặc định?')) return; try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }));
     addEventListener('resize', fit);
     if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(document.querySelector('.viewer'));

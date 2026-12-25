@@ -733,5 +733,42 @@ ${okk ? `<li>Chỉnh hợp chập ${k} của ${n} (chọn ${k} phần tử <b>c�
     live(['#n', '#k'], run);
   };
 
+T['ve-bieu-do-cot'] = T['ve-bieu-do-doan-thang'] = () => {
+    const bars = tool.endsWith('cot');
+    live(['#series', '#caption'], () => {
+      const rows = $('#series').value.trim().split(/\n+/).map(line =>
+        line.trim().match(/^(.+?)\s+([−+-]?\d+(?:[.,]\d+)?)$/));
+      if (rows.length < 2 || rows.length > 20 || rows.some(r => !r))
+        return err('Nhập 2–20 dòng theo mẫu “Nhóm A 12,5”.');
+      const values = rows.map(r => Number(r[2].replace(',', '.').replace('−', '-')));
+      if (values.some(n => Math.abs(n) > 1e9 || (n && Math.abs(n) < 0.0001)))
+        return err('Dùng số 0 hoặc độ lớn từ 0,0001 đến 1 tỉ.');
+      const min = Math.min(...values), max = Math.max(...values);
+      const lo = Math.min(0, min), hi = Math.max(0, max) || (lo ? 0 : 1);
+      const y = n => 260 - 200 * (n - lo) / (hi - lo);
+      const w = Math.max(560, rows.length * 152);
+      const x = i => (i + 0.5) * w / rows.length;
+      const marks = values.map((n, i) => {
+        const label = esc(rows[i][1]);
+        const shape = bars
+          ? '<rect x="' + (x(i)-24) + '" y="' + Math.min(y(n),y(0)) + '" width="48" height="' + Math.abs(y(n)-y(0)) + '"/>'
+          : '<circle cx="' + x(i) + '" cy="' + y(n) + '" r="6"/>';
+        return '<g transform="translate(' + x(i) + ' 0)" fill="#193354"><text y="308">' + label +
+          '</text><text y="' + (y(n)+(n<0?21:-12)) + '">' + fmt(n,4) + '</text></g>' + shape;
+      });
+      const title = $('#caption').value.trim();
+      if (title.length > 44 || rows.some(r => r[1].length > 11))
+        return err('Dùng tiêu đề tối đa 44 ký tự và nhãn tối đa 11 ký tự.');
+      const line = bars ? '' : '<polyline stroke="#187c88" stroke-width="3" fill="none" points="' +
+        values.map((n,i) => x(i)+','+y(n)).join(' ') + '"/>';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' 330" width="'+w+
+        '" role="img" aria-label="Biểu đồ số liệu" font-family="Arial" font-size="15" text-anchor="middle" fill="#187c88"><text x="'+w/2+
+        '" y="23">'+esc(title)+'</text><path stroke="#64748b" d="M8 '+y(0)+'H'+(w-8)+'"/>'+line+marks.join('')+'</svg>';
+      show('<div style="overflow:auto">'+svg+'</div><p>Nhỏ nhất <b>'+fmt(min,4)+'</b> · Lớn nhất <b>'+fmt(max,4)+
+        '</b></p><p>Khoảng biến thiên <b>'+fmt(max-min,4)+'</b></p><a download="'+tool+'.svg" href="data:image/svg+xml;charset=utf-8,'+
+        encodeURIComponent(svg)+'">Tải biểu đồ SVG</a>');
+    });
+  };
+
   (T[tool] || (() => {}))();
 })();

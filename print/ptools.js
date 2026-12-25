@@ -235,5 +235,39 @@ ${v.noidung ? `<div><b>Nội dung:</b> <span style="white-space:pre-wrap">${E(v.
   R['tao-giay-ke-ngang'] = v => paper(v, { type: 'ngang', gap: mm(v.gap) || 8, dash: v.dash });
   R['tao-giay-cham-bi'] = v => paper(v, { type: 'cham', gap: mm(v.gap) || 5, dot: (mm(v.dot) || 0.5) / 2 });
 
+R['tao-nhan-vo'] = v => {
+    const [w,h] = PK.setPage('A4','portrait');
+    const names = v.names.split(/\n/).map(s => s.trim()).filter(Boolean);
+    if ([v.school,v.grade,v.subject,...names].some(s => s.length > 32))
+      return '<p role="alert">Rút gọn mỗi tên, trường, lớp và môn còn tối đa 32 ký tự để vừa nhãn.</p>';
+    const labels = names.length ? names.flatMap(s => Array(+v.copies).fill(s)) : Array(10).fill('');
+    const pages = [];
+    for (let i=0; i<labels.length; i+=10) {
+      const cards = labels.slice(i,i+10).map(name =>
+        '<div style="border:.25mm dashed #738291;padding:2mm;height:54mm;box-sizing:border-box">'+
+        '<div style="height:100%;display:flex;flex-direction:column;justify-content:space-evenly;border:.6mm double #175a65;padding:2mm 5mm;border-radius:3mm;overflow-wrap:anywhere">'+
+        '<b style="color:#175a65">Trường '+E(v.school)+'</b>'+dots('Họ tên',name)+dots('Lớp',v.grade)+dots('Môn',v.subject)+'</div></div>');
+      pages.push(PK.sheet(w,h,'<div style="position:absolute;inset:12mm 11mm;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;font:3.6mm/1.5 Arial">'+cards.join('')+'</div>'));
+    }
+    return pages.join('');
+  };
+
+  R['tao-phieu-thuc-hanh'] = v => {
+    const [w,h] = PK.setPage('A4','portrait');
+    const cols = v.columns.split(/\n/).map(s => s.trim()).filter(Boolean);
+    if (cols.length < 2 || cols.length > 5) return '<p role="alert">Cần từ 2 đến 5 tên cột.</p>';
+    if (v.topic.length > 60 || v.goal.length > 140 || cols.some(s => s.length > 24))
+      return '<p role="alert">Dùng tên bài tối đa 60 ký tự, câu hỏi 140 ký tự và tên cột 24 ký tự.</p>';
+    const row = cells => '<div style="display:grid;grid-template-columns:13mm repeat('+cols.length+',1fr)">'+
+      cells.map(s => '<div style="border:.2mm solid #465768;min-height:10mm;padding:1mm;text-align:center;overflow-wrap:anywhere">'+E(s)+'</div>').join('')+'</div>';
+    const lines = n => '<div style="height:9mm;border-bottom:.2mm dotted #777"></div>'.repeat(n);
+    return PK.sheet(w,h,'<div style="position:absolute;inset:14mm;font:4mm/1.45 Arial;overflow-wrap:anywhere">'+
+      '<b>PHIẾU THỰC HÀNH &nbsp; / &nbsp; VietSTEM</b><div style="font:bold 6mm Arial;margin:4mm 0">'+E(v.topic)+'</div>'+
+      dots('Nhóm / Lớp / Ngày','')+'<p>'+E(v.goal)+'</p><b>1. Dự đoán</b>'+lines(2)+
+      '<p><b>2. Bảng số liệu</b></p>'+row(['Lần',...cols])+
+      Array.from({length:+v.rows},(_,i) => row([i+1,...cols.map(()=>'')])).join('')+
+      '<p><b>3. Kết luận và nguồn sai số</b></p>'+lines(4)+'</div>');
+  };
+
   if (R[tool]) PK.init(R[tool]);
 })();
