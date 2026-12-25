@@ -36,6 +36,11 @@
       "source": "/print",
       "destination": "https://print.diemxettuyen.io.vn/",
       "permanent": true
+    },
+    {
+      "source": "/math",
+      "destination": "https://math.diemxettuyen.io.vn/",
+      "permanent": true
     }
   ]
 }

@@ -1,0 +1,132 @@
+/* MathKit: mực tím học trò trên giấy kẻ ô, bút dạ quang cho kết quả */
+:root{color-scheme:light;--bg:#f6f7fb;--paper:#ffffff;--ink:#1d2230;--mut:#5a6075;--line:#dde1ea;--violet:#5b2fc9;--violet2:#efe9fd;--grid:#dbe5f3;--grid2:#eef3fa;--hl:#e4f8a6;--red:#d93636;--ok:#1d7a4f;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--math:"STIX Two Text","Cambria Math","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+a{color:var(--violet);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.logo{flex:none;display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo .glyph{font:italic 600 24px/1 var(--math);color:var(--violet)}
+.logo>small{font-weight:500;color:var(--mut);font-size:13px;letter-spacing:0}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
+.nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;padding:6px 9px;border-radius:6px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--grid2)}
+.nav a[aria-current]{color:var(--violet);background:var(--violet2);font-weight:600}
+.crumb{font-size:14px;color:var(--mut);margin:22px 0 4px}.crumb a{color:var(--mut)}
+h1{font-size:clamp(28px,4vw,40px);margin:2px 0 8px}
+.lead{color:var(--mut);max-width:66ch;margin:0 0 20px;font-size:17px}
+.note{font-size:14px;color:var(--mut)}
+.err{color:var(--red);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:600;color:var(--ink);font-size:15px;text-decoration:none}
+.btn:hover{border-color:var(--violet)}
+.btn.pri{background:var(--violet);border-color:var(--violet);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* công thức */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.12;font-family:var(--math)}
+.fr>span{padding:0 .18em}
+.fr>span:first-child{border-bottom:.075em solid currentColor;padding-bottom:.06em}
+.fr>span:last-child{padding-top:.06em}
+.mv{font-family:var(--math);font-style:italic}
+.mn,.mo{font-family:var(--math)}
+.mo{margin:0 .15em}
+.sq{display:inline-flex;align-items:flex-start;font-family:var(--math)}
+.sq .sqs{font-size:1.1em;line-height:1}
+.sq .rad{border-top:.07em solid currentColor;padding:0 .12em;margin-top:.13em}
+.vec{display:inline-block;border-top:.07em solid currentColor;line-height:1.1;font-style:italic;font-family:var(--math)}
+.sep{display:inline-block;width:.6em;color:var(--mut)}
+.sys{display:inline-flex;flex-direction:column;border-left:2px solid currentColor;padding-left:.5em;font-family:var(--math);vertical-align:middle}
+/* bố cục công cụ */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.panel label:first-child{margin-top:0}
+.in{width:100%;padding:10px 12px;border:1px solid #cfd4df;border-radius:8px;background:var(--paper);font-size:17px}
+.in:focus{border-color:var(--violet);outline:2px solid var(--violet2)}
+textarea.in{min-height:96px;line-height:1.5;font-size:17px;font-family:var(--math)}
+.in{word-spacing:.18em}
+.xy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.xy3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xy label{margin-top:8px}
+.chk{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important}
+.chk input{accent-color:var(--violet);width:17px;height:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chips button{border:1px dashed #b9bfce;background:none;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;color:var(--mut)}
+.chips button:hover{border-color:var(--violet);color:var(--violet)}
+.mode{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px;padding:3px;background:var(--grid2);border-radius:8px}
+.mode button{border:0;background:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:14px;color:var(--mut)}
+.mode button[aria-pressed=true]{background:var(--paper);color:var(--violet);font-weight:600;box-shadow:0 1px 2px rgba(29,34,48,.12)}
+/* tờ giấy ô li: điểm nhấn của MathKit */
+.work{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px 24px 48px;min-height:260px;
+ background-image:linear-gradient(90deg,transparent 33px,#f2b8b8 33px,#f2b8b8 34px,transparent 34px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100% 100%,20px 20px,20px 20px;background-position:0 0,0 -1px,-1px 0}
+.work .big{display:inline;font:500 clamp(26px,3.6vw,38px)/1.6 var(--math);color:var(--violet);background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.work>div:first-child{margin-bottom:12px}
+.steps{margin:14px 0 0;padding:0 0 0 22px;color:var(--ink)}
+.steps li{margin:8px 0;padding-left:4px;line-height:1.75}
+.steps li::marker{color:var(--violet);font-weight:700}
+.steps b{color:var(--violet)}
+.seq{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.seq span{font:15px var(--math);background:var(--violet2);color:var(--violet);border-radius:4px;padding:1px 7px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:16px 0 0;padding-top:14px;border-top:1px dashed #c7cfe0;align-items:center}
+.kv b{font-size:14px;color:var(--mut);font-weight:600}.kv span{font:19px var(--math)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.stats div{background:var(--paper);padding:10px 12px}.stats small{display:block;font-size:13px;color:var(--mut)}.stats b{font:600 22px var(--math);color:var(--violet)}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.chart{margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.chart svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.chart .gl{stroke:#e6ebf3;stroke-width:1}.chart .ax{stroke:#7b8296;stroke-width:1.3}.chart .tk{font-size:11px;fill:#6b7186}.chart .lb{font-size:13px;fill:var(--ink);font-weight:600}
+.chart .wh{stroke:var(--ink);stroke-width:1.6}.chart .md{stroke:var(--ink);stroke-width:2.6}.chart .bx0{fill:#e9e1fd;stroke:var(--violet);stroke-width:1.6}.chart .bx1{fill:#e4f8a6;stroke:#557a00;stroke-width:1.6}.chart .ol{fill:#fff;stroke:var(--red);stroke-width:2}
+.chart .ln{stroke:var(--violet);stroke-width:2.2}.chart .pt{fill:var(--red)}.chart .pl{font:italic 14px var(--math);fill:var(--ink)}.chart .poly{fill:rgba(91,47,201,.12);stroke:var(--violet);stroke-width:2}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+td{font-family:var(--math);font-size:16px}
+th{font-weight:600;background:#f3f5fa;font-size:14px}
+tr.hl td{background:var(--hl)}
+/* bài tập phân số */
+.sheet-ex header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-bottom:10px;font-size:14px;color:var(--mut)}
+.sheet-ex header b{font-size:16px;color:var(--ink)}
+.ex{columns:2;column-gap:28px;padding-left:24px;margin:0}
+.ex li{break-inside:avoid;margin:0 0 12px;font:20px/1.9 var(--math)}
+.ex li::marker{font:600 14px var(--sans);color:var(--violet)}
+.ex .blank{display:inline-block;width:70px;border-bottom:1px solid #9aa1b4;vertical-align:baseline}
+.ex .aa{color:var(--violet)}
+.ex.small li{font-size:16px;margin-bottom:6px}
+.key{margin-top:10px}.key summary{cursor:pointer;font-weight:600;color:var(--violet)}
+.opts{display:flex;flex-wrap:wrap;gap:6px 14px}
+.opts label{display:flex!important;align-items:center;gap:6px;margin:4px 0!important;color:var(--ink)!important;font-size:15px!important}
+.opts input{accent-color:var(--violet)}
+/* trang chủ */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:42px 0 18px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.035em;margin:0 0 14px}
+.hero .lead{font-size:18px}
+.hero .work{min-height:0}
+.hero .work input{width:100%;border:0;border-bottom:2px solid var(--violet);background:transparent;font:500 26px var(--math);color:var(--ink);padding:4px 0;outline:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 30px}
+.tool{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tool:hover{border-color:var(--violet)}
+.tool .f{height:62px;border-radius:6px;display:grid;place-items:center;font:500 20px/1.1 var(--math);color:var(--violet);background-color:#fbfcfe;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:10px 10px;text-align:center}
+.tool .f>span{white-space:nowrap;display:inline-flex;align-items:center}
+.tool .f .fr{font-size:17px}
+.tool b{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.tool span.d{font-size:13px;color:var(--mut);line-height:1.45;display:block;margin-top:2px}
+.sec-h{font-size:19px;margin:28px 0 0}
+.sec-h small{font-size:14px;font-weight:500;color:var(--mut);margin-left:8px}
+/* nội dung SEO */
+.text{max-width:70ch;margin:44px 0 10px}
+.text h2{font-size:22px;margin:30px 0 8px}
+.box{background:var(--violet2);border-radius:8px;padding:12px 16px;margin:12px 0;font-family:var(--math);font-size:18px}
+.practice details{border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin:8px 0;background:var(--paper)}
+.practice summary{cursor:pointer}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:8px 0 0;color:var(--mut)}
+.foot{border-top:1px solid var(--line);background:var(--paper);margin-top:48px;padding:24px 0 34px;font-size:14px;color:var(--mut)}
+.foot a{color:var(--ink)}.foot .row{gap:8px 18px}
+@media (max-width:900px){.calc,.hero,.two-col{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ex{columns:1}}
+@media (max-width:760px){.logo>small{display:none}.nav a{font-size:13px;padding:6px 7px}}
+@media print{.top,.panel,.foot,.text,.crumb,.lead,h1,.noprint,.tools,.sec-h{display:none!important}body{background:#fff}.calc{display:block}.work{border:0;background:none;padding:0}.ex li{font-size:17px}}
