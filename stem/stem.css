@@ -234,3 +234,21 @@ textarea.ed{width:100%;height:100%;border:0;resize:none;background:#15191b;color
 .sim .wsvg{max-height:560px}
 .nav{overflow-x:auto;scrollbar-width:none;white-space:nowrap}.nav a{flex:none}
 @media (max-width:560px){.top .wrap{gap:10px;padding:0 14px}.logo{font-size:17px}.logo .bolt{width:26px;height:26px}.nav a{font-size:13.5px;padding:6px 8px}}
+
+/* chế độ Viết code / Khối lệnh */
+.modes{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 0 10px}
+.modes button{font:700 14.5px var(--sans);background:var(--paper);color:var(--ink);border:0;padding:8px 14px;cursor:pointer}
+.modes button+button{border-left:2px solid var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bk .bkws{height:460px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.bk.loading .bkws{display:grid;place-items:center}
+.bk.loading .bkws::before{content:"Đang tải bộ khối lệnh…";color:var(--mut)}
+.bk .note{margin:8px 0 0}
+.linkbtn{background:none;border:0;padding:0;color:var(--steel);text-decoration:underline;cursor:pointer;font:inherit}
+@media (max-width:700px){.bk .bkws{height:380px}}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0 0 8px}
+.room{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink)}
+.room b{font-size:21px;font-weight:800;font-stretch:112%}
+.room span{color:var(--mut);font-size:15px;flex:1}
+.room em{font-style:normal;font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.01em}
+.room:hover{background:var(--orange2)}

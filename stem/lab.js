@@ -177,6 +177,30 @@
     on('.run', start); on('.stop', () => stop()); on('.clr', () => { if (m) { m.serial = ''; render(); } });
     on('.rst', () => { if (ta && confirm('Khôi phục code mẫu ban đầu? Các chỉnh sửa của bạn sẽ mất.')) { ta.value = L.code; store.set(codeKey, null); syncGutter(); } });
     on('.wokwi', async () => { try { await navigator.clipboard.writeText(ta ? ta.value : L.code); } catch {} window.open(L.board === 'esp32' ? 'https://wokwi.com/projects/new/esp32' : 'https://wokwi.com/projects/new/arduino-uno', '_blank', 'noopener'); const n = root.querySelector('.wnote'); if (n) n.hidden = false; });
+    on('.velxio', async () => { try { await navigator.clipboard.writeText(ta ? ta.value : L.code); } catch {} window.open('https://velxio.dev', '_blank', 'noopener'); const n = root.querySelector('.vnote'); if (n) n.hidden = false; });
+    // chế độ Khối lệnh (Blockly): nạp thư viện khi cần, mã sinh ra ghi thẳng vào ô code
+    const modeBtns = [...root.querySelectorAll('[data-mode]')], bk = root.querySelector('.bk'), edw = root.querySelector('.edwrap');
+    let blocks = null;
+    const loadJS = src => new Promise((ok, err) => { if (document.querySelector(`script[data-src="${src}"]`)) return ok(); const el = document.createElement('script'); el.src = src; el.dataset.src = src; el.onload = ok; el.onerror = err; document.head.appendChild(el); });
+    async function setMode(mode) {
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      if (!bk) return;
+      bk.hidden = mode !== 'blocks'; edw.hidden = mode === 'blocks';
+      store.set('lab:mode:' + L.slug, mode);
+      if (mode === 'blocks' && !blocks) {
+        bk.classList.add('loading');
+        try {
+          const v = (document.querySelector('script[src*="lab.js"]').src.split('?v=')[1] || '');
+          for (const f of ['/blockly/blockly_compressed.js', '/blockly/vi.js', '/blocks.js']) await loadJS(f + '?v=' + v);
+          blocks = LabBlocks.attach(bk.querySelector('.bkws'), L.slug, code => { ta.value = code; store.set(codeKey, code); syncGutter(); if (running) status.innerHTML = '<span class="warnt">Khối lệnh đã thay đổi. Bấm Chạy để chạy bản mới.</span>'; });
+          root.classList.add('has-blocks');
+        } catch (e) { bk.innerHTML = '<p class="note">Không tải được bộ khối lệnh. Kiểm tra kết nối mạng rồi tải lại trang.</p>'; }
+        bk.classList.remove('loading');
+      }
+    }
+    modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    on('.bkreset', () => { if (blocks && confirm('Đưa khối lệnh về chương trình mẫu của bài?')) blocks.reset(); });
+    if (full && store.get('lab:mode:' + L.slug, 'code') === 'blocks') setMode('blocks');
     const sp = root.querySelector('.speed'); sp && sp.addEventListener('change', () => { speed = +sp.value; });
     if (ta) {
       ta.addEventListener('input', () => { store.set(codeKey, ta.value); syncGutter(); if (running) status.innerHTML = '<span class="warnt">Code đã thay đổi. Bấm Chạy để chạy bản mới.</span>'; });

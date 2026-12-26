@@ -184,8 +184,3 @@ footer p{margin:6px 0 0}
 .y25{display:block;font:400 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--mut);white-space:nowrap;margin-top:2px}
 .y25 i{font-style:normal;font-weight:600}
 .y25 i.up{color:#b3261e}.y25 i.dn{color:#127a4a}
-.y27{margin:32px 0 8px;padding:18px 20px;border:1px solid var(--line,#dde3ea);border-radius:12px;background:#fff}
-.y27 h2{margin:0 0 8px}
-.y27 details{border-top:1px solid var(--line,#dde3ea);padding:10px 0}
-.y27 summary{cursor:pointer;font-weight:600}
-.y27 details p{margin:6px 0 0;color:var(--mut,#5b6573)}

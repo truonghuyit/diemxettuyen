@@ -1,0 +1,5 @@
+Blockly 12.5.1
+Copyright Google LLC and Blockly contributors
+https://github.com/google/blockly/tree/blockly-v12.5.1
+Apache License 2.0 (see LICENSE)
+Prebuilt Blockly core, Vietnamese messages and media from the Blockly distribution bundled in QuirkyCort/gears at a3035c2. Sound files omitted.

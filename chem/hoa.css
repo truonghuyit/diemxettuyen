@@ -115,12 +115,3 @@ select.in{font-size:16px}
 .sol td.t{background:#e3f5ec;color:var(--ok)}.sol td.k{background:#fde3e1;color:var(--red)}.sol td.i{background:#fff1d6;color:var(--warn)}.sol td.x{color:var(--mut)}
 .sol td.on{outline:3px solid var(--blue);outline-offset:-3px}
 @media (max-width:760px){.calc{grid-template-columns:1fr}}
-
-/* trang học theo SGK */
-.book{margin:18px 0 0;font-weight:600;color:var(--teal,#0f766e);font-size:15px}
-.wex{border:1px solid #cfe3df;border-left:4px solid #0f766e;border-radius:8px;padding:12px 16px;margin:14px 0;background:#fff}
-.wex .q{margin:0 0 8px}.wex .sol{border-top:1px dashed #cfe3df;padding-top:8px}.wex .sol p{margin:6px 0}
-.lessons{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.lessons a{display:grid;gap:2px;padding:12px 16px;border:1px solid #d5e3e0;border-radius:10px;background:#fff;text-decoration:none;color:inherit}
-.lessons a:hover{border-color:#0f766e}.lessons span{font-size:14px;opacity:.75}
-.note{font-size:14px;opacity:.75}
