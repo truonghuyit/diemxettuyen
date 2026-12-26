@@ -1,33 +1,54 @@
 /* Khung chung của STEM Lab Việt Nam: header, menu con của từng phòng, footer.
-   Dùng tiền tố slh-/slf- để không đụng CSS riêng của các phòng (Vật lý, Điện tử). */
-.slh,.slh-sub,.slf{--slh-ink:#181c1a;--slh-orange:#ff5a1f;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box}
+   Giao diện kỹ thuật kiểu bo mạch in: xanh soldermask, đường mạch màu đồng.
+   Tiền tố slh-/slf- để không đụng CSS riêng của các phòng. Cuối file: lớp đồng bộ cho phòng Vật lý, Điện tử. */
+.slh,.slh-sub,.slf{--slh-mask:#0e3b34;--slh-mask2:#0a2c27;--slh-copper:#e8913a;--slh-silk:#e8f2ee;font-family:"Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box}
 .slh *,.slh-sub *,.slf *{box-sizing:border-box}
-.slh{position:sticky;top:0;z-index:40;background:var(--slh-ink);color:#fff;line-height:1.4}
-.slh-wrap{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:20px}
+.slh{position:sticky;top:0;z-index:40;background:var(--slh-mask);color:#fff;line-height:1.4;border-bottom:2px solid var(--slh-copper)}
+.slh-wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:20px}
 .slh .slh-wrap{height:60px}
-.slh-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;font-stretch:112%;white-space:nowrap}
-.slh-logo .bolt{width:30px;height:30px;border-radius:50%;background:var(--slh-orange);display:grid;place-items:center;color:var(--slh-ink);font-size:15px;font-weight:900;box-shadow:inset 0 0 0 3px var(--slh-ink),0 0 0 2px var(--slh-orange)}
-.slh-logo small{font:500 12.5px "Archivo",system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#aeb6b2;font-stretch:100%}
+.slh-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;white-space:nowrap}
+.slh-logo .chip{width:30px;height:30px;flex:none}
+.slh-logo>span{font:700 21px/1 "Chakra Petch","Be Vietnam Pro",sans-serif;letter-spacing:.01em}
+.slh-logo small{font:500 12.5px "Be Vietnam Pro",system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#9fc7bd;border-left:1px solid #2c6157;padding-left:10px}
 .slh-nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .slh-nav::-webkit-scrollbar{display:none}
-.slh-nav a{color:#d9dfdc;text-decoration:none;font-size:15px;padding:6px 10px;border-radius:6px;white-space:nowrap}
-.slh-nav a:hover{background:#2a302d;color:#fff}
-.slh-nav a[aria-current]{color:var(--slh-ink);background:var(--slh-orange);font-weight:700}
-.slh a:focus-visible,.slh-sub a:focus-visible,.slf a:focus-visible{outline:3px solid var(--slh-orange);outline-offset:2px}
-.slh-sub{background:#f4f5f2;border-bottom:1px solid #d7dbd6}
-.slh-sub .slh-wrap{gap:4px;min-height:44px;overflow-x:auto;scrollbar-width:none}
-.slh-sub a{color:#3e4743;text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:6px;white-space:nowrap}
-.slh-sub a:hover{background:#e6e9e4}
-.slh-sub a[aria-current]{background:#181c1a;color:#fff}
-.slh-sub .slh-room{font-weight:800;color:#181c1a;padding-left:0;margin-right:6px}
-.slf{background:#181c1a;color:#aeb6b2;margin-top:64px;padding:28px 0 36px;font-size:14px;line-height:1.6}
+.slh-nav a{color:#cfe3dd;text-decoration:none;font-size:15px;font-weight:500;padding:7px 11px;border-radius:4px;white-space:nowrap}
+.slh-nav a:hover{background:#15493f;color:#fff}
+.slh-nav a[aria-current]{color:var(--slh-mask2);background:var(--slh-copper);font-weight:700}
+.slh a:focus-visible,.slh-sub a:focus-visible,.slf a:focus-visible{outline:3px solid var(--slh-copper);outline-offset:2px}
+.slh-sub{background:#fff;border-bottom:1px solid #d5ddd9}
+.slh-sub .slh-wrap{gap:2px;min-height:46px;overflow-x:auto;scrollbar-width:none}
+.slh-sub a{color:#34514a;text-decoration:none;font-size:14.5px;padding:7px 10px;border-radius:4px;white-space:nowrap;font-family:"Be Vietnam Pro",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.slh-sub a:hover{background:#eef3f1}
+.slh-sub a[aria-current]{background:var(--slh-mask);color:#fff}
+.slh-sub .slh-room{font:700 16px "Chakra Petch","Be Vietnam Pro",sans-serif;color:var(--slh-mask);padding-left:0;margin-right:10px;display:flex;align-items:center;gap:8px}
+.slh-sub .slh-room::before{content:"";width:10px;height:10px;border:2px solid var(--slh-copper);border-radius:50%}
+.slf{background:var(--slh-mask2);color:#9fc7bd;margin-top:72px;padding:30px 0 38px;font-size:14px;line-height:1.6;border-top:2px solid var(--slh-copper)}
 .slf .slh-wrap{display:block}
 .slf .row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}
-.slf a{color:#e3e8e5}
-.slf p{margin:0;max-width:80ch}
+.slf a{color:var(--slh-silk)}
+.slf p{margin:0;max-width:82ch}
 @media (max-width:760px){
   .slh .slh-wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:6px;gap:6px}
   .slh-logo small{display:none}
   .slh-nav{margin-left:0;width:100%}
+  .slh-wrap{padding:0 16px}
 }
 @media print{.slh,.slh-sub,.slf{display:none!important}}
+
+/* ===== Đồng bộ phòng Điện tử (CircuitKit gắn vào /dien-tu) ===== */
+body.room-dien-tu{--ink:#0e3b34;--dark:#0a2c27;--line:#d5ddd9;--mint:#5fe0c0;--gold:#e8913a;--soft:#f3f5f4;background:#f3f5f4;font-family:"Be Vietnam Pro",system-ui,sans-serif;
+  background-image:linear-gradient(#e6ebe8 1px,transparent 1px),linear-gradient(90deg,#e6ebe8 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+body.room-dien-tu h1,body.room-dien-tu h2{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;letter-spacing:0;font-weight:700}
+body.room-dien-tu .kicker,body.room-dien-tu small{font:600 14px/1.6 "Be Vietnam Pro",system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#24606f}
+body.room-dien-tu .bench{border-radius:8px;box-shadow:none}
+body.room-dien-tu .cards a{border-radius:6px}
+body.room-dien-tu .cards a:hover{border-color:#e8913a}
+/* ===== Đồng bộ phòng Vật lý (PhysicsKit gắn vào /vat-ly) ===== */
+body.room-vat-ly{--ink:#12332e;--ink2:#3f5a54;--mute:#5f6f69;--tint:#eef3f1;--num:"Chakra Petch","Be Vietnam Pro",sans-serif;--ui:"Be Vietnam Pro",system-ui,sans-serif}
+body.room-vat-ly h1,body.room-vat-ly h2{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;letter-spacing:0}
+/* giữ khung chung ổn định trước CSS chung chung của các phòng (nav, small, header) */
+.slh .slh-logo small{color:#9fc7bd;font:500 12.5px "Be Vietnam Pro",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+nav.slh-sub{display:block;font-weight:400}
+.slh-sub .slh-wrap{width:auto;justify-content:flex-start;flex-wrap:nowrap}
+.slh-nav a,.slh-sub a{flex:none}

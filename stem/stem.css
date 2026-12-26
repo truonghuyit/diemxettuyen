@@ -1,9 +1,9 @@
 /* STEM Hub: bảng đục lỗ xưởng thực hành, thẻ giá treo, cam an toàn */
-:root{--bg:#eef0ed;--paper:#fff;--ink:#181c1a;--mut:#5a625e;--line:#d7dbd6;--orange:#ff5a1f;--orange2:#fff0e8;--steel:#3e5560;--ply:#e6cfa5;--ok:#237a4b;--okbg:#e5f4ea;--warn:#b54708;--warnbg:#fff6e5;--sans:"Archivo",system-ui,sans-serif}
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#0f2420;--mut:#55645e;--line:#d5ddd9;--orange:#e8913a;--orange2:#fcf0e2;--steel:#24606f;--ply:#ecd3ae;--ok:#1f7a55;--okbg:#e3f3ea;--warn:#b54708;--warnbg:#fff6e5;--mask:#0e3b34;--mask2:#0a2c27;--signal:#5fe0c0;--sans:"Be Vietnam Pro",system-ui,sans-serif;--disp:"Chakra Petch","Be Vietnam Pro",sans-serif;--code:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;
- background-image:radial-gradient(circle at 12px 12px,#d6dad4 2.2px,transparent 2.6px);background-size:24px 24px}
+ background-image:linear-gradient(#e6ebe8 1px,transparent 1px),linear-gradient(90deg,#e6ebe8 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
 main{background:transparent}
 h1,h2,h3{margin:0;line-height:1.12;font-weight:800;letter-spacing:-.01em;font-stretch:112%}
 a{color:var(--steel);text-underline-offset:3px}
@@ -146,7 +146,7 @@ input,select{font-size:16px}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 
 /* ===== STEM Lab: bài học ===== */
-.mono,.code,textarea.ed,.gutter,.serial{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.mono,.code,textarea.ed,.gutter,.serial{font-family:var(--code)}
 .lhead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;margin-bottom:18px}
 .lhead h1{font-size:clamp(30px,4.2vw,46px);margin:6px 0 10px}
 .facts{background:var(--ink);color:#fff;border-radius:14px;padding:18px 20px}
@@ -252,3 +252,42 @@ textarea.ed{width:100%;height:100%;border:0;resize:none;background:#15191b;color
 .room span{color:var(--mut);font-size:15px;flex:1}
 .room em{font-style:normal;font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.01em}
 .room:hover{background:var(--orange2)}
+
+
+/* ===== Giao diện kỹ thuật (PCB): xanh soldermask, điểm nhấn màu đồng ===== */
+h1,h2,h3,.h2,.lcard .num,.board .amt,.cost .big,.ptot b,.room b,.facts dd{font-family:var(--disp);font-stretch:normal;letter-spacing:0}
+h1{font-weight:700;letter-spacing:-.01em}
+h2,h3{font-weight:700}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;max-width:14ch}
+.btn{border-radius:6px;border-width:1.5px;font-weight:600}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:var(--mask2)}
+.btn:hover{background:var(--orange2)}
+.card,.lcard,.sec,.journey li,.filters,.empty,.stages a,.ptable,.qa{border-radius:6px}
+.card:hover,.lcard:hover{border-color:var(--orange);transform:none}
+.pill{border-radius:4px;background:#eaf0ed;color:var(--steel)}
+.pill.lv{background:var(--mask);color:#e8f2ee}
+.board,.facts,.cost,.ptot,.demo{background:var(--mask);border-radius:8px;position:relative}
+/* bo mạch ở trang chủ: 4 lỗ bắt vít và viền mạch in màu đồng */
+.demo{padding:22px;box-shadow:inset 0 0 0 1px #1d5a50,0 0 0 1px var(--mask)}
+.demo::before,.demo::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--orange)}
+.demo::before{left:8px}.demo::after{right:8px}
+.demo .simbar .simstatus{color:#9fc7bd!important}
+.lcard .num{font-size:40px;font-weight:700;color:var(--orange)}
+.journey li::before,.stem4 b{background:var(--mask);color:var(--orange);font-family:var(--disp);border-radius:4px}
+.steps li::before,.chap>h2 .n{background:var(--mask);color:var(--orange);font-family:var(--disp);border-radius:4px}
+.problem{border-left-color:var(--orange);border-radius:0 6px 6px 0}
+.wnav .wt,.wnote{background:var(--orange2);border-radius:6px}
+.simbar .run{background:var(--mask);border-color:var(--mask);color:#fff}
+.simbar .run::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px #5fe0c033}
+pre.code,.edwrap,textarea.ed{background:#0b1a18}.gutter{background:#081412;color:#4f6a63}
+.serial{background:#071311;color:var(--signal)}
+.modes{border-width:1.5px;border-radius:6px}.modes button{font-family:var(--sans);font-weight:600}.modes button+button{border-left-width:1.5px}
+.modes button[aria-pressed=true]{background:var(--mask)}
+.room{border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:6px}
+.room:hover{border-color:var(--orange);background:#fff}
+.room em{color:var(--steel);font-weight:600}
+.stages{background:var(--bg)}
+.stages li.done a{border-color:var(--ok)}
+.demo .btn{background:transparent;color:#e8f2ee;border-color:#3d7168}
+.demo .btn:hover{background:#15493f}
+.demo .simbar .run{background:#15493f;border-color:#3d7168}
