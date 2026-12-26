@@ -3,7 +3,7 @@
    nên nút Chạy, bộ mô phỏng (sim.js) và nút Wokwi/Velxio dùng chung một đường.
    Cần Blockly (Apache-2.0) đã nạp trước: /blockly/blockly_compressed.js + /blockly/vi.js */
 (() => {
-  const C = { pin: '#2f6f8f', time: '#7a4f9a', serial: '#3e7d4f', ctrl: '#b06a1a', math: '#475569', sense: '#0f766e', sound: '#b42318', top: '#181c1a' };
+  const C = { pin: '#2f6f8f', time: '#7a4f9a', serial: '#3e7d4f', ctrl: '#b06a1a', math: '#475569', sense: '#0f766e', sound: '#b42318', motor: '#9a3412', top: '#181c1a' };
   const num = (name, value, min, max) => ({ type: 'field_number', name, value, min, max });
   const val = name => ({ type: 'input_value', name });
   const stmt = name => ({ type: 'input_statement', name });
@@ -27,6 +27,8 @@
     S('ar_tone', 'Phát âm chân %1 tần số %2 Hz', [num('PIN', 8, 0, 39), val('F')], C.sound, { inputsInline: true }),
     S('ar_tone_ms', 'Phát âm chân %1 tần số %2 Hz trong %3 ms', [num('PIN', 8, 0, 39), val('F'), val('MS')], C.sound, { inputsInline: true }),
     S('ar_notone', 'Tắt âm chân %1', [num('PIN', 8, 0, 39)], C.sound),
+    S('ar_servo', 'Quay servo chân %1 đến góc %2 độ', [num('PIN', 9, 0, 39), val('A')], C.motor, { inputsInline: true }),
+    S('ar_while', 'Lặp khi %1 %2', [val('COND'), stmt('DO')], C.ctrl),
     V('ar_num', '%1', [num('N', 0)], C.math),
     V('ar_text', '“ %1 ”', [{ type: 'field_input', name: 'T', text: 'Xin chao' }], C.serial),
     V('ar_get', 'biến %1', [{ type: 'field_input', name: 'VAR', text: 'x' }], C.math),
@@ -41,6 +43,8 @@
     V('ar_logic', '%1 %2 %3', [val('A'), dd('OP', [['và', '&&'], ['hoặc', '||']]), val('B')], C.ctrl),
     V('ar_arith', '%1 %2 %3', [val('A'), dd('OP', ['+', '-', '*', '/', '%']), val('B')], C.math),
     V('ar_map', 'đổi %1 từ %2 – %3 sang %4 – %5', [val('X'), val('A'), val('B'), val('C'), val('D')], C.math),
+    V('ar_random', 'số ngẫu nhiên từ %1 đến %2', [val('A'), val('B')], C.math),
+    V('ar_constrain', 'giới hạn %1 trong %2 – %3', [val('X'), val('A'), val('B')], C.math),
   ];
   DEFS.forEach(d => { if (d.output !== undefined || d.previousStatement !== undefined) d.inputsInline = d.inputsInline ?? true; });
   let defined = false;
@@ -50,24 +54,25 @@
   const TOOLBOX = { kind: 'categoryToolbox', contents: [
     ['Chân và thời gian', C.pin, ['ar_pinmode', 'ar_dwrite', 'ar_dwrite_if', 'ar_awrite', 'ar_delay', 'ar_level', 'ar_dread', 'ar_millis']],
     ['Serial', C.serial, ['ar_serial', 'ar_print', 'ar_text']],
-    ['Điều kiện và lặp', C.ctrl, ['ar_if', 'ar_ifelse', 'ar_repeat', 'ar_break', 'ar_cmp', 'ar_logic']],
-    ['Biến và phép tính', C.math, ['ar_set', 'ar_get', 'ar_num', 'ar_arith', 'ar_map']],
+    ['Điều kiện và lặp', C.ctrl, ['ar_if', 'ar_ifelse', 'ar_repeat', 'ar_while', 'ar_break', 'ar_cmp', 'ar_logic']],
+    ['Biến và phép tính', C.math, ['ar_set', 'ar_get', 'ar_num', 'ar_arith', 'ar_map', 'ar_constrain', 'ar_random']],
     ['Cảm biến', C.sense, ['ar_aread', 'ar_distance', 'ar_temp', 'ar_hum']],
     ['Âm thanh', C.sound, ['ar_tone', 'ar_tone_ms', 'ar_notone']],
+    ['Động cơ', C.motor, ['ar_servo']],
   ].map(([name, colour, types]) => ({ kind: 'category', name, colour, contents: types.map(type => ({ kind: 'block', type, ...(SHADOW[type] ? { inputs: SHADOW[type] } : {}) })) })) };
 
   // giá trị mặc định cho ô cắm (khối số/chuỗi có sẵn khi kéo ra)
   function SHADOWS() {
     const n = v => ({ shadow: { type: 'ar_num', fields: { N: v } } }), t = v => ({ shadow: { type: 'ar_text', fields: { T: v } } });
     return { ar_delay: { MS: n(1000) }, ar_awrite: { V: n(128) }, ar_print: { V: t('Xin chao') }, ar_tone: { F: n(1000) }, ar_tone_ms: { F: n(1000), MS: n(100) },
-      ar_set: { V: n(0) }, ar_cmp: { A: n(0), B: n(10) }, ar_arith: { A: n(1), B: n(1) }, ar_map: { X: n(0), A: n(0), B: n(1023), C: n(0), D: n(255) } };
+      ar_set: { V: n(0) }, ar_servo: { A: n(90) }, ar_random: { A: n(1), B: n(6) }, ar_constrain: { X: n(0), A: n(0), B: n(180) }, ar_cmp: { A: n(0), B: n(10) }, ar_arith: { A: n(1), B: n(1) }, ar_map: { X: n(0), A: n(0), B: n(1023), C: n(0), D: n(255) } };
   }
 
   // ---- sinh mã Arduino C ----
   function generate(ws) {
     const top = ws.getTopBlocks(true).find(b => b.type === 'ar_program');
     if (!top) return '// Kéo khối "Khi khởi động / Lặp mãi" vào vùng làm việc';
-    const vars = {}, need = { dist: false, dht: null };
+    const vars = {}, need = { dist: false, dht: null, servo: new Set() };
     const floaty = new Set(['ar_distance', 'ar_temp', 'ar_hum']);
     const isFloat = b => !!b && (floaty.has(b.type) || (b.type === 'ar_num' && !Number.isInteger(+b.getFieldValue('N'))) || (b.type === 'ar_arith' && (b.getFieldValue('OP') === '/' || isFloat(b.getInputTargetBlock('A')) || isFloat(b.getInputTargetBlock('B')))) || (b.type === 'ar_get' && vars[name(b)] === 'float'));
     const name = b => (b.getFieldValue('VAR') || 'x').trim().replace(/[^A-Za-z0-9_]/g, '_').replace(/^(\d)/, '_$1') || 'x';
@@ -86,6 +91,8 @@
         case 'ar_hum': need.dht = need.dht ?? b.getFieldValue('PIN'); return 'dht.readHumidity()';
         case 'ar_cmp': case 'ar_logic': case 'ar_arith': return `(${v(b, 'A')} ${b.getFieldValue('OP')} ${v(b, 'B')})`;
         case 'ar_map': return `map(${v(b, 'X')}, ${v(b, 'A')}, ${v(b, 'B')}, ${v(b, 'C')}, ${v(b, 'D')})`;
+        case 'ar_random': return `random(${v(b, 'A')}, ${v(b, 'B')} + 1)`;
+        case 'ar_constrain': return `constrain(${v(b, 'X')}, ${v(b, 'A')}, ${v(b, 'B')})`;
       }
       return '0';
     }
@@ -110,6 +117,8 @@
           case 'ar_tone': out += `${ind}tone(${p}, ${v(b, 'F', '1000')});\n`; break;
           case 'ar_tone_ms': out += `${ind}tone(${p}, ${v(b, 'F', '1000')}, ${v(b, 'MS', '100')});\n`; break;
           case 'ar_notone': out += `${ind}noTone(${p});\n`; break;
+          case 'ar_servo': need.servo.add(p); out += `${ind}servo_${p}.write(${v(b, 'A', '90')});\n`; break;
+          case 'ar_while': out += `${ind}while (${v(b, 'COND', 'false')}) {\n${body(b.getInputTargetBlock('DO'), ind + '  ')}${ind}}\n`; break;
         }
       }
       return out;
@@ -119,9 +128,10 @@
     const setup = body(top.getInputTargetBlock('SETUP'), '  '), loop = body(top.getInputTargetBlock('LOOP'), '  ');
     let head = '// Mã sinh từ khối lệnh – STEM Lab Việt Nam\n';
     if (need.dht != null) head += `#include <DHT.h>\nDHT dht(${need.dht}, DHT22);\n`;
+    if (need.servo.size) head += '#include <Servo.h>\n' + [...need.servo].map(p => `Servo servo_${p};\n`).join('');
     head += Object.entries(vars).map(([n, t]) => `${t} ${n} = 0;\n`).join('');
     const helper = need.dist ? '\n// Đo khoảng cách (cm) bằng cảm biến siêu âm HC-SR04\nfloat doKhoangCach(int trig, int echo) {\n  digitalWrite(trig, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trig, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long t = pulseIn(echo, HIGH);\n  return t * 0.0343 / 2;\n}\n' : '';
-    return `${head}${helper}\nvoid setup() {\n${need.dht != null ? '  dht.begin();\n' : ''}${setup}}\n\nvoid loop() {\n${loop}}\n`;
+    return `${head}${helper}\nvoid setup() {\n${need.dht != null ? '  dht.begin();\n' : ''}${[...need.servo].map(p => `  servo_${p}.attach(${p});\n`).join('')}${setup}}\n\nvoid loop() {\n${loop}}\n`;
   }
 
   // ---- chương trình mẫu cho từng bài: [kiểu, {trường}, {ô cắm}] ----
@@ -146,6 +156,9 @@
       [set('nhietDo', ['ar_temp', { PIN: 4 }]), set('doAm', ['ar_hum', { PIN: 4 }]), pr('Nhiet do: ', ''), pr(G('nhietDo'), ''), pr(' C  |  Do am: ', ''), pr(G('doAm'), ''), pr(' %'),
        ['ar_dwrite_if', { PIN: 2 }, { COND: cmp(G('nhietDo'), '>', N(32)) }], wait(2000)]],
   };
+  STARTERS['dieu-khien-servo-bang-bien-tro'] = [[ser(9600), pr('Xoay bien tro de dieu khien servo')],
+    [set('giaTri', ['ar_aread', { PIN: 'A0' }]), set('goc', ['ar_map', {}, { X: G('giaTri'), A: N(0), B: N(1023), C: N(0), D: N(180) }]),
+     ['ar_servo', { PIN: 9 }, { A: G('goc') }], pr(G('giaTri'), ''), pr(' ', ''), pr(G('goc')), wait(50)]];
   function toJSON(spec) {
     const one = ([type, fields, inputs, stmts]) => {
       const b = { type, fields: fields || {} }, ins = {};

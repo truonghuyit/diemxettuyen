@@ -34,6 +34,16 @@
     else if (c.type === 'dht22') { const nm = ['VCC', 'DATA', 'GND']; nm.forEach((n, i) => pins[n] = [x, y + i * 18]);
       s = nm.map((n, i) => `<line x1="${x}" y1="${y + i * 18}" x2="${x + 18}" y2="${y + i * 18}" class="lead"/>`).join('') + `<rect x="${x + 18}" y="${y - 18}" width="64" height="72" rx="5" fill="#f3f3ef" stroke="#9aa0a6"/>` +
         Array.from({ length: 12 }, (_, k) => `<rect x="${x + 28 + (k % 4) * 12}" y="${y - 8 + Math.floor(k / 4) * 14}" width="7" height="8" rx="1.5" fill="#c9ced3"/>`).join('') + nm.map((n, i) => `<text x="${x + 88}" y="${y + i * 18 + 4}" class="pinl">${n}</text>`).join('') + lab(x + 50, y + 70, c.label || ''); }
+    else if (c.type === 'servo') { const nm = ['GND', 'VCC', 'SIG'], wc = ['#6b3e1d', '#d93636', '#f59e0b']; nm.forEach((n, i) => pins[n] = [x, y + i * 18]);
+      const cx = x + 92, cy = y + 18;
+      s = nm.map((n, i) => `<line x1="${x}" y1="${y + i * 18}" x2="${x + 34}" y2="${y + i * 18}" stroke="${wc[i]}" stroke-width="2.5"/><text x="${x + 6}" y="${y + i * 18 - 4}" class="pinl">${n}</text>`).join('') +
+        `<rect x="${x + 34}" y="${y - 16}" width="104" height="70" rx="6" fill="#1e3a8a"/><rect x="${x + 28}" y="${y + 6}" width="116" height="10" rx="3" fill="#1e3a8a"/><circle cx="${cx}" cy="${cy}" r="13" fill="#e8ecf2"/>` +
+        `<g class="horn" data-servo="${id}" data-cx="${cx}" data-cy="${cy}" transform="rotate(0 ${cx} ${cy})"><path d="M${cx - 6} ${cy} L${cx} ${cy - 44} L${cx + 6} ${cy} Z" fill="#f8fafc" stroke="#94a3b8"/><circle cx="${cx}" cy="${cy}" r="6" fill="#f8fafc" stroke="#94a3b8"/></g>` +
+        `<text x="${cx}" y="${y + 74}" class="clab" text-anchor="middle" data-servo-angle="${id}">90°</text>` + lab(x + 86, y + 92, c.label || ''); }
+    else if (c.type === 'pot') { pins = { 1: [x, y], W: [x + 45, y + 56], 2: [x + 90, y] }; const cx = x + 45, cy = y;
+      s = `<line x1="${x}" y1="${y}" x2="${x + 24}" y2="${y}" class="lead"/><line x1="${x + 66}" y1="${y}" x2="${x + 90}" y2="${y}" class="lead"/><line x1="${cx}" y1="${y + 22}" x2="${cx}" y2="${y + 56}" class="lead"/>` +
+        `<rect x="${x + 22}" y="${y - 22}" width="46" height="44" rx="5" fill="#2563eb"/><g class="knob" data-pot="${id}" data-cx="${cx}" data-cy="${cy}"><circle cx="${cx}" cy="${cy}" r="14" fill="#e2e8f0" stroke="#64748b"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 12}" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></g>` +
+        `<text x="${x + 4}" y="${y - 8}" class="pinl">1</text><text x="${x + 82}" y="${y - 8}" class="pinl">3</text><text x="${cx + 6}" y="${y + 48}" class="pinl">2</text>` + lab(cx, y - 30, c.label || ''); }
     return { s: `<g data-id="${id}">${s}</g>`, pins };
   }
   function wiringSVG(cfg) {
@@ -136,8 +146,9 @@
       write(p, v) { const s = (pins[p] = pins[p] || {}); s.v = v; s.pwm = null; },
       pwm(p, v) { const s = (pins[p] = pins[p] || {}); s.pwm = v; s.v = v > 0 ? 1 : 0; },
       read(p) { const b = (L.sim.inputs || []).find(i => i.type === 'button' && i.pin === p); const pull = (pins[p] || {}).mode === 2; if (b) return pull ? (inputs.button ? 0 : 1) : (inputs.button ? 1 : 0); return pull ? 1 : ((pins[p] || {}).v || 0); },
-      analog(p) { const pn = typeof p === 'number' ? p : 0; const inp = (L.sim.inputs || []).find(i => i.type === 'light' && (i.pin === 'A0' ? 14 : i.pin) === pn);
+      analog(p) { const pn = typeof p === 'number' ? p : 0; const pot = (L.sim.inputs || []).find(i => i.type === 'pot' && (i.pin === 'A0' ? 14 : i.pin === 'A1' ? 15 : i.pin) === pn); if (pot) return Math.max(0, Math.min(1023, Math.round(inputs.pot + (Math.random() - 0.5) * 3))); const inp = (L.sim.inputs || []).find(i => i.type === 'light' && (i.pin === 'A0' ? 14 : i.pin) === pn);
         if (!inp) return Math.floor(Math.random() * 30); const R = 200000 * Math.pow(1 / 200, inputs.light / 100); const v = 1023 * 10000 / (10000 + R); return Math.max(0, Math.min(1023, Math.round(v + (Math.random() - 0.5) * 6))); },
+      servo(p, ang) { const st = (pins[p] = pins[p] || {}); st.servo = ang; },
       tone(p, f, until) { const s = (pins[p] = pins[p] || {}); s.tone = f; s.until = until; },
       pulse(p) { const inp = (L.sim.inputs || []).find(i => i.type === 'distance' && i.pin === p); if (!inp) return 0; return Math.round(inputs.distance * 2 / 0.0343 * (1 + (Math.random() - 0.5) * 0.01)); },
       input(k) { return inputs[k]; },
@@ -147,12 +158,39 @@
       (L.sim.outputs || []).forEach(o => { const s = pins[o.pin] || {};
         if (o.kind === 'buzzer') { const on = s.tone > 0 && m && s.until > m.vt; const g = $(`[data-bz="${o.comp}"]`, svg); g && g.classList.toggle('on', !!on); sound(on ? s.tone : 0); return; }
         const g = $(`[data-led="${o.comp}"]`, svg); if (!g) return; const b = s.pwm != null ? s.pwm / 255 : (s.v ? 1 : 0); g.style.setProperty('--b', b.toFixed(3)); g.classList.toggle('on', b > 0); });
+      (L.sim.outputs || []).filter(o => o.kind === 'servo').forEach(o => { const ang = (pins[o.pin] || {}).servo; const g = $(`[data-servo="${o.comp}"]`, svg); if (!g || ang == null) return;
+        g.setAttribute('transform', `rotate(${ang - 90} ${g.dataset.cx} ${g.dataset.cy})`); const t = $(`[data-servo-angle="${o.comp}"]`, svg); if (t) t.textContent = ang + '°'; });
+      $$('[data-pot]', svg).forEach(g => g.setAttribute('transform', `rotate(${((inputs.pot ?? 512) / 1023) * 270 - 135} ${g.dataset.cx} ${g.dataset.cy})`));
       $$('[data-sun]', svg).forEach(g => g.style.opacity = (inputs.light ?? 50) / 100);
       $$('[data-btn]', svg).forEach(g => g.classList.toggle('down', !!inputs.button));
+      if (plotOn && m) drawPlot();
       if (ser && m) { const atBottom = ser.scrollTop + ser.clientHeight >= ser.scrollHeight - 30; ser.textContent = m.serial; if (atBottom) ser.scrollTop = ser.scrollHeight; }
       if (clock && m) clock.textContent = `${(m.vt / 1000).toFixed(1).replace('.', ',')} s`;
       if (full && running && m && m.vt > 3000 && !okSince) { okSince = 1; mark(L.slug, 'sim'); }
     }
+    // ---- Biểu đồ Serial: vẽ các dòng toàn số, mỗi cột một đường ----
+    const plotBox = root.querySelector('.plot'), plotSvg = root.querySelector('.plotsvg'); let plotOn = false;
+    const PC = ['#e8913a', '#2b8fd9', '#1f9d6b', '#b42318', '#7a4f9a'];
+    function drawPlot() {
+      const rows = (m ? m.serial : '').split('\n').slice(-160).map(l => l.trim()).filter(l => l && /^[-+\d.,\s:A-Za-z_]*\d/.test(l))
+        .map(l => l.split(/[\s,;]+/).map(t => t.includes(':') ? t.split(':').pop() : t).filter(t => t !== '').map(Number))
+        .filter(r => r.length && r.length <= 5 && r.every(Number.isFinite)).slice(-100);
+      if (!rows.length) { plotSvg.innerHTML = '<text x="300" y="98" text-anchor="middle" fill="#7a8a84" font-size="14">Chưa có dòng số nào. In số bằng Serial.println(giaTri);</text>'; return; }
+      const n = Math.max(...rows.map(r => r.length)), all = rows.flat();
+      let lo = Math.min(...all), hi = Math.max(...all); if (hi === lo) { hi += 1; lo -= 1; } const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+      const W = 600, H = 190, L0 = 46, X = i => L0 + (W - L0 - 8) * i / Math.max(1, rows.length - 1), Y = v => 8 + (H - 26) * (1 - (v - lo) / (hi - lo));
+      let g = '';
+      for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<path d="M${L0} ${y}H${W - 8}" stroke="#e2e8e5" stroke-width="1"/><text x="${L0 - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#7a8a84">${(Math.abs(v) >= 100 ? Math.round(v) : +v.toFixed(1)).toLocaleString('vi-VN')}</text>`; }
+      for (let c = 0; c < n; c++) g += `<polyline fill="none" stroke="${PC[c]}" stroke-width="2" stroke-linejoin="round" points="${rows.map((r, i) => r[c] != null ? `${X(i).toFixed(1)},${Y(r[c]).toFixed(1)}` : '').filter(Boolean).join(' ')}"/>`;
+      g += rows.length ? `<g font-size="12" font-weight="600">${Array.from({ length: n }, (_, c) => `<text x="${L0 + 8 + c * 110}" y="${H - 4}" fill="${PC[c]}">● Cột ${c + 1}: ${rows[rows.length - 1][c] ?? ''}</text>`).join('')}</g>` : '';
+      plotSvg.innerHTML = g;
+    }
+    root.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
+      plotOn = b.dataset.st === 'plot';
+      root.querySelectorAll('[data-st]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (plotBox) { plotBox.hidden = !plotOn; ser.hidden = plotOn; }
+      if (plotOn) drawPlot();
+    }));
     function sound(f) { const on = root.querySelector('.snd') && root.querySelector('.snd').checked;
       if (!on || !f) { if (osc) { osc.stop(); osc = null; } return; }
       try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (!osc) { osc = audio.createOscillator(); const g = audio.createGain(); g.gain.value = 0.04; osc.type = 'square'; osc.connect(g).connect(audio.destination); osc.start(); } osc.frequency.value = f; } catch {} }

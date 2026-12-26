@@ -1,7 +1,7 @@
 // STEM Lab: trình chạy code Arduino (tập con C/C++) trên trình duyệt để mô phỏng bài học.
 // Hỗ trợ: biến, hằng, mảng 1 chiều, hàm, if/else, for, while, do, switch đơn giản, toán tử C,
 // pinMode, digitalWrite/Read, analogRead/Write, delay, millis, tone, noTone, pulseIn, map, constrain,
-// Serial.begin/print/println, thư viện DHT (readTemperature, readHumidity).
+// Serial.begin/print/println, thư viện DHT (readTemperature, readHumidity), thư viện Servo (attach, write, read, writeMicroseconds).
 const ArduinoSim = (() => {
   class SimError extends Error { constructor(msg, line) { super(msg); this.line = line; } }
   const err = (m, l) => { throw new SimError(m, l); };
@@ -258,6 +258,16 @@ const ArduinoSim = (() => {
           switch (f.name) { case 'begin': return 0; case 'readTemperature': return hw.input('temp'); case 'readHumidity': return hw.input('hum'); case 'readTemperatureF': return hw.input('temp') * 9 / 5 + 32;
             case 'computeHeatIndex': return args[0]; }
         }
+        if (obj.cls === 'Servo') {
+          switch (f.name) {
+            case 'attach': obj.pin = args[0]; obj.angle = obj.angle ?? 90; hw.servo && hw.servo(obj.pin, obj.angle); return 1;
+            case 'write': { if (obj.pin == null) err(`Servo “${on}” chưa attach() vào chân nào`, n.line); let v = Math.trunc(args[0]); if (v > 180) v = Math.round((v - 544) / (2400 - 544) * 180); obj.angle = Math.max(0, Math.min(180, v)); hw.servo && hw.servo(obj.pin, obj.angle); return 0; }
+            case 'writeMicroseconds': { obj.angle = Math.max(0, Math.min(180, Math.round((args[0] - 544) / (2400 - 544) * 180))); hw.servo && hw.servo(obj.pin, obj.angle); return 0; }
+            case 'read': return obj.angle ?? 90;
+            case 'attached': return obj.pin != null ? 1 : 0;
+            case 'detach': obj.pin = null; return 0;
+          }
+        }
         err(`${obj.cls}.${f.name}() chưa được hỗ trợ trong mô phỏng`, n.line);
       }
       if (f.k !== 'id') err('Lời gọi hàm không hợp lệ', n.line);
@@ -294,7 +304,7 @@ const ArduinoSim = (() => {
     }
     *main() {
       for (const d of this.prog.g) {
-        if (d.k === 'obj') { const args = []; for (const a of d.args) args.push(yield* this.ev(a, [])); this.objs[d.name] = { cls: d.cls, args }; if (!['DHT'].includes(d.cls)) err(`Thư viện ${d.cls} chưa được hỗ trợ trong mô phỏng`, d.line); continue; }
+        if (d.k === 'obj') { const args = []; for (const a of d.args) args.push(yield* this.ev(a, [])); this.objs[d.name] = { cls: d.cls, args }; if (!['DHT', 'Servo'].includes(d.cls)) err(`Thư viện ${d.cls} chưa được hỗ trợ trong mô phỏng`, d.line); continue; }
         const m = this.globals; yield* this.declare(d, { map: m, sc: [] });
         // khai báo const toàn cục: đánh dấu hằng
         if (d.constFlag) d.vars.forEach(v => { const x = m.get(v.name); if (x) x.c = true; });

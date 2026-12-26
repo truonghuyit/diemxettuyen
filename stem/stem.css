@@ -291,3 +291,35 @@ pre.code,.edwrap,textarea.ed{background:#0b1a18}.gutter{background:#081412;color
 .demo .btn{background:transparent;color:#e8f2ee;border-color:#3d7168}
 .demo .btn:hover{background:#15493f}
 .demo .simbar .run{background:#15493f;border-color:#3d7168}
+/* Biểu đồ Serial */
+.stabs{display:inline-flex;gap:2px}
+.stabs button{border:0;background:none;font:700 13px var(--sans);color:var(--mut);padding:3px 8px;border-radius:4px;cursor:pointer;text-decoration:none}
+.stabs button[aria-pressed=true]{background:var(--mask);color:#fff}
+.plot{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 8px 4px}
+.plotsvg{display:block;width:100%;height:190px}
+.plotleg{margin:4px 2px 0;font-size:12.5px}
+/* Xưởng Arduino Uno (/uno): trình khối lệnh sinh mã .ino, mã sinh dựa trên Mixly */
+.uno-h1{font:700 clamp(28px,4vw,40px)/1.1 var(--disp);margin:26px 0 6px}
+.uno{background:var(--mask);border-radius:8px;padding:10px;margin:16px 0 22px;box-shadow:inset 0 0 0 1px #1d5a50}
+.uno-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 2px 10px;color:#cfe9e1}
+.uno-bar label{font:600 14px var(--disp)}
+.uno button,.uno select{font:600 14px var(--sans);background:#fff;border:1px solid #bfd4cc;color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+.uno button:hover,.uno select:hover{border-color:var(--orange)}
+.uno #download{margin-left:auto;background:var(--orange);border-color:var(--orange);color:#1d1206}
+.uno-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,32%);gap:10px;height:min(76vh,720px)}
+.uno-ws,.uno-side{background:#fff;border-radius:6px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.uno-side{overflow:auto}
+.uno h2{display:flex;align-items:center;gap:10px;font:600 15px var(--disp);letter-spacing:0;padding:0 14px;min-height:46px;border-bottom:1px solid var(--line);margin:0;flex:none}
+.uno h2 small{margin-left:auto;font:400 13px var(--sans);color:var(--mut)}
+.uno #copy{margin-left:auto;padding:4px 10px;font-size:13px}
+.uno #blocks{flex:1;min-height:0}
+.uno #blocks .blocklyMainBackground{stroke:none}
+.uno #blocks .blocklyFlyoutBackground{fill:#edf4f1}
+.uno #code{flex:1;min-height:180px;margin:0;background:var(--mask2);color:#c3fae2;font:14px/1.7 var(--code);overflow:auto;padding:14px;tab-size:2;white-space:pre}
+.uno-status output{display:block;padding:6px 14px;font-size:13px;color:var(--mut)}
+.uno-status output:empty{display:none}
+.uno-hint{padding:12px 14px;background:var(--orange2);color:#5a3a12;font-size:14px}
+.uno-hint p{margin:4px 0 8px}
+.uno-hint summary{cursor:pointer;font-weight:600}
+.uno-credit{font-size:13px;color:var(--mut);margin:0 0 30px}
+@media(max-width:820px){.uno-main{grid-template-columns:100%;height:auto}.uno-ws{height:62vh}.uno-side{min-height:420px}.uno #download{margin-left:0}}
