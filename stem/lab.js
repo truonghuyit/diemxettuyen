@@ -129,6 +129,16 @@
     const svg = root.querySelector('svg'), ta = root.querySelector('textarea'), ser = root.querySelector('.serial'), status = root.querySelector('.simstatus'), clock = root.querySelector('.simclock');
     const codeKey = 'lab:code:' + L.slug;
     if (ta) { ta.value = (full && store.get(codeKey, null)) || L.code; syncGutter(); }
+    if (ta && full && new URLSearchParams(location.search).get('tu') === 'mixly') {
+      const key = 'stem:mixly:' + L.slug;
+      const incoming = sessionStorage.getItem(key);
+      if (incoming) {
+        ta.value = incoming;
+        syncGutter();
+        status.textContent = 'Mã từ Mixly. Kiểm tra chân kết nối rồi nhấn Chạy.';
+        sessionStorage.removeItem(key);
+      }
+    }
     const inputs = {}; (L.sim.inputs || []).forEach(inp => { if (inp.val != null) inputs[inp.type] = inp.val; if (inp.type === 'button') inputs.button = 0; });
     // điều khiển đầu vào
     const ctl = root.querySelector('.simin');
