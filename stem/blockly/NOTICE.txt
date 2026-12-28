@@ -2,4 +2,7 @@ Blockly 12.5.1
 Copyright Google LLC and Blockly contributors
 https://github.com/google/blockly/tree/blockly-v12.5.1
 Apache License 2.0 (see LICENSE)
+@blockly/toolbox-search 3.1.9 · Apache 2.0 (toolbox-search.LICENSE, index.js.LICENSE.txt)
+https://github.com/google/blockly-samples/tree/master/plugins/toolbox-search
+STEM Lab translated the search placeholder and empty-state labels into Vietnamese.
 Prebuilt Blockly core, Vietnamese messages and media from the Blockly distribution bundled in QuirkyCort/gears at a3035c2. Sound files omitted.

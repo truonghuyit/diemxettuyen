@@ -1,0 +1,32 @@
+
+.mx{padding-block:48px 64px;max-width:1260px}
+.mx h1{font:750 clamp(38px,5vw,68px)/1.08 var(--disp);max-width:740px;letter-spacing:-2px;margin:12px 0 20px}
+.mx>p{max-width:720px;font-size:17px;line-height:1.7}
+.mx-tag{font-size:14px!important;color:#387369;letter-spacing:.08em}
+.mx-credit{display:inline-block;color:#49655e;font-size:13px;margin-bottom:18px}
+.mx h2{font:700 27px var(--disp);margin:44px 0 14px}
+.mx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;background:#fff;border:1px solid #c9d8d2;border-radius:16px;overflow:hidden}
+.mx-grid a{position:relative;display:flex;flex-direction:column;gap:12px;min-height:130px;padding:26px 48px 26px 24px;border-right:1px solid #dce5df;border-bottom:1px solid #dce5df;text-decoration:none;color:#163e35}
+.mx-grid a::after{content:'↗';position:absolute;right:24px;top:24px;font-size:23px}
+.mx-grid strong{font-size:19px}
+.mx-grid span{font-size:14px;color:#566c65}
+.mx-grid a:hover{background:#e4f4ed}
+.mx-grid a:focus-visible{outline:3px solid #cf7c2e;outline-offset:-4px}
+.mx-grid:first-of-type a:first-child{background:#143e35;color:#fff}
+.mx-grid:first-of-type a:first-child span{color:#bbd5cb}
+.mx details{padding:18px 0;border-top:1px solid #ccd9d2;max-width:850px;line-height:1.7}
+.mx summary{font-weight:650;cursor:pointer}
+#nguon{scroll-margin-top:80px;font-size:13px;max-width:850px;color:#536961}
+.mx-search{display:flex;align-items:center;gap:12px;max-width:550px;margin-top:26px}
+.mx-search input{width:100%;font:inherit;border:1px solid #a9c3b7;border-radius:9px;padding:13px 16px;background:#fff}
+.mx-search input:focus{outline:2px solid #387369}
+.mx-empty{color:#51675f}
+.mx-hero{display:grid;grid-template-columns:1fr 330px;align-items:center;gap:30px;border-bottom:1px solid #c9d8d2;padding-bottom:32px}
+.mx-board{background:#164b3e;border-radius:20px;padding:26px;color:#d3e9de;transform:rotate(3deg);box-shadow:10px 12px 0 #d7e3dc}
+.mx-board svg{width:100%;height:auto}
+.mx-board p{margin:14px 0 0;font-size:14px}
+@media(max-width:800px){.mx{padding-top:26px}.mx-hero{grid-template-columns:1fr}.mx-board{display:none}.mx h1{letter-spacing:-1px}.mx-grid{grid-template-columns:1fr}.mx-grid a{min-height:105px}}
+
+.mx [hidden]{display:none!important}
+
+.mx-search{white-space:nowrap}.mx-search input{min-width:0}.mx-hero>div>p{line-height:1.7}

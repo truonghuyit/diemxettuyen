@@ -1,0 +1,142 @@
+body.studio{
+  --ink:#162f3c;--muted:#526b76;--mint:#087565;--copper:#ffad69;--edge:#d9e4e8;--panel:#ffffff;--well:#ffffff;
+  color-scheme:light;background:#f2f6f8;color:var(--ink);font:14px/1.5 var(--sans);margin:0;
+  scrollbar-color:#b3c6cd transparent;scrollbar-width:thin
+}
+.studio main{width:100%;max-width:2100px;padding:0 16px 32px}
+.studio header,.studio nav.tools,.lessonStrip,.studio header a,.studio .bar,.studio .cameraBar,.studio .simulator h2,#boardName{display:flex;align-items:center}
+.studio header{margin:0 -16px;padding:11px 20px;background:#ffffff;border-radius:0;border-bottom:1px solid var(--edge);gap:9px}
+.studio header a,.studio h1{font:750 21px var(--disp);color:var(--ink);letter-spacing:-.6px;gap:9px;white-space:nowrap;text-decoration:none}
+.studio h1{font-weight:500;color:var(--mint)}
+.studio nav.tools{margin-left:14px;border:0;border-left:1px solid #dce6e9;background:none;gap:1px;padding:0 0 0 14px}
+.studio main :is(button,select),.studio main input:not([type=checkbox],[type=range]){
+  font:600 13px/1.3 var(--sans);color:var(--ink);background:#ffffff;border:1px solid #ccdbe1;border-radius:7px;
+  min-height:34px;padding:7px 10px;max-width:100%;transition:background .15s,border-color .15s
+}
+.studio main :is(button,select){white-space:nowrap}
+.studio main button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.studio main button[hidden]{display:none}
+.studio main button svg,.studio header svg{flex:none}
+.studio main button:disabled{opacity:.48}
+.studio main :is(button,select):enabled:hover,.studio main button[aria-expanded=true]{background:#eaf4f3;color:var(--ink);border-color:#8ebfb5}
+.studio main button[aria-pressed=true]{background:#ddf6ee;border-color:#9ed6c7;color:var(--mint)}
+.studio main :focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.studio main :is(.tools button,#reset,#expandView,#generate){border-color:transparent;background:none;color:#395463}
+#saved{color:var(--muted);margin-right:8px;font-size:12px}
+#saved:before,#status:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:8px;vertical-align:2px}
+.studio main #device,.studio main #pyRun:enabled{background:var(--mint);color:white;border-color:transparent}
+.studio main #device:hover{background:#075b50}
+.lessonStrip{gap:9px;min-height:63px;padding:9px 3px}
+.lessonStrip label{color:var(--muted);font-weight:600}
+.studio main #lesson{width:clamp(220px,21vw,360px);text-overflow:ellipsis}
+#task{background:none;border:0;border-left:1px solid var(--edge);margin:0;padding:1px 15px;color:#405d68;font-size:13px;line-height:1.45}
+#boardName{margin-left:auto;white-space:nowrap;gap:7px;color:var(--mint);font:13px var(--code)}
+.bench{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.bench>section,.studioPanel,#manuals,.studio #upload{background:var(--panel);border:1px solid var(--edge);border-radius:12px;box-shadow:none}
+.bench>section:first-child{display:flex;flex-direction:column}
+.studio .bar{height:auto;min-height:51px;background:var(--panel);border-color:var(--edge);padding:9px 13px;gap:6px;flex-wrap:wrap}
+.studio .bench>section>.bar:first-child{min-height:58px}
+.studio .bar h2{gap:9px;font-size:16px}
+.studio .bar h2 svg{color:var(--mint);width:20px;height:20px}
+.studio main :is(#blocksTab,#cppTab,#pyTab){background:transparent;color:var(--muted);border-color:transparent;position:relative}
+.studio main :is(#blocksTab,#cppTab,#pyTab)[aria-pressed=true]{color:var(--mint);background:#e6f7f1}
+.studio main :is(#blocksTab,#cppTab,#pyTab)[aria-pressed=true]:after{content:'';position:absolute;left:2px;right:2px;height:2px;background:var(--mint);bottom:-13px}
+.studio main #generate{margin-left:auto;font-size:12px}
+.studio main #run{background:var(--copper);border-color:var(--copper);color:#301b0c;padding-inline:16px}
+.studio main #run:enabled:hover{background:#ffc28f}
+.studio main #stop:enabled{color:#b52e44}
+.studio .views{min-height:43px;padding:6px 14px;background:#f7fafb;gap:13px;color:#405866}
+.studio .views :is(select,button){font-size:12px;min-height:29px;padding:4px 8px}
+#track{width:min(38%,245px);text-overflow:ellipsis}
+.views label{white-space:nowrap}
+.studio input{accent-color:var(--mint)}
+#engine{color:#556c77;font:11px var(--code)}
+.viewport{position:relative;background:#e9f1f6}
+.racePilot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--edge);background:#fff}
+.studio main .racePilot select{width:min(42%,236px);text-overflow:ellipsis;min-height:31px;font-size:12px}
+.studio main :is(#raceRun,#tryPID){background:#087565;color:white;min-height:31px;font-size:12px}
+.studio main :is(#raceRun,#tryPID):enabled:hover{background:#03564a}
+#raceInfo{color:#226755;font:12px var(--code)}
+#arenaScore{font-size:12px;padding:7px 14px}
+.studio .raceMat .cameraBar{margin:4px auto}
+@media(max-width:600px){.racePilot{padding:7px}.studio main .racePilot select{flex:1;width:0;min-width:110px}}
+.viewport.raceMat .cameraBar{position:static;transform:none;width:fit-content;margin:6px auto;box-shadow:none}
+.cameraBar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:4px;border-radius:10px;gap:3px;background:#fffffff5;border:1px solid #d4dfe5;box-shadow:0 4px 12px #1a435524}
+.studio main .cameraBar button{background:none;border:0;color:#375565;font-size:12px;min-height:29px;padding:5px 10px}
+.studio main .cameraBar button[aria-pressed=true]{background:#daf2eb;color:#056c56}
+.studio main .cameraBar button:hover{background:#edf5f6}
+#blocks,#code{flex:1 0 auto;height:clamp(520px,calc(100dvh - 246px),840px);min-height:490px}
+#blocks{position:relative;background:var(--well)}
+#blocks>.injectionDiv{position:absolute;inset:0}
+#blocks .blocklyToolbox{background:#f8fafc;border-right:1px solid var(--edge);padding:7px 4px;scrollbar-width:thin}
+#blocks .blocklyToolboxCategory{margin:2px 4px;display:flex;align-items:center;padding:5px 10px 5px 6px;min-height:30px;line-height:1.4;border-radius:5px;border-left-width:4px!important;color:#304e5f}
+#blocks .blocklyToolboxCategoryLabel{font:500 13px var(--sans);display:inline-flex;align-items:center;gap:10px}
+#blocks .blocklyToolboxCategoryIcon{width:0}
+#blocks .blocklyToolboxCategory{border-left:0!important}
+#blocks .blocklyToolboxCategoryGroup{border-bottom-color:#d9e4e8}
+#blocks .blocklyMainBackground{stroke:none}
+#blocks .blocklyToolboxCategory:hover,#blocks .blocklyToolboxSelected{background:#e0f2ef!important;color:var(--ink)}
+#blocks input[type=search]{background:#ffffff;color:var(--ink);border:1px solid #cfdee3;width:122px;min-height:32px;padding:6px 9px;font:13px var(--sans)}
+#blocks .blocklyToolboxCategoryGroup{border-color:#dae5ea}
+#blocks .blocklyText{font-family:var(--sans)}
+#blocks .blocklyEditableText text{fill:#142a35}
+#blocks .blocklyEditableText rect{fill:#f5fafc;fill-opacity:.88}
+#source,.pyHelp{color:var(--muted);font:12px/1.5 var(--sans);padding:11px 16px;border-top:1px solid var(--edge)}
+#code,#pyCode,#pyLog,#serial,#monitor{background:#f7fafc;color:#164857;outline-offset:-3px}
+#pyCode{height:clamp(250px,35vh,620px)}
+#pyPanel{flex:1}
+#pyLog{height:165px}
+#pyState{color:var(--muted)}
+.studio .linePanel{background:#ffffff;padding:11px 16px 8px;border-block:1px solid var(--edge);color:#3a535c}
+.lineHead{font:13px var(--sans)}
+.lineHead strong{color:#163d47}
+.studio main #polarity{min-height:24px}
+.eyeRow{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:8px 0}
+.eyeRow span{background:#f5f8fa;color:#586f7d;border-color:#d5e1e6;padding:6px 0}
+.eyeRow .on{background:#caf5e6;border-color:#7fcdb6;color:#046550}
+#lineState,#tele,#sensors,#drive,#status{font:12px/1.5 var(--code);color:#455f6f;background:none}
+#tele,#sensors,#drive{padding:4px 16px}
+#tele{padding-top:9px;color:#233f4b}
+#status{border-top:1px solid var(--edge);padding:9px 16px;margin-top:6px;color:var(--mint);background:#f1faf7}
+#manuals,.studio #upload{margin:16px 0;padding:20px 24px;scroll-margin:12px}
+#manuals details{margin:0;border-bottom:1px solid var(--edge);padding:13px 0}
+#manuals h2{margin-bottom:8px;color:var(--mint)}
+.studio summary{color:var(--ink)}
+.studio main details p,.studioPanel p{color:#415866;line-height:1.7;max-width:80ch}
+.studioPanel{margin:0 0 14px;padding:18px}
+.studioPanel :is(aside,#arenaRules,.judgeCase,#debugTable,.arenaFields,.simFields label){background:#f5f9fb;border-color:#d5e1e7;color:var(--ink)}
+.studioPanel .judgeCase.pass{background:#e0f7ed}.studioPanel .judgeCase.fail{background:#fff0ed}
+.studioPanel :is(th,td){background:#f9fbfc;color:#234051;border-color:#dae4e8}
+.studioPanel :is(pre,small,output),#upload output{color:#136657}
+.studioPanel .panelHead h2{color:var(--mint)}
+#arenaHelp,#simNote,#judgeTotal{color:#28665e}
+.arenaLegend{background:#edf6f7}
+#ioPreview,#arenaScore,#telemetry,#mazePanel,#scoreboard:not([hidden]),#sortPanel,#arenaData{background:#f0f7fa;color:var(--ink);border-bottom:1px solid var(--edge)}
+#parcels div{background:white;border:1px solid var(--edge)}
+#arenaScore time,#arenaScore strong,#mazeRoute,#points,#clock,#sortTotal{color:var(--mint)}
+#ioPreview i{border-color:#8399a5}
+#blocks .blocklyZoom,#blocks .blocklyTrash{filter:brightness(.6)}
+.studio main #tele,.studio main #drive,.studio main #sensors{padding-block:6px}
+#tele:before,#sensors:before,#drive:before{display:inline-block;width:92px;font:600 12px var(--sans);color:#116553}
+#tele:before{content:'Vị trí'}#drive:before{content:'Động cơ'}#sensors:before{content:'Cảm biến'}
+@media(max-width:1190px){#tele:before,#sensors:before,#drive:before{display:none}}
+.studio.focusArena{overflow:hidden}
+.focusArena .simulator{position:fixed;inset:0;z-index:1100;overflow:auto;border-radius:0}
+.focusArena .viewport{width:min(100%,calc((100dvh - 115px)*1.5));margin:auto}
+@media(max-width:1250px){#saved{display:none}.studio nav.tools{margin-right:auto;margin-left:2px;padding-left:6px}.studio main .tools button{padding:6px}.studio header{gap:6px}.studio main #generate{font-size:0;gap:0}.studio main #generate svg{width:18px}}
+@media(max-width:1100px){.studio header{flex-wrap:wrap}.studio nav.tools{order:5;width:100%;border:0;padding:0;justify-content:center}.studio h1{margin-right:auto}#boardName{display:none}#engine{display:none}.studio .views{gap:6px}.studio .bar{padding:8px}.studio main .bar button{padding:6px 8px}}
+@media(max-width:900px){.bench{grid-template-columns:100%}#blocks,#code{height:58vh;min-height:420px}.studio main #generate{font-size:12px;gap:6px}#engine{display:block}}
+@media(max-width:650px){
+  .studio main{padding:0 6px 24px}.studio header{margin:0 -6px;padding:9px 10px}.studio header a,.studio h1{font-size:16px}.studio header a svg{width:25px}
+  .studio main header button{font-size:12px;padding:6px 8px}.studio nav.tools{justify-content:flex-start;overflow:auto;flex-wrap:nowrap}
+  .studio main .tools button{flex-direction:column;gap:3px;flex:1;padding:4px 5px;font-size:11px}
+  .lessonStrip{flex-wrap:wrap;gap:5px}.studio main #lesson{flex:1;min-width:0}#task{width:100%;border:0;padding:3px}
+  .studio main #generate{font-size:0;gap:0}.studio main .bar button{font-size:12px;padding:6px;gap:4px}
+  .studio main #blocks .blocklyToolboxCategoryLabel{font-size:11px;gap:5px}#blocks .blocklyToolboxCategory{padding:4px 3px}
+  #blocks input[type=search]{width:90px;font-size:11px}#blocks .blocklyToolbox{padding:0}
+  #engine{display:none}.studio main .cameraBar button{padding:5px 7px;font-size:11px}
+  .cameraBar{bottom:5px}.eyeRow{gap:3px}.eyeRow span{font-size:10px;letter-spacing:-.5px}
+  .studio .linePanel{padding:10px 8px}.studio .views{padding:7px}.studio .views label{font-size:12px}
+  #manuals,.studio #upload{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.studio main button{transition:none}}

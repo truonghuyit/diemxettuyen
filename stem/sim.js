@@ -242,6 +242,11 @@ const ArduinoSim = (() => {
       const A = function* (self) { const r = []; for (const a of n.args) r.push(yield* self.ev(a, sc)); return r; };
       if (f.k === 'mem') {
         const on = f.o.k === 'id' ? f.o.name : '';
+        if (on === 'Robot' && this.hw.robot) {
+          const result=this.hw.robot(f.name, yield* A(this), n.line);
+          if(result?.pause){this.vt+=result.pause;yield {pause:result.pause};return 0;}
+          return result;
+        }
         if (on === 'Serial' || on === 'Serial2') {
           const args = yield* A(this);
           switch (f.name) {
@@ -310,6 +315,7 @@ const ArduinoSim = (() => {
         if (d.constFlag) d.vars.forEach(v => { const x = m.get(v.name); if (x) x.c = true; });
       }
       yield* this.callUser(this.prog.fns.setup, [], 1);
+      if (this.hw.singleLoop) return yield* this.callUser(this.prog.fns.loop, [], 1);
       for (;;) { yield* this.callUser(this.prog.fns.loop, [], 1); this.vt += 0.01; yield { tick: true }; }
     }
   }
