@@ -1,14 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://class.diemxettuyen.io.vn/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/vong-quay</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/chia-nhom</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/so-do-lop-hoc</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/boc-tham</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/truc-nhat</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/dong-ho</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/thi-dua</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/diem-danh-qr</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/phan-cong-nhom</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://class.diemxettuyen.io.vn/xoay-tram</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://tools.diemxettuyen.io.vn/</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/vong-quay</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/chia-nhom</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/so-do-lop-hoc</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/boc-tham</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/truc-nhat</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/dong-ho</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/thi-dua</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/diem-danh-qr</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/phan-cong-nhom</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/lop-hoc/xoay-tram</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-phan-tu-khoi</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-khoi-luong-mol</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-phan-tram-khoi-luong</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-so-mol</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-the-tich-khi</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-nong-do-phan-tram</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-nong-do-mol</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-hoa-tri</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-so-oxi-hoa</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-proton-neutron-electron</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/cau-hinh-electron</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/bang-tinh-tan</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/bang-tuan-hoan</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/pha-loang-dung-dich</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/tinh-hieu-suat-phan-ung</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/sgk/khtn-8-bai-3-mol-va-ti-khoi-chat-khi</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/hoa-hoc/sgk/khtn-8-nong-do-dung-dich</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/quy-dong-mau-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/bai-tap-phan-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/rut-gon-phan-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/tim-bcnn</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/tim-ucln</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/khoang-bien-thien</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/tu-phan-vi</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/trung-vi</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/phuong-sai</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/do-lech-chuan</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/mau-so-lieu-ghep-nhom</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/bieu-do-hop</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/dien-tich-tam-giac</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/khoang-cach-diem-duong-thang</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/phuong-trinh-duong-thang</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/tinh-phan-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/so-sanh-phan-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/doi-so-thap-phan-sang-phan-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/tinh-hon-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/tinh-trung-binh-cong</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/tim-mot</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/khoang-tu-phan-vi</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/ve-bieu-do-histogram</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/giai-phuong-trinh-bac-hai</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/giai-he-phuong-trinh</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/to-hop-chinh-hop</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/ve-do-thi-ham-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/ve-bieu-do-cot</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/ve-bieu-do-doan-thang</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-6-bai-23-mo-rong-phan-so-phan-so-bang-nhau</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-6-bai-24-so-sanh-phan-so-hon-so-duong</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-6-bai-25-phep-cong-phep-tru-phan-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-6-bai-26-phep-nhan-phep-chia-phan-so</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-6-bai-40-bieu-do-cot</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-9-bai-1-2-he-hai-phuong-trinh-bac-nhat-hai-an</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-9-bai-19-phuong-trinh-bac-hai-mot-an</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-9-bai-20-dinh-li-viete-va-ung-dung</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-10-bai-13-cac-so-dac-trung-do-xu-the-trung-tam</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-10-bai-14-cac-so-dac-trung-do-do-phan-tan</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-10-bai-19-phuong-trinh-duong-thang</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-10-bai-20-vi-tri-tuong-doi-goc-va-khoang-cach</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-10-bai-24-hoan-vi-chinh-hop-va-to-hop</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-11-bai-9-cac-so-dac-trung-do-xu-the-trung-tam-mau-ghep-nhom</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/sgk/toan-12-bai-10-phuong-sai-va-do-lech-chuan</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/en</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/en/mixed-fraction-calculator</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/en/mean-median-mode-calculator</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/en/fraction-with-whole-number-calculator</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/en/decimal-to-fraction-calculator</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/toan/en/standard-deviation-calculator</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-giay-kiem-tra</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-bia-tieu-luan</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/bia-tieu-luan-nhom</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-bia-bao-cao</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-phieu-tra-loi-trac-nghiem</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/giay-moi-hop-phu-huynh</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-giay-o-ly</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-giay-ke-ngang</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-giay-cham-bi</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-nhan-vo</loc></url>
+<url><loc>https://tools.diemxettuyen.io.vn/phieu-in/tao-phieu-thuc-hanh</loc></url>
 </urlset>

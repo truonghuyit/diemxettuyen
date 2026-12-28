@@ -1,15 +1,6 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "headers": [
-    {
-      "source": "/(.*)\\.(js|css)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
+  "redirects": [
+    { "source": "/", "destination": "https://tools.diemxettuyen.io.vn/toan", "permanent": true },
+    { "source": "/:path*", "destination": "https://tools.diemxettuyen.io.vn/toan/:path*", "permanent": true }
   ]
 }

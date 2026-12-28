@@ -3,8 +3,107 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "class.diemxettuyen.io.vn"
+        }
+      ],
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "class.diemxettuyen.io.vn"
+        }
+      ],
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "lop.diemxettuyen.io.vn"
+        }
+      ],
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "lop.diemxettuyen.io.vn"
+        }
+      ],
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/truc-nhat",
+      "destination": "/lop-hoc/truc-nhat",
+      "permanent": true
+    },
+    {
+      "source": "/chia-nhom",
+      "destination": "/lop-hoc/chia-nhom",
+      "permanent": true
+    },
+    {
+      "source": "/diem-danh-qr",
+      "destination": "/lop-hoc/diem-danh-qr",
+      "permanent": true
+    },
+    {
+      "source": "/boc-tham",
+      "destination": "/lop-hoc/boc-tham",
+      "permanent": true
+    },
+    {
+      "source": "/so-do-lop-hoc",
+      "destination": "/lop-hoc/so-do-lop-hoc",
+      "permanent": true
+    },
+    {
+      "source": "/phan-cong-nhom",
+      "destination": "/lop-hoc/phan-cong-nhom",
+      "permanent": true
+    },
+    {
+      "source": "/xoay-tram",
+      "destination": "/lop-hoc/xoay-tram",
+      "permanent": true
+    },
+    {
+      "source": "/thi-dua",
+      "destination": "/lop-hoc/thi-dua",
+      "permanent": true
+    },
+    {
+      "source": "/dong-ho",
+      "destination": "/lop-hoc/dong-ho",
+      "permanent": true
+    },
+    {
+      "source": "/vong-quay",
+      "destination": "/lop-hoc/vong-quay",
+      "permanent": true
+    },
+    {
       "source": "/so-do-cho-ngoi",
-      "destination": "/so-do-lop-hoc",
+      "destination": "/lop-hoc/so-do-lop-hoc",
+      "permanent": true
+    },
+    {
+      "source": "/lop-hoc/so-do-cho-ngoi",
+      "destination": "/lop-hoc/so-do-lop-hoc",
       "permanent": true
     }
   ],
@@ -19,7 +118,7 @@
       ]
     },
     {
-      "source": "/diem-danh-qr",
+      "source": "/lop-hoc/diem-danh-qr",
       "headers": [
         {
           "key": "Permissions-Policy",

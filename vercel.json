@@ -4,42 +4,42 @@
   "redirects": [
     {
       "source": "/lop",
-      "destination": "https://class.diemxettuyen.io.vn/",
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc",
       "permanent": true
     },
     {
       "source": "/lop/:path*",
-      "destination": "https://class.diemxettuyen.io.vn/:path*",
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc/:path*",
       "permanent": true
     },
     {
       "source": "/tools",
-      "destination": "https://class.diemxettuyen.io.vn/",
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc",
       "permanent": true
     },
     {
       "source": "/tools/:path*",
-      "destination": "https://class.diemxettuyen.io.vn/:path*",
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc/:path*",
       "permanent": true
     },
     {
       "source": "/class",
-      "destination": "https://class.diemxettuyen.io.vn/",
+      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc",
       "permanent": true
     },
     {
       "source": "/chem",
-      "destination": "https://chem.diemxettuyen.io.vn/",
+      "destination": "https://tools.diemxettuyen.io.vn/hoa-hoc",
       "permanent": true
     },
     {
       "source": "/print",
-      "destination": "https://print.diemxettuyen.io.vn/",
+      "destination": "https://tools.diemxettuyen.io.vn/phieu-in",
       "permanent": true
     },
     {
       "source": "/math",
-      "destination": "https://math.diemxettuyen.io.vn/",
+      "destination": "https://tools.diemxettuyen.io.vn/toan",
       "permanent": true
     },
     {
