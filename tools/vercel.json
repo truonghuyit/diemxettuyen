@@ -3,50 +3,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "class.diemxettuyen.io.vn"
-        }
-      ],
-      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "class.diemxettuyen.io.vn"
-        }
-      ],
-      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "lop.diemxettuyen.io.vn"
-        }
-      ],
-      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "lop.diemxettuyen.io.vn"
-        }
-      ],
-      "destination": "https://tools.diemxettuyen.io.vn/lop-hoc/:path*",
-      "permanent": true
-    },
-    {
       "source": "/truc-nhat",
       "destination": "/lop-hoc/truc-nhat",
       "permanent": true
