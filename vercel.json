@@ -46,6 +46,11 @@
       "source": "/stem",
       "destination": "https://stem.diemxettuyen.io.vn/",
       "permanent": true
+    },
+    {
+      "source": "/:x(\\d{2})-diem-khoi-:k([a-d]\\d{2})-dau-truong-nao",
+      "destination": "/:x-diem-dau-truong-nao?khoi=:k",
+      "permanent": true
     }
   ]
 }
